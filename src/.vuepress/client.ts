@@ -10,11 +10,12 @@ const CHUNK_LOAD_ERROR_PATTERN =
 const getCurrentLocation = (): string =>
   `${window.location.pathname}${window.location.search}${window.location.hash}`;
 
-// 搜索 worker 由 slimsearch 在用户点开搜索面板时才 new Worker()，2.3MB 的脚本得现场下载，
-// 弱网下点开后只能盯着"正在加载搜索索引…"。这里趁页面加载完的空闲时段把它取进 HTTP 缓存
-// （worker 与站点同源，响应带 max-age=600），用户点开搜索时 new Worker() 直接命中缓存。
-// 站点部署在 GitHub Pages（国内直连较慢），这一步是省掉等待感最直接的办法。
+// 搜索 worker 由 slimsearch 在用户点开搜索面板时才 new Worker()，3MB+ 的脚本不能在首屏空闲期
+// 无条件预取——在 GitHub Pages 直连慢网下会与正常切页的文章 JS 争抢同一条 HTTP/2 连接。
+// 改为仅在用户显式靠近或触发搜索入口（悬停/聚焦搜索按钮或按 Ctrl/Cmd+K）时预取一次，
+// 既不占用阅读与翻页带宽，又能在打开面板的瞬间命中 HTTP 缓存。
 const SEARCH_WORKER_FILE = "slimsearch.worker.js";
+let searchWorkerPrefetched = false;
 
 type NetworkInformationLike = {
   saveData?: boolean;
@@ -35,32 +36,68 @@ const shouldPrefetchSearchWorker = (): boolean => {
 };
 
 const prefetchSearchWorker = (): void => {
-  if (typeof window === "undefined" || !shouldPrefetchSearchWorker()) return;
+  if (
+    typeof window === "undefined" ||
+    searchWorkerPrefetched ||
+    !shouldPrefetchSearchWorker()
+  ) {
+    return;
+  }
 
+  searchWorkerPrefetched = true;
   fetch(withBase(SEARCH_WORKER_FILE), { credentials: "same-origin" }).catch(
     () => {
-      // 预取失败不影响搜索：真到点开时仍会重新请求
+      // 预取失败允许下次重新尝试，也不影响点击搜索时正常拉取
+      searchWorkerPrefetched = false;
     },
   );
 };
 
-const scheduleSearchWorkerPrefetch = (): void => {
-  if (typeof window === "undefined") return;
+const bindSearchIntentPrefetch = (): void => {
+  if (typeof document === "undefined") return;
 
-  const run = (): void => prefetchSearchWorker();
-  const scheduled = window as Window & {
-    requestIdleCallback?: (
-      callback: () => void,
-      options?: { timeout: number },
-    ) => number;
+  const win = window as Window & { __interviewSearchPrefetchBound?: boolean };
+  if (win.__interviewSearchPrefetchBound) return;
+  win.__interviewSearchPrefetchBound = true;
+
+  const onSearchControlIntent = (event: Event): void => {
+    const target = event.target;
+    if (target instanceof Element && target.closest(".slimsearch-button")) {
+      prefetchSearchWorker();
+      cleanup();
+    }
   };
 
-  if (scheduled.requestIdleCallback) {
-    scheduled.requestIdleCallback(run, { timeout: 4000 });
-    return;
-  }
+  const onSearchShortcut = (event: KeyboardEvent): void => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      prefetchSearchWorker();
+      cleanup();
+    }
+  };
 
-  window.setTimeout(run, 3000);
+  const cleanup = (): void => {
+    document.removeEventListener("pointerenter", onSearchControlIntent, true);
+    document.removeEventListener("focusin", onSearchControlIntent, true);
+    document.removeEventListener("touchstart", onSearchControlIntent, true);
+    document.removeEventListener("keydown", onSearchShortcut, true);
+  };
+
+  document.addEventListener("pointerenter", onSearchControlIntent, {
+    capture: true,
+    passive: true,
+  });
+  document.addEventListener("focusin", onSearchControlIntent, {
+    capture: true,
+    passive: true,
+  });
+  document.addEventListener("touchstart", onSearchControlIntent, {
+    capture: true,
+    passive: true,
+  });
+  document.addEventListener("keydown", onSearchShortcut, {
+    capture: true,
+    passive: true,
+  });
 };
 
 export default defineClientConfig({
@@ -85,17 +122,10 @@ export default defineClientConfig({
       window.sessionStorage.removeItem(`interview:chunk-reload:${to.fullPath}`);
     });
 
-    // 等首屏资源抢完再预取，避免和 LCP 抢带宽
+    // 仅在用户靠近/触发搜索入口时再预取，避免阅读文章时在后台抢占带宽
     if (typeof window !== "undefined") {
       void router.isReady().then(() => {
-        if (document.readyState === "complete") {
-          scheduleSearchWorkerPrefetch();
-          return;
-        }
-
-        window.addEventListener("load", scheduleSearchWorkerPrefetch, {
-          once: true,
-        });
+        bindSearchIntentPrefetch();
       });
     }
   },

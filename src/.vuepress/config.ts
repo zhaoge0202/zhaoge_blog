@@ -89,6 +89,23 @@ export default defineUserConfig({
         // 与自建发布脚本共用资源版本；其他发布目标仍可显式覆盖。
         assetsDir: process.env.VUEPRESS_ASSETS_DIR || blogDeployment.assetsDir,
         rollupOptions: {
+          output: {
+            // Mermaid 11 在 dist/ 下拆出了几十个 0.2~60KB 的动态碎块，跨境直连时会形成
+            // 多级串行 import() 瀑布流。这里只把 mermaid 小于 150KB 的模块与入口收拢成
+            // 少数公共包（大块如 cytoscape/katex 及非 Mermaid 页面首屏不受影响）。
+            codeSplitting: {
+              groups: [
+                {
+                  name: "mermaid-common",
+                  test: /node_modules[\\/]mermaid[\\/]dist[\\/]/,
+                  includeDependenciesRecursively: false,
+                  maxModuleSize: 150 * 1024,
+                  maxSize: 600 * 1024,
+                  priority: 20,
+                },
+              ],
+            },
+          },
           // Vite 8 默认打包器 Rolldown 对 /* #__PURE__ */ 注释位置的校验更严格，
           // @vueuse/core 等第三方依赖的产物会刷出大量 INVALID_ANNOTATION 告警。
           // 这是依赖自身的注释风格问题，与本站代码无关，这里只静音这一种告警，
