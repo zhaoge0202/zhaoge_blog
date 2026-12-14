@@ -181,6 +181,17 @@ export const navigationSidebar = {
         },
       ],
     },
+    {
+      text: "Agent 编排与工程生态扩展",
+      collapsible: true,
+      children: [
+        "ai-coding-agent-orchestration-patterns",
+        "ai-coding-agent-friendly-cli-and-repo",
+        "ai-coding-dyl-stack-and-team-kit",
+        "ai-coding-pr-review-canvas",
+        "ai-coding-agent-swarm",
+      ],
+    },
   ],
   "/roadmap/": [""],
   "/open-source-project/": [

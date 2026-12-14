@@ -6,8 +6,8 @@ breadcrumb: true
 editLink: false
 prev:
   {
-    text: "怎样让工作流越用越懂你？automate-me、reflect、correct 与双盲 eval",
-    link: "/ai-coding/pstack/pstack-self-evolution-and-eval.html",
+    text: "Agent Swarm 是什么？怎样在多智能体协作中用好蜂群模式？",
+    link: "/ai-coding/ai-coding-agent-swarm.html",
   }
 next:
   text: "读 Spring 源码应该从 Bean 生命周期还是启动流程切入？"

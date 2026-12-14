@@ -15,7 +15,11 @@ prev:
     text: "一套 Skill 怎样跑在 14 个 Agent 运行时？对比原版与 pstack-claude 工程设计",
     link: "/ai-coding/pstack/pstack-multi-harness-porting.html",
   }
-next: { text: "开源项目", link: "/open-source-project/" }
+next:
+  {
+    text: "除了 Poteto Mode，还有哪些主流 Agent 编排模式？",
+    link: "/ai-coding/ai-coding-agent-orchestration-patterns.html",
+  }
 ---
 
 # 怎样让工作流越用越懂你？automate-me、reflect、correct 与双盲 eval

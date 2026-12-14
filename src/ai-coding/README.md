@@ -54,3 +54,13 @@ next:
 - [多 PR 并行与栈式合入，autopilot、shipping 与 worktree 清理怎样不出错？](./pstack/pstack-autopilot-and-worktree.html) - 并行队列、`git patch-id` 合入、`figure-it-out` 与 `benny`。
 - [一套 Skill 怎样跑在 14 个 Agent 运行时？对比原版与 pstack-claude 工程设计](./pstack/pstack-multi-harness-porting.html) - 构建期转译流水线与 Claude Code / Antigravity / Pi 等宿主坑。
 - [怎样让工作流越用越懂你？automate-me、reflect、correct 与双盲 eval](./pstack/pstack-self-evolution-and-eval.html) - 个人模式提炼、仓库四级防错与双盲实验。
+
+## Agent 编排与工程生态扩展
+
+基于 `cursor/plugins` 仓库其余高价值工程插件整理，补充 `pstack` 之外的编排范式、工具契约与审阅界面设计：
+
+- [除了 Poteto Mode，还有哪些主流 Agent 编排模式？](./ai-coding-agent-orchestration-patterns.html) - 对比 `advisor`、`ralph-loop`、`orchestrate` 与 `continual-learning`。
+- [怎样设计对 Coding Agent 友好的 CLI 与代码仓库？](./ai-coding-agent-friendly-cli-and-repo.html) - 拆解 `cli-for-agent` 命令契约与 `agent-compatibility` 四维体检。
+- [另一个团队怎么用 pstack？拆解 dyl-stack 与 cursor-team-kit 工具链](./ai-coding-dyl-stack-and-team-kit.html) - `The Algorithm`、个人门禁裁剪与 `control-ui`/`verify-this` 工具链。
+- [从文件目录树到重要度排序：PR Review Canvas 怎样重构 AI 代码审阅？](./ai-coding-pr-review-canvas.html) - `pr-review-canvas` 双实现对比与 `docs-canvas` 结构化审阅思路。
+- [Agent Swarm 是什么？怎样在多智能体协作中用好蜂群模式？](./ai-coding-agent-swarm.html) - 对比 Subagent、`pstack /swarm`、Antigravity `/swarm` 与 `/teamwork` 协作边界。
