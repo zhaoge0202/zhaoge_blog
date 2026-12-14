@@ -127,6 +127,60 @@ export const navigationSidebar = {
     "ai-coding-worktree-collaboration",
     "ai-coding-pr-review-case",
     "ai-coding-ci-review",
+    {
+      text: "Poteto Mode（pstack）工作流",
+      prefix: "pstack/",
+      collapsible: true,
+      children: [
+        "",
+        {
+          text: "总览、路由与配置",
+          collapsible: true,
+          children: [
+            "pstack-overview",
+            "pstack-setup-and-models",
+            "pstack-router-and-prompting",
+          ],
+        },
+        {
+          text: "调研、设计与 24 条原则",
+          collapsible: true,
+          children: [
+            "pstack-understand-before-edit",
+            "pstack-design-and-arbitration",
+            "pstack-principles-core-and-arch",
+            "pstack-principles-verify-and-delegate",
+          ],
+        },
+        {
+          text: "构建、清理与验证体系",
+          collapsible: true,
+          children: [
+            "pstack-playbooks-build-and-debug",
+            "pstack-code-cleanup-and-review",
+            "pstack-verification-and-benchmarks",
+            "pstack-formal-verification-and-statechart",
+          ],
+        },
+        {
+          text: "PR 交付与自动驾驶",
+          collapsible: true,
+          children: [
+            "pstack-pr-and-babysit",
+            "pstack-overnight-and-audit",
+            "pstack-autopilot-and-worktree",
+          ],
+        },
+        {
+          text: "跨平台移植与持续进化",
+          collapsible: true,
+          children: [
+            "pstack-multi-harness-porting",
+            "pstack-self-evolution-and-eval",
+          ],
+        },
+      ],
+    },
   ],
   "/roadmap/": [""],
   "/open-source-project/": [

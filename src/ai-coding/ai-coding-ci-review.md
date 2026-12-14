@@ -14,7 +14,7 @@ prev:
     text: "怎样用 AI 审查一个真实 PR，并用测试核对结论？",
     link: "/ai-coding/ai-coding-pr-review-case.html",
   }
-next: { text: "开源项目", link: "/open-source-project/" }
+next: { text: "Poteto Mode（pstack）工程工作流", link: "/ai-coding/pstack/" }
 ---
 
 # 编码 Agent 怎样接入 CI，辅助审查 PR？
