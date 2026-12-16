@@ -1,6 +1,6 @@
 {
   "$comment": "自动生成的内容清单快照，请勿手改。新增/删除笔记后运行 `npm run manifest:update` 刷新。",
-  "count": 551,
+  "count": 552,
   "files": [
     "src/README.md",
     "src/about-the-author/README.md",
@@ -54,6 +54,7 @@
     "src/ai/ai-agent-memory.md",
     "src/ai/ai-agent-observability.md",
     "src/ai/ai-agent-prompt-injection.md",
+    "src/ai/ai-agent-realtime-computer-use.md",
     "src/ai/ai-agent-runtime-loop.md",
     "src/ai/ai-agent-sandbox-isolation.md",
     "src/ai/ai-agent-skills-harness.md",

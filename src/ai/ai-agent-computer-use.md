@@ -16,8 +16,8 @@ prev:
   }
 next:
   {
-    text: "MCP 解决什么问题，和 Function Calling、Agent、Skill 有什么关系？",
-    link: "/ai/ai-mcp-architecture.html",
+    text: "实时 Computer Use 怎样打破截图循环？从 OpenAI Skydive 看流式桌面操作与同步安全栈",
+    link: "/ai/ai-agent-realtime-computer-use.html",
   }
 ---
 
@@ -41,7 +41,7 @@ next:
 | 浏览器语义定位 | 在自有后台的指定工单区域点升级    | 依赖可访问名称、角色和页面结构     |
 | 截图与像素动作 | 操作没有可用 DOM 的远程桌面或画布 | 依赖当前画面、坐标变换和重新观察   |
 
-已有受支持的业务 API 时，直接调用更容易检查参数、读取错误与关联业务操作号。需要验证界面流程，或者系统只暴露界面时，再使用浏览器或桌面操作。不要为了让演示像真人，绕开已建立的权限和幂等接口。Java 服务可继续负责审批、凭据与任务记录，把 UI 执行器放在受控进程中，通过窄接口交换动作和证据。[业务工具调用](./ai-tool-calling-business-api.html)
+已有受支持的业务 API 时，直接调用更容易检查参数、读取错误与关联业务操作号。需要验证界面流程，或者系统只暴露界面时，再使用浏览器或桌面操作。不要为了让演示像真人，绕开已建立的权限和幂等接口。Java 服务可继续负责审批、凭据与任务记录，把 UI 执行器放在受控进程中，通过窄接口交换动作和证据。[业务工具调用](./ai-tool-calling-business-api.html) 如果需要进一步了解桌面端如何用持续音视频流替代“截图循环”以及高速操作下的同步安全栈，可接着看[实时 Computer Use 与 Skydive 架构](./ai-agent-realtime-computer-use.html)。
 
 浏览器里优先使用角色、可访问名称与明确的测试标识。例如限定 T-104 所在区域，再选其中名为“升级工单”的按钮。Playwright 的 Locator 在执行动作时重新解析 DOM，因此能适应一部分重新渲染。但它只会重新寻找满足选择条件的元素，仍需防止同名按钮指向另一张工单。任意 CSS 路径或一次快照中的元素位置也不能充当业务对象标识。[Playwright 定位器](https://playwright.dev/docs/locators)
 

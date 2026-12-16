@@ -11,8 +11,8 @@ tag:
   - "体系化"
 prev:
   {
-    text: "Computer Use Agent 怎样操作界面，并确认动作真的成功？",
-    link: "/ai/ai-agent-computer-use.html",
+    text: "实时 Computer Use 怎样打破截图循环？从 OpenAI Skydive 看流式桌面操作与同步安全栈",
+    link: "/ai/ai-agent-realtime-computer-use.html",
   }
 next:
   { text: "MCP 的 Tools、Resources、Prompts 应该怎么区分？", link: "/ai/ai-mcp-primitives.html" }

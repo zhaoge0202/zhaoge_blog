@@ -58,6 +58,7 @@ export const navigationSidebar = {
         "ai-agent-sandbox-isolation",
         "ai-agent-tool-supply-chain",
         "ai-agent-computer-use",
+        "ai-agent-realtime-computer-use",
       ],
     },
     {

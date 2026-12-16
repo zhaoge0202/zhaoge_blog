@@ -114,6 +114,7 @@ next:
 - [代码工具怎样限制文件、进程、凭据和网络出口？](./ai-agent-sandbox-isolation.html) - 从文件、进程、凭据和网络限制理解代码工具的实际隔离边界。
 - [接入第三方工具和 Skill 后，怎样管理版本、权限与供应链？](./ai-agent-tool-supply-chain.html) - 用来源、版本、变更回归和撤销管理第三方工具与技能风险。
 - [Computer Use Agent 怎样操作界面，并确认动作真的成功？](./ai-agent-computer-use.html) - 用界面观察、受控执行与结果复核验证操作，处理页面变化与结果未知。
+- [实时 Computer Use 怎样打破截图循环？从 OpenAI Skydive 看流式桌面操作与同步安全栈](./ai-agent-realtime-computer-use.html) - 拆解持续音视频流桌面操作、两层同步安全栈、急停与配额熔断设计。
 
 ## MCP 协议与工程实践
 
