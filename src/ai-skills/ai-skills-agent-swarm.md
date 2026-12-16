@@ -5,7 +5,7 @@ breadcrumb: true
 article: true
 editLink: false
 category:
-  - "AI 编程"
+  - "Skills 与工作流"
 tag:
   - "体系化"
   - "进阶"
@@ -13,9 +13,13 @@ tag:
 prev:
   {
     text: "从文件目录树到重要度排序：PR Review Canvas 怎样重构 AI 代码审阅？",
-    link: "/ai-coding/ai-coding-pr-review-canvas.html",
+    link: "/ai-skills/ai-skills-pr-review-canvas.html",
   }
-next: { text: "开源项目", link: "/open-source-project/" }
+next:
+  {
+    text: "设计稿到代码怎样做成可验证的 Agent Skills 闭环？拆解 Google Stitch Skills",
+    link: "/ai-skills/ai-skills-stitch-skills.html",
+  }
 ---
 
 # Agent Swarm 是什么？怎样在多智能体协作中用好蜂群模式？
@@ -24,7 +28,7 @@ next: { text: "开源项目", link: "/open-source-project/" }
 
 ## 为什么“多开几个 Subagent”，还算不上真正的 Swarm？
 
-前面在[多 Agent 任务编排](../ai/ai-agent-coordination.html)和[多 Agent 配合 git worktree 协作](./ai-coding-worktree-collaboration.html)里讲过，当主控需要顺手查两份资料或跑一组独立检查时，拉起一两个后台 Subagent 就能搞定。
+前面在[多 Agent 任务编排](../ai/ai-agent-coordination.html)和[多 Agent 配合 git worktree 协作](../ai-coding/ai-coding-worktree-collaboration.html)里讲过，当主控需要顺手查两份资料或跑一组独立检查时，拉起一两个后台 Subagent 就能搞定。
 
 但如果任务继续扩大，比如“同时为三个 API 路由处理器补输入校验与单测，并统一验证整仓测试”，或者“按模块并行排查 CLI 冷启动耗时 4 秒的根因再合并结论”，普通星型委派很快就会碰到三个瓶颈：
 
@@ -116,4 +120,4 @@ Antigravity（App、CLI 与 Web 均支持）把 Swarm 做成了底层原生命�
 - `docs/cursor-plugins/pstack/skills/swarm/SKILL.md` 与 `docs/pstack-claude/plugins/pstack/skills/swarm/SKILL.md`
 - `docs/pstack-claude/plugins/pstack/skills/poteto-mode/references/agy-tools.md`
 - Google Antigravity 官方文档：`https://antigravity.google/docs/swarm.md`、`https://antigravity.google/docs/teamwork.md` 与 `https://antigravity.google/docs/cli/reference.md`
-- 站内关联阅读：[多 Agent 任务编排](../ai/ai-agent-coordination.html)、[多 Agent 配合 git worktree 协作](./ai-coding-worktree-collaboration.html)、[设计拿不准时，architect、arena、swarm 和 interrogate 怎么选？](./pstack/pstack-design-and-arbitration.html)
+- 站内关联阅读：[多 Agent 任务编排](../ai/ai-agent-coordination.html)、[多 Agent 配合 git worktree 协作](../ai-coding/ai-coding-worktree-collaboration.html)、[设计拿不准时，architect、arena、swarm 和 interrogate 怎么选？](./pstack/pstack-design-and-arbitration.html)

@@ -5,7 +5,7 @@ breadcrumb: true
 article: true
 editLink: false
 category:
-  - "AI 编程"
+  - "Skills 与工作流"
 tag:
   - "体系化"
   - "原理深入"
@@ -13,12 +13,12 @@ tag:
 prev:
   {
     text: "设计拿不准时，architect、arena、swarm 和 interrogate 怎么选？",
-    link: "/ai-coding/pstack/pstack-design-and-arbitration.html",
+    link: "/ai-skills/pstack/pstack-design-and-arbitration.html",
   }
 next:
   {
     text: "pstack 验证、委派与元原则（后 8 条）：怎样防止 Agent 自嗨？",
-    link: "/ai-coding/pstack/pstack-principles-verify-and-delegate.html",
+    link: "/ai-skills/pstack/pstack-principles-verify-and-delegate.html",
   }
 ---
 

@@ -5,7 +5,7 @@ breadcrumb: true
 article: true
 editLink: false
 category:
-  - "AI 编程"
+  - "Skills 与工作流"
 tag:
   - "进阶"
   - "项目实战"
@@ -13,12 +13,12 @@ tag:
 prev:
   {
     text: "另一个团队怎么用 pstack？拆解 dyl-stack 与 cursor-team-kit 工具链",
-    link: "/ai-coding/ai-coding-dyl-stack-and-team-kit.html",
+    link: "/ai-skills/ai-skills-dyl-stack-and-team-kit.html",
   }
 next:
   {
     text: "Agent Swarm 是什么？怎样在多智能体协作中用好蜂群模式？",
-    link: "/ai-coding/ai-coding-agent-swarm.html",
+    link: "/ai-skills/ai-skills-agent-swarm.html",
   }
 ---
 
@@ -134,7 +134,7 @@ fetch(url):
 
 ## 忠实于真实 Diff：为什么可视化不能掩盖隐藏副作用？
 
-在站内前面的 [AI 代码审查](./ai-coding-code-review.html) 与 [PR 复审实战](./ai-coding-pr-review-case.html) 中，我们反复强调过：**AI 的自然语言总结不是证据，可运行的检查和真实 diff 才是**。把审阅界面改成 Canvas 之后，这条原则不仅没有过时，反而需要额外警惕画布机制本身引入的三个盲区：
+在站内前面的 [AI 代码审查](../ai-coding/ai-coding-code-review.html) 与 [PR 复审实战](../ai-coding/ai-coding-pr-review-case.html) 中，我们反复强调过：**AI 的自然语言总结不是证据，可运行的检查和真实 diff 才是**。把审阅界面改成 Canvas 之后，这条原则不仅没有过时，反而需要额外警惕画布机制本身引入的三个盲区：
 
 - **`import` 自动过滤会漏掉模块副作用**：`renderer.js` 的 `isImport` 只看语法前缀。但在 JavaScript/TypeScript 或 Python 里，新增一行 `import "./polyfill"` 或调整两个模块的 import 顺序，就可能改变全局注册、环境变量读取甚至触发循环依赖报错。
 - **伪代码与折叠卡片可能制造“摘要幻觉”**：把 170 行实现折叠进 `Show full implementation`，只看上面 7 行伪代码时，如果 AI 概括时漏掉了一个隐式的状态写入、吞掉异常的 `catch` 块，或者真实实现里多了一条降级开关，审阅者很容易在“看起来逻辑很对”的错觉里点下 Approve。
@@ -184,4 +184,4 @@ fetch(url):
 - 仓库内部资料：`docs/cursor-plugins/pr-review-canvas/README.md`、`docs/cursor-plugins/pr-review-canvas/skills/pr-review-canvas/SKILL.md`
 - 仓库内部资料：`docs/cursor-plugins/cursor-team-kit/skills/pr-review-canvas/`（`SKILL.md`、`template.html`、`renderer.js`、`styles.css`）
 - 仓库内部资料：`docs/cursor-plugins/docs-canvas/README.md`、`docs/cursor-plugins/docs-canvas/skills/docs-canvas/SKILL.md`
-- 站内关联阅读：[如何用 AI 做代码审查但不放弃工程判断？](./ai-coding-code-review.html) · [怎样用 AI 审查一个真实 PR，并用测试核对结论？](./ai-coding-pr-review-case.html)
+- 站内关联阅读：[如何用 AI 做代码审查但不放弃工程判断？](../ai-coding/ai-coding-code-review.html) · [怎样用 AI 审查一个真实 PR，并用测试核对结论？](../ai-coding/ai-coding-pr-review-case.html)

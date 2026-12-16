@@ -5,7 +5,7 @@ breadcrumb: true
 article: true
 editLink: false
 category:
-  - "AI 编程"
+  - "Skills 与工作流"
 tag:
   - "项目实战"
   - "体系化"
@@ -13,12 +13,12 @@ tag:
 prev:
   {
     text: "怎样让 Agent 通宵干活不翻车？无人值守契约与决策审计日志",
-    link: "/ai-coding/pstack/pstack-overnight-and-audit.html",
+    link: "/ai-skills/pstack/pstack-overnight-and-audit.html",
   }
 next:
   {
     text: "一套 Skill 怎样跑在 14 个 Agent 运行时？对比原版与 pstack-claude 工程设计",
-    link: "/ai-coding/pstack/pstack-multi-harness-porting.html",
+    link: "/ai-skills/pstack/pstack-multi-harness-porting.html",
   }
 ---
 

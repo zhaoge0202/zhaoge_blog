@@ -5,7 +5,7 @@ breadcrumb: true
 article: true
 editLink: false
 category:
-  - "AI 编程"
+  - "Skills 与工作流"
 tag:
   - "排障"
   - "项目实战"
@@ -13,12 +13,12 @@ tag:
 prev:
   {
     text: "poteto-mode 怎样路由任务，提示词该怎么写才不跑偏？",
-    link: "/ai-coding/pstack/pstack-router-and-prompting.html",
+    link: "/ai-skills/pstack/pstack-router-and-prompting.html",
   }
 next:
   {
     text: "设计拿不准时，architect、arena、swarm 和 interrogate 怎么选？",
-    link: "/ai-coding/pstack/pstack-design-and-arbitration.html",
+    link: "/ai-skills/pstack/pstack-design-and-arbitration.html",
   }
 ---
 

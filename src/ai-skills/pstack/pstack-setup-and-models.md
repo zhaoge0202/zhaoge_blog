@@ -5,7 +5,7 @@ breadcrumb: true
 article: true
 editLink: false
 category:
-  - "AI 编程"
+  - "Skills 与工作流"
 tag:
   - "基础"
   - "细节题"
@@ -13,12 +13,12 @@ tag:
 prev:
   {
     text: "Poteto Mode（pstack）是什么？它怎样把 AI 编程变成工程工作流？",
-    link: "/ai-coding/pstack/pstack-overview.html",
+    link: "/ai-skills/pstack/pstack-overview.html",
   }
 next:
   {
     text: "poteto-mode 怎样路由任务，提示词该怎么写才不跑偏？",
-    link: "/ai-coding/pstack/pstack-router-and-prompting.html",
+    link: "/ai-skills/pstack/pstack-router-and-prompting.html",
   }
 ---
 

@@ -11,8 +11,8 @@ tag:
   - "体系化"
 prev:
   {
-    text: "实时 Computer Use 怎样打破截图循环？从 OpenAI Skydive 看流式桌面操作与同步安全栈",
-    link: "/ai/ai-agent-realtime-computer-use.html",
+    text: "开源桌面 Agent 怎样做到低延迟与不抢鼠标？拆解 Freefall 的源码架构",
+    link: "/ai/ai-agent-freefall-computer-use.html",
   }
 next:
   { text: "MCP 的 Tools、Resources、Prompts 应该怎么区分？", link: "/ai/ai-mcp-primitives.html" }

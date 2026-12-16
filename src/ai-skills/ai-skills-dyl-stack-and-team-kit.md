@@ -5,7 +5,7 @@ breadcrumb: true
 article: true
 editLink: false
 category:
-  - "AI 编程"
+  - "Skills 与工作流"
 tag:
   - "项目实战"
   - "进阶"
@@ -13,12 +13,12 @@ tag:
 prev:
   {
     text: "怎样设计对 Coding Agent 友好的 CLI 与代码仓库？",
-    link: "/ai-coding/ai-coding-agent-friendly-cli-and-repo.html",
+    link: "/ai-skills/ai-skills-agent-friendly-cli-and-repo.html",
   }
 next:
   {
     text: "从文件目录树到重要度排序：PR Review Canvas 怎样重构 AI 代码审阅？",
-    link: "/ai-coding/ai-coding-pr-review-canvas.html",
+    link: "/ai-skills/ai-skills-pr-review-canvas.html",
   }
 ---
 

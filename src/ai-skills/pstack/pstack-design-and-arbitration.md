@@ -5,7 +5,7 @@ breadcrumb: true
 article: true
 editLink: false
 category:
-  - "AI 编程"
+  - "Skills 与工作流"
 tag:
   - "进阶"
   - "体系化"
@@ -13,12 +13,12 @@ tag:
 prev:
   {
     text: "改代码前，pstack 怎样靠只读调研和历史考古摸清真相？",
-    link: "/ai-coding/pstack/pstack-understand-before-edit.html",
+    link: "/ai-skills/pstack/pstack-understand-before-edit.html",
   }
 next:
   {
     text: "pstack 核心与架构原则（前 16 条）：怎样从根上砍掉复杂度？",
-    link: "/ai-coding/pstack/pstack-principles-core-and-arch.html",
+    link: "/ai-skills/pstack/pstack-principles-core-and-arch.html",
   }
 ---
 

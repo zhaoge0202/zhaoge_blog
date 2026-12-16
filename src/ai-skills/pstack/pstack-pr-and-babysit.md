@@ -5,7 +5,7 @@ breadcrumb: true
 article: true
 editLink: false
 category:
-  - "AI 编程"
+  - "Skills 与工作流"
 tag:
   - "项目实战"
   - "排障"
@@ -13,12 +13,12 @@ tag:
 prev:
   {
     text: "测试测不到的并发竞态与状态机死角，pstack 怎样用 TLA+ 与 Lean 4 兜底？",
-    link: "/ai-coding/pstack/pstack-formal-verification-and-statechart.html",
+    link: "/ai-skills/pstack/pstack-formal-verification-and-statechart.html",
   }
 next:
   {
     text: "怎样让 Agent 通宵干活不翻车？无人值守契约与决策审计日志",
-    link: "/ai-coding/pstack/pstack-overnight-and-audit.html",
+    link: "/ai-skills/pstack/pstack-overnight-and-audit.html",
   }
 ---
 

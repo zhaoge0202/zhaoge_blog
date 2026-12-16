@@ -5,7 +5,7 @@ breadcrumb: true
 article: true
 editLink: false
 category:
-  - "AI 编程"
+  - "Skills 与工作流"
 tag:
   - "进阶"
   - "体系化"
@@ -13,12 +13,12 @@ tag:
 prev:
   {
     text: "一套 Skill 怎样跑在 14 个 Agent 运行时？对比原版与 pstack-claude 工程设计",
-    link: "/ai-coding/pstack/pstack-multi-harness-porting.html",
+    link: "/ai-skills/pstack/pstack-multi-harness-porting.html",
   }
 next:
   {
     text: "除了 Poteto Mode，还有哪些主流 Agent 编排模式？",
-    link: "/ai-coding/ai-coding-agent-orchestration-patterns.html",
+    link: "/ai-skills/ai-skills-agent-orchestration-patterns.html",
   }
 ---
 

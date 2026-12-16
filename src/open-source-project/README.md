@@ -6,8 +6,8 @@ breadcrumb: true
 editLink: false
 prev:
   {
-    text: "Agent Swarm 是什么？怎样在多智能体协作中用好蜂群模式？",
-    link: "/ai-coding/ai-coding-agent-swarm.html",
+    text: "设计稿到代码怎样做成可验证的 Agent Skills 闭环？拆解 Google Stitch Skills",
+    link: "/ai-skills/ai-skills-stitch-skills.html",
   }
 next:
   text: "读 Spring 源码应该从 Bean 生命周期还是启动流程切入？"

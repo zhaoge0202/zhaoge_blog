@@ -17,8 +17,8 @@ prev:
   }
 next:
   {
-    text: "MCP 解决什么问题，和 Function Calling、Agent、Skill 有什么关系？",
-    link: "/ai/ai-mcp-architecture.html",
+    text: "开源桌面 Agent 怎样做到低延迟与不抢鼠标？拆解 Freefall 的源码架构",
+    link: "/ai/ai-agent-freefall-computer-use.html",
   }
 ---
 
@@ -214,7 +214,7 @@ Skydive 的配额治理（与 ChatGPT Work、Codex 共享 5 小时与每周额�
 | 后台无人值守批量回归、Web 表单自动化                                       | **Playwright 等 DOM/语义定位执行器** | 无需常驻视频流、支持精准定位与可重复断言，详见[Computer Use 工程核对](./ai-agent-computer-use.html) |
 | 遗留桌面软件无 API、跨多款本地软件人机同屏协作、语音边看边改、软件交互教学 | **实时音视频流式 Computer Use**      | 解决无 DOM/无接口痛点，Overlay 指引 + 实时打断转向是最大增量价值                                    |
 
-同时记住一条架构铁律：**流式交互把“模型看屏和决策”提速了，但没有改变“点击发出 ≠ 业务写入成功”的分布式事实**。只要涉及核心业务状态变更，最终仍要靠后端幂等键、只读终态查询和明确审批来收口。
+同时记住一条架构铁律：**流式交互把“模型看屏和决策”提速了，但没有改变“点击发出 ≠ 业务写入成功”的分布式事实**。只要涉及核心业务状态变更，最终仍要靠后端幂等键、只读终态查询和明确审批来收口。如果想看开源社区在没有私有端到端视频模型的前提下，如何用逐行流式派发、独立快判模型和后台 Accessibility 执行实现低延迟桌面控制，可以接着阅读[Freefall 开源桌面 Agent 源码架构拆解](./ai-agent-freefall-computer-use.html)。
 
 ## 容易踩的坑
 

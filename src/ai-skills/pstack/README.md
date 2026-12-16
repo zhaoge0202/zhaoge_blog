@@ -4,11 +4,11 @@ description: "全量拆解 cursor/plugins/pstack 与 pstack-claude：路由机�
 article: false
 breadcrumb: true
 editLink: false
-prev: { text: "编码 Agent 怎样接入 CI，辅助审查 PR？", link: "/ai-coding/ai-coding-ci-review.html" }
+prev: { text: "Skills 与工作流", link: "/ai-skills/" }
 next:
   {
     text: "Poteto Mode（pstack）是什么？它怎样把 AI 编程变成工程工作流？",
-    link: "/ai-coding/pstack/pstack-overview.html",
+    link: "/ai-skills/pstack/pstack-overview.html",
   }
 ---
 

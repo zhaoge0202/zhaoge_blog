@@ -5,7 +5,7 @@ breadcrumb: true
 article: true
 editLink: false
 category:
-  - "AI 编程"
+  - "Skills 与工作流"
 tag:
   - "项目实战"
   - "体系化"
@@ -13,12 +13,12 @@ tag:
 prev:
   {
     text: "除了 Poteto Mode，还有哪些主流 Agent 编排模式？",
-    link: "/ai-coding/ai-coding-agent-orchestration-patterns.html",
+    link: "/ai-skills/ai-skills-agent-orchestration-patterns.html",
   }
 next:
   {
     text: "另一个团队怎么用 pstack？拆解 dyl-stack 与 cursor-team-kit 工具链",
-    link: "/ai-coding/ai-coding-dyl-stack-and-team-kit.html",
+    link: "/ai-skills/ai-skills-dyl-stack-and-team-kit.html",
   }
 ---
 

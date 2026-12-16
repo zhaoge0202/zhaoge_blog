@@ -5,7 +5,7 @@ breadcrumb: true
 article: true
 editLink: false
 category:
-  - "AI 编程"
+  - "Skills 与工作流"
 tag:
   - "体系化"
   - "原理深入"
@@ -13,12 +13,12 @@ tag:
 prev:
   {
     text: "pstack 核心与架构原则（前 16 条）：怎样从根上砍掉复杂度？",
-    link: "/ai-coding/pstack/pstack-principles-core-and-arch.html",
+    link: "/ai-skills/pstack/pstack-principles-core-and-arch.html",
   }
 next:
   {
     text: "从 Feature 到 Hillclimb：pstack 的构建、调试与取证 Playbook 怎么运转？",
-    link: "/ai-coding/pstack/pstack-playbooks-build-and-debug.html",
+    link: "/ai-skills/pstack/pstack-playbooks-build-and-debug.html",
   }
 ---
 

@@ -115,6 +115,7 @@ next:
 - [接入第三方工具和 Skill 后，怎样管理版本、权限与供应链？](./ai-agent-tool-supply-chain.html) - 用来源、版本、变更回归和撤销管理第三方工具与技能风险。
 - [Computer Use Agent 怎样操作界面，并确认动作真的成功？](./ai-agent-computer-use.html) - 用界面观察、受控执行与结果复核验证操作，处理页面变化与结果未知。
 - [实时 Computer Use 怎样打破截图循环？从 OpenAI Skydive 看流式桌面操作与同步安全栈](./ai-agent-realtime-computer-use.html) - 拆解持续音视频流桌面操作、两层同步安全栈、急停与配额熔断设计。
+- [开源桌面 Agent 怎样做到低延迟与不抢鼠标？拆解 Freefall 的源码架构](./ai-agent-freefall-computer-use.html) - 结合源码拆解逐行流式派发、五类有界快判、四层安全闸门与后台 Accessibility 执行。
 
 ## MCP 协议与工程实践
 

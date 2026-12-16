@@ -5,7 +5,7 @@ breadcrumb: true
 article: true
 editLink: false
 category:
-  - "AI 编程"
+  - "Skills 与工作流"
 tag:
   - "体系化"
   - "进阶"
@@ -13,12 +13,12 @@ tag:
 prev:
   {
     text: "怎样让工作流越用越懂你？automate-me、reflect、correct 与双盲 eval",
-    link: "/ai-coding/pstack/pstack-self-evolution-and-eval.html",
+    link: "/ai-skills/pstack/pstack-self-evolution-and-eval.html",
   }
 next:
   {
     text: "怎样设计对 Coding Agent 友好的 CLI 与代码仓库？",
-    link: "/ai-coding/ai-coding-agent-friendly-cli-and-repo.html",
+    link: "/ai-skills/ai-skills-agent-friendly-cli-and-repo.html",
   }
 ---
 

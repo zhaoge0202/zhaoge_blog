@@ -5,16 +5,16 @@ breadcrumb: true
 article: true
 editLink: false
 category:
-  - "AI 编程"
+  - "Skills 与工作流"
 tag:
   - "体系化"
   - "进阶"
   - "原理深入"
-prev: { text: "Poteto Mode（pstack）工程工作流", link: "/ai-coding/pstack/" }
+prev: { text: "Poteto Mode（pstack）工程工作流", link: "/ai-skills/pstack/" }
 next:
   {
     text: "pstack 怎样做模型分层预算与初始化配置？",
-    link: "/ai-coding/pstack/pstack-setup-and-models.html",
+    link: "/ai-skills/pstack/pstack-setup-and-models.html",
   }
 ---
 

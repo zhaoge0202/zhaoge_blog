@@ -5,7 +5,7 @@ breadcrumb: true
 article: true
 editLink: false
 category:
-  - "AI 编程"
+  - "Skills 与工作流"
 tag:
   - "进阶"
   - "原理深入"
@@ -13,12 +13,12 @@ tag:
 prev:
   {
     text: "多 PR 并行与栈式合入，autopilot、shipping 与 worktree 清理怎样不出错？",
-    link: "/ai-coding/pstack/pstack-autopilot-and-worktree.html",
+    link: "/ai-skills/pstack/pstack-autopilot-and-worktree.html",
   }
 next:
   {
     text: "怎样让工作流越用越懂你？automate-me、reflect、correct 与双盲 eval",
-    link: "/ai-coding/pstack/pstack-self-evolution-and-eval.html",
+    link: "/ai-skills/pstack/pstack-self-evolution-and-eval.html",
   }
 ---
 

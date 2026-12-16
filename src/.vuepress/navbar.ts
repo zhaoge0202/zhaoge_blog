@@ -68,6 +68,11 @@ const navbar = [
     children: [
       { text: "AI 应用开发", icon: "mdi:robot-happy-outline", link: "/ai/" },
       { text: "AI 编程", icon: "mdi:code-tags", link: "/ai-coding/" },
+      {
+        text: "Skills 与工作流",
+        icon: "mdi:puzzle-outline",
+        link: "/ai-skills/",
+      },
     ],
   },
   {

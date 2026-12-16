@@ -5,7 +5,7 @@ breadcrumb: true
 article: true
 editLink: false
 category:
-  - "AI 编程"
+  - "Skills 与工作流"
 tag:
   - "原理深入"
   - "进阶"
@@ -13,12 +13,12 @@ tag:
 prev:
   {
     text: "怎样用项目级验证技能与 7 问基准清单，把“我测过了”变成铁证？",
-    link: "/ai-coding/pstack/pstack-verification-and-benchmarks.html",
+    link: "/ai-skills/pstack/pstack-verification-and-benchmarks.html",
   }
 next:
   {
     text: "从开 PR 到推到可合并：opening-a-pr、babysit 与 watch-pr 怎样协同？",
-    link: "/ai-coding/pstack/pstack-pr-and-babysit.html",
+    link: "/ai-skills/pstack/pstack-pr-and-babysit.html",
   }
 ---
 

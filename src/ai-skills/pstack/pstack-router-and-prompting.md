@@ -5,7 +5,7 @@ breadcrumb: true
 article: true
 editLink: false
 category:
-  - "AI 编程"
+  - "Skills 与工作流"
 tag:
   - "高频"
   - "项目实战"
@@ -13,12 +13,12 @@ tag:
 prev:
   {
     text: "pstack 怎样做模型分层预算与初始化配置？",
-    link: "/ai-coding/pstack/pstack-setup-and-models.html",
+    link: "/ai-skills/pstack/pstack-setup-and-models.html",
   }
 next:
   {
     text: "改代码前，pstack 怎样靠只读调研和历史考古摸清真相？",
-    link: "/ai-coding/pstack/pstack-understand-before-edit.html",
+    link: "/ai-skills/pstack/pstack-understand-before-edit.html",
   }
 ---
 

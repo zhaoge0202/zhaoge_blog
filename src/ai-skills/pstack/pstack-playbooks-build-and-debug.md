@@ -5,7 +5,7 @@ breadcrumb: true
 article: true
 editLink: false
 category:
-  - "AI 编程"
+  - "Skills 与工作流"
 tag:
   - "项目实战"
   - "排障"
@@ -13,12 +13,12 @@ tag:
 prev:
   {
     text: "pstack 验证、委派与元原则（后 8 条）：怎样防止 Agent 自嗨？",
-    link: "/ai-coding/pstack/pstack-principles-verify-and-delegate.html",
+    link: "/ai-skills/pstack/pstack-principles-verify-and-delegate.html",
   }
 next:
   {
     text: "提交前怎样做多层去水与审查？拆解 deslop、no-comments 与 thermos",
-    link: "/ai-coding/pstack/pstack-code-cleanup-and-review.html",
+    link: "/ai-skills/pstack/pstack-code-cleanup-and-review.html",
   }
 ---
 

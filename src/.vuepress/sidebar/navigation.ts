@@ -59,6 +59,7 @@ export const navigationSidebar = {
         "ai-agent-tool-supply-chain",
         "ai-agent-computer-use",
         "ai-agent-realtime-computer-use",
+        "ai-agent-freefall-computer-use",
       ],
     },
     {
@@ -128,6 +129,9 @@ export const navigationSidebar = {
     "ai-coding-worktree-collaboration",
     "ai-coding-pr-review-case",
     "ai-coding-ci-review",
+  ],
+  "/ai-skills/": [
+    "",
     {
       text: "Poteto Mode（pstack）工作流",
       prefix: "pstack/",
@@ -183,14 +187,15 @@ export const navigationSidebar = {
       ],
     },
     {
-      text: "Agent 编排与工程生态扩展",
+      text: "Agent 编排与插件生态",
       collapsible: true,
       children: [
-        "ai-coding-agent-orchestration-patterns",
-        "ai-coding-agent-friendly-cli-and-repo",
-        "ai-coding-dyl-stack-and-team-kit",
-        "ai-coding-pr-review-canvas",
-        "ai-coding-agent-swarm",
+        "ai-skills-agent-orchestration-patterns",
+        "ai-skills-agent-friendly-cli-and-repo",
+        "ai-skills-dyl-stack-and-team-kit",
+        "ai-skills-pr-review-canvas",
+        "ai-skills-agent-swarm",
+        "ai-skills-stitch-skills",
       ],
     },
   ],

@@ -5,7 +5,7 @@ breadcrumb: true
 article: true
 editLink: false
 category:
-  - "AI 编程"
+  - "Skills 与工作流"
 tag:
   - "项目实战"
   - "细节题"
@@ -13,12 +13,12 @@ tag:
 prev:
   {
     text: "从 Feature 到 Hillclimb：pstack 的构建、调试与取证 Playbook 怎么运转？",
-    link: "/ai-coding/pstack/pstack-playbooks-build-and-debug.html",
+    link: "/ai-skills/pstack/pstack-playbooks-build-and-debug.html",
   }
 next:
   {
     text: "怎样用项目级验证技能与 7 问基准清单，把“我测过了”变成铁证？",
-    link: "/ai-coding/pstack/pstack-verification-and-benchmarks.html",
+    link: "/ai-skills/pstack/pstack-verification-and-benchmarks.html",
   }
 ---
 
