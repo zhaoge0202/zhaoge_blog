@@ -1,6 +1,6 @@
 // ============================================================================
-// 拾级 · 克制工程文档风（Style A）全局样式系统
-// 原则：中性干净画布 + 1px 细线层级 + 统一无衬线字阶 + 移动阅读优先
+// 拾级 · Mintlify 极净编辑文档风（Scheme B）全局样式系统
+// 原则：纯白画布 + 纯黑主按钮 + 深翡翠绿单点缀 + 面块色差替代满屏线框
 // ============================================================================
 
 :root {
@@ -19,7 +19,7 @@
   --home-border: var(--vp-c-border);
   --home-muted: var(--vp-c-text-mute);
   --home-accent-soft: var(--vp-c-accent-soft);
-  --home-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --home-shadow: 0 4px 18px rgba(0, 0, 0, 0.44);
 }
 
 html {
@@ -39,7 +39,7 @@ h3,
 h4,
 .vp-hero-title {
   font-family: var(--vp-font-heading);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -50,7 +50,7 @@ kbd {
 }
 
 // ============================================================================
-// 1. 顶部导航栏（桌面端瘦身通透 + 移动端清晰区分「目录 / 全站菜单」）
+// 1. 顶部导航栏（Mintlify 极净风：翡翠绿底线激活态 + 无边框柔灰搜索框）
 // ============================================================================
 
 .vp-navbar {
@@ -59,16 +59,17 @@ kbd {
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
+  padding-block: 0;
   transition:
     transform 0.24s ease,
     opacity 0.24s ease,
     border-color var(--vp-t-color);
 }
 
-// 主题默认给 logo 只设了 height（auto 宽度），显式锁定 1:1 消除 CLS
+// 显式锁定 logo 1:1 尺寸消除 CLS
 .vp-nav-logo {
-  width: var(--navbar-line-height);
-  height: var(--navbar-line-height);
+  width: 1.75rem;
+  height: 1.75rem;
   aspect-ratio: 1 / 1;
   margin-inline-end: 0.55rem;
 }
@@ -79,9 +80,9 @@ kbd {
 }
 
 .vp-site-name {
-  font-size: 1.05rem;
-  font-weight: 650;
-  letter-spacing: -0.015em;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   color: var(--vp-c-text);
 }
 
@@ -91,6 +92,7 @@ kbd {
 
 .vp-navbar-center {
   flex: 0 1 auto;
+  height: 100%;
 }
 
 .vp-navbar-end {
@@ -98,49 +100,72 @@ kbd {
 }
 
 .vp-nav-links {
-  gap: 0.15rem;
-  font-size: 0.875rem;
+  height: 100%;
+  gap: 0.35rem;
+  font-size: 0.855rem;
 }
 
 .vp-nav-item {
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
   margin: 0;
-  line-height: 1.75rem;
+  line-height: normal;
 }
 
 .vp-nav-item > .auto-link,
 .vp-dropdown-title {
-  padding: 0.25rem 0.55rem;
-  border-radius: 6px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 0.55rem;
   font-weight: 500;
-  color: var(--vp-c-text-mute);
-  transition:
-    color 0.16s ease,
-    background-color 0.16s ease;
+  color: var(--vp-c-text-subtle);
+  transition: color 0.15s ease;
 }
 
 .vp-nav-item > .auto-link:hover,
 .vp-dropdown-title:hover {
   color: var(--vp-c-text);
-  background: var(--vp-c-control);
 }
 
 .vp-nav-item > .auto-link.route-link-active {
-  color: var(--vp-c-accent);
-  background: var(--vp-c-accent-soft);
+  color: var(--vp-c-text);
   font-weight: 600;
 }
 
+// Mintlify 签名细节：激活导航项底部 2px 翡翠绿指示条
 .vp-nav-item > .auto-link::before {
-  display: none;
+  content: "";
+  position: absolute;
+  inset: auto 0.55rem 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--vp-c-accent);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.vp-nav-item > .auto-link.route-link-active::before {
+  visibility: visible;
+  opacity: 1;
+}
+
+.vp-dropdown-wrapper {
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
 }
 
 .vp-dropdown {
-  min-width: 9.5rem;
+  min-width: 10rem;
   padding: 0.4rem;
-  border: 1px solid var(--vp-c-border);
+  border: 1px solid var(--vp-c-divider);
   border-radius: 10px;
   background: var(--vp-c-bg-elv);
-  box-shadow: 0 10px 28px var(--vp-c-shadow);
+  box-shadow: 0 12px 32px var(--vp-c-shadow);
 }
 
 .vp-dropdown-item {
@@ -150,7 +175,7 @@ kbd {
 .vp-dropdown-wrapper .auto-link {
   padding: 0.42rem 0.65rem;
   border-radius: 6px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--vp-c-text-mute);
 }
 
@@ -160,52 +185,60 @@ kbd {
   background: var(--vp-c-accent-soft);
 }
 
+// 无边框柔和灰搜索胶囊（Mintlify 同款）
 .slimsearch-button {
   height: auto;
   min-block-size: 32px;
   margin-inline-start: 0.35rem;
-  padding: 0.28rem 0.6rem;
-  border: 1px solid var(--vp-c-border);
+  padding: 0.28rem 0.65rem;
+  border: 1px solid transparent;
   border-radius: 8px;
   background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-mute);
-  font-size: 0.84rem;
+  color: var(--vp-c-text-subtle);
+  font-size: 0.82rem;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .slimsearch-button:hover {
-  border-color: var(--vp-c-border-hard);
+  border-color: var(--vp-c-border);
   background: var(--vp-c-bg-alt);
   color: var(--vp-c-text);
 }
 
 .slimsearch-button .search-icon {
-  width: 0.95rem;
-  height: 0.95rem;
+  width: 0.92rem;
+  height: 0.92rem;
 }
 
 .slimsearch-placeholder {
-  font-size: 0.84rem;
-  margin-inline: 0.3rem 0.5rem;
+  font-size: 0.82rem;
+  margin-inline: 0.3rem 0.55rem;
 }
 
 .slimsearch-key {
-  font-size: 0.7rem;
-  padding: 0.14rem 0.3rem;
+  font-size: 0.68rem;
+  padding: 0.12rem 0.32rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
   box-shadow: none;
   background: var(--vp-c-bg);
+  color: var(--vp-c-text-subtle);
 }
 
 .slimsearch-mask {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  background: rgba(15, 23, 42, 0.36);
+  background: rgba(10, 11, 13, 0.34);
   animation: none;
 }
 
 .slimsearch-modal {
   animation: none;
-  border: 1px solid var(--vp-c-border);
-  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.18);
+  border: 1px solid var(--vp-c-divider);
+  box-shadow: 0 20px 52px rgba(10, 11, 13, 0.18);
 }
 
 .vp-color-mode-switch,
@@ -217,38 +250,44 @@ kbd {
   min-height: 32px;
   padding: 5px;
   border-radius: 7px;
-  color: var(--vp-c-text-mute);
+  color: var(--vp-c-text-subtle);
   transition:
-    color 0.16s ease,
-    background-color 0.16s ease;
+    color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .vp-color-mode-switch:hover,
 .vp-navbar .vp-action-link:hover {
   color: var(--vp-c-text);
-  background: var(--vp-c-control);
+  background: var(--vp-c-bg-soft);
 }
 
 // ============================================================================
-// 2. 侧边栏与右侧目录（取消模糊阴影，统一靛蓝选中态）
+// 2. 侧边栏与右侧目录（纯白通透底 + 翡翠绿激活态）
 // ============================================================================
 
 .vp-sidebar {
-  background: var(--vp-c-bg-soft);
+  background: var(--vp-c-bg);
   border-inline-end: 1px solid var(--vp-c-divider);
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  font-size: 0.875rem;
+  font-size: 0.865rem;
 }
 
 .vp-sidebar .vp-sidebar-link,
 .vp-sidebar .vp-sidebar-heading {
   border-radius: 6px;
-  line-height: 1.48;
+  line-height: 1.5;
+  color: var(--vp-c-text-mute);
   transition:
     color 0.14s ease,
     background-color 0.14s ease;
+}
+
+.vp-sidebar .vp-sidebar-heading {
+  color: var(--vp-c-text);
+  font-weight: 600;
 }
 
 .vp-sidebar .vp-sidebar-link.active {
@@ -259,7 +298,7 @@ kbd {
 
 .vp-sidebar .vp-sidebar-link:not(.active):hover {
   color: var(--vp-c-text);
-  background: var(--vp-c-control);
+  background: var(--vp-c-bg-soft);
 }
 
 #toc {
@@ -269,13 +308,12 @@ kbd {
 #toc .vp-toc-header {
   font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--vp-c-text-mute);
+  color: var(--vp-c-text);
 }
 
 #toc .vp-toc-link {
   line-height: 1.5;
-  color: var(--vp-c-text-mute);
+  color: var(--vp-c-text-subtle);
 }
 
 #toc .vp-toc-link:hover,
@@ -284,7 +322,7 @@ kbd {
 }
 
 // ============================================================================
-// 3. 文章页排版、元信息、代码块、表格与上下篇卡片
+// 3. 文章页排版、元信息、代码块、无框柔面表格与上下篇导航
 // ============================================================================
 
 .vp-page {
@@ -292,35 +330,36 @@ kbd {
 }
 
 .vp-breadcrumb {
-  font-size: 0.8125rem;
+  font-size: 0.8rem;
   color: var(--vp-c-text-subtle);
 }
 
 .vp-breadcrumb a {
-  color: var(--vp-c-text-mute);
+  color: var(--vp-c-accent);
+  font-weight: 500;
+}
+
+.vp-breadcrumb li.is-active a {
+  color: var(--vp-c-text-subtle);
   font-weight: 400;
 }
 
-.vp-breadcrumb a:hover {
-  color: var(--vp-c-accent);
-}
-
 .vp-page-title {
-  padding-top: 0.75rem;
+  padding-top: 0.65rem;
 }
 
 .vp-page-title h1 {
-  font-size: clamp(1.5rem, 1.15rem + 1.35vw, 2.05rem);
+  font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.08rem);
   font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.025em;
+  line-height: 1.26;
+  letter-spacing: -0.03em;
   color: var(--vp-c-text);
   margin-bottom: 0.75rem;
 }
 
 .page-info {
   gap: 0.2rem 0.65rem;
-  font-size: 0.8125rem;
+  font-size: 0.8rem;
   color: var(--vp-c-text-subtle);
 }
 
@@ -331,7 +370,7 @@ kbd {
 
 [vp-content]:not(.custom) {
   font-size: 0.96875rem;
-  line-height: 1.82;
+  line-height: 1.84;
   color: var(--vp-c-text);
 }
 
@@ -341,7 +380,7 @@ kbd {
 }
 
 [vp-content]:not(.custom) h2 {
-  font-size: clamp(1.22rem, 1.05rem + 0.65vw, 1.48rem);
+  font-size: clamp(1.22rem, 1.05rem + 0.6vw, 1.45rem);
   font-weight: 650;
   line-height: 1.35;
   padding-bottom: 0.45rem;
@@ -349,14 +388,14 @@ kbd {
 }
 
 [vp-content]:not(.custom) h3 {
-  font-size: clamp(1.06rem, 0.98rem + 0.35vw, 1.2rem);
+  font-size: clamp(1.06rem, 0.98rem + 0.35vw, 1.18rem);
   font-weight: 650;
   line-height: 1.4;
 }
 
 [vp-content]:not(.custom) blockquote {
-  margin: 1.15rem 0;
-  padding: 0.75rem 1.05rem;
+  margin: 1.2rem 0;
+  padding: 0.8rem 1.1rem;
   border-inline-start: 3px solid var(--vp-c-accent);
   border-radius: 0 8px 8px 0;
   background: var(--vp-c-bg-soft);
@@ -366,8 +405,8 @@ kbd {
 }
 
 [vp-content]:not(.custom) :not(pre) > code {
-  padding: 0.14em 0.38em;
-  border: 1px solid var(--vp-c-divider);
+  padding: 0.14em 0.4em;
+  border: 0;
   border-radius: 5px;
   background: var(--vp-c-bg-soft);
   font-size: 0.86em;
@@ -379,17 +418,16 @@ kbd {
   border-radius: 10px;
 }
 
+// 极净表格：只留横线分隔，去掉满屏竖线铁笼感
 [vp-content]:not(.custom) table {
   display: block;
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  border-collapse: separate;
-  border-spacing: 0;
-  margin: 1.2rem 0;
-  border: 1px solid var(--vp-c-border);
-  border-radius: 8px;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  border: 0;
   font-size: 0.9rem;
   line-height: 1.6;
 }
@@ -402,47 +440,47 @@ kbd {
   border-bottom: 1px solid var(--vp-c-border);
 }
 
+[vp-content]:not(.custom) thead th:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+[vp-content]:not(.custom) thead th:last-child {
+  border-radius: 0 8px 8px 0;
+}
+
 [vp-content]:not(.custom) th,
 [vp-content]:not(.custom) td {
-  padding: 0.6rem 0.85rem;
+  padding: 0.65rem 0.9rem;
   border: 0;
   border-bottom: 1px solid var(--vp-c-divider);
   vertical-align: top;
-}
-
-[vp-content]:not(.custom) th + th,
-[vp-content]:not(.custom) td + td {
-  border-inline-start: 1px solid var(--vp-c-divider);
-}
-
-[vp-content]:not(.custom) tbody tr:last-child td {
-  border-bottom: 0;
 }
 
 [vp-content]:not(.custom) tbody tr:hover td {
   background: var(--vp-c-bg-soft);
 }
 
+// 上下篇导航：无外框柔灰面块（Mintlify / VitePress 风格）
 .vp-page-nav {
   gap: 0.75rem;
-  padding-block: 1.25rem 0.5rem;
+  padding-block: 1.5rem 0.5rem;
   border-top: 1px solid var(--vp-c-divider);
 }
 
 .vp-page-nav .auto-link {
   margin: 0;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--vp-c-border);
+  padding: 0.85rem 1.05rem;
+  border: 1px solid transparent;
   border-radius: 10px;
-  background: var(--vp-c-bg);
+  background: var(--vp-c-bg-soft);
   transition:
-    border-color 0.16s ease,
-    background-color 0.16s ease;
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .vp-page-nav .auto-link:hover {
-  border-color: var(--vp-c-accent);
-  background: var(--vp-c-bg-soft);
+  background: var(--vp-c-bg-alt);
+  border-color: var(--vp-c-divider);
 }
 
 .vp-page-nav .auto-link .hint {
@@ -462,7 +500,7 @@ kbd {
 }
 
 .vp-footer-wrapper {
-  padding-block: 1rem;
+  padding-block: 1.15rem;
   border-top: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg);
   color: var(--vp-c-text-subtle);
@@ -470,7 +508,7 @@ kbd {
 
 .vp-footer,
 .vp-copyright {
-  font-size: 0.8125rem;
+  font-size: 0.8rem;
   margin: 0.2rem 0.75rem;
 }
 
@@ -484,389 +522,316 @@ kbd {
 }
 
 // ============================================================================
-// 4. 首页重构（匹配 Theme Hope v2 真实类名 .vp-project-home）
+// 4. 首页 · Mintlify 极净编辑文档风（非对称分栏 Hero + 无边框柔灰视觉卡）
 // ============================================================================
 
 .vp-project-home {
   --content-width: var(--home-page-width);
 }
 
+// 首页启用自定义分栏 Hero，隐藏主题默认空壳 Hero
 .vp-project-home .vp-hero-info-wrapper {
-  border: 0;
-  border-bottom: 1px solid var(--vp-c-divider);
-  box-shadow: none;
-  background:
-    radial-gradient(
-      60rem 22rem at 50% -6rem,
-      var(--vp-c-accent-soft),
-      transparent 72%
-    ),
-    var(--vp-c-bg);
-  padding: clamp(2.4rem, 4.5vw, 4rem) 0 clamp(2rem, 3.8vw, 3.2rem);
-}
-
-.vp-project-home .vp-hero-info {
-  max-width: var(--home-page-width);
-  padding-inline: 2rem;
-  justify-content: center;
-}
-
-.vp-project-home .vp-hero-infos {
-  margin: 0 auto;
-  text-align: center;
-  max-width: 44rem;
-}
-
-.vp-project-home .vp-hero-title {
-  margin: 0;
-  background: none;
-  -webkit-text-fill-color: currentColor;
-  color: var(--vp-c-text);
-  font-size: clamp(2.2rem, 1.5rem + 2.4vw, 3.25rem);
-  font-weight: 750;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-  text-align: center;
-}
-
-.vp-project-home #main-description {
-  max-width: 44rem;
-  margin: 0.9rem auto 1.65rem;
-  color: var(--vp-c-text-mute);
-  font-size: clamp(0.98rem, 0.9rem + 0.35vw, 1.1rem);
-  font-weight: 450;
-  line-height: 1.65;
-  text-align: center;
-  text-wrap: balance;
-}
-
-.vp-project-home .vp-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.7rem;
-  margin: 0;
-}
-
-.vp-project-home .vp-hero-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-block-size: 42px;
-  margin: 0;
-  padding: 0.55rem 1.35rem;
-  border: 1px solid var(--vp-c-border);
-  border-radius: 9px;
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  transition:
-    background-color 0.16s ease,
-    border-color 0.16s ease,
-    color 0.16s ease;
-}
-
-.vp-project-home .vp-hero-action:first-child {
-  margin-inline-start: 0;
-}
-
-.vp-project-home .vp-hero-action:hover {
-  border-color: var(--vp-c-border-hard);
-  background: var(--vp-c-bg-soft);
-}
-
-.vp-project-home .vp-hero-action.primary {
-  border-color: var(--vp-c-accent-bg);
-  background: var(--vp-c-accent-bg);
-  color: #ffffff;
-}
-
-.vp-project-home .vp-hero-action.primary:hover {
-  border-color: var(--vp-c-accent-hover);
-  background: var(--vp-c-accent-hover);
+  display: none;
 }
 
 .vp-project-home [vp-content] {
   max-width: var(--home-page-width);
-  padding: 1.75rem 2rem 3rem !important;
+  padding: 3.25rem 2rem 4.5rem !important;
 }
 
-.vp-project-home [vp-content] #markdown-content > h2 {
-  margin-top: 2.6rem !important;
-  padding-top: 0 !important;
-  margin-bottom: 1rem;
-  padding-bottom: 0.55rem;
+// 非对称分栏 Hero
+.mint-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 3rem;
+  align-items: end;
+  padding-bottom: 3.25rem;
   border-bottom: 1px solid var(--vp-c-divider);
-  font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.4rem);
+}
+
+.mint-hero-copy,
+.mint-hero-visual {
+  min-width: 0;
+}
+
+.mint-hero-copy h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 1.35rem + 2.1vw, 2.9rem);
   font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-// 首页指标条
-.home-stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border: 1px solid var(--vp-c-border);
-  border-radius: 10px;
-  background: var(--vp-c-bg-soft);
-  overflow: hidden;
-}
-
-.home-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.9rem 1.1rem;
-}
-
-.home-stat + .home-stat {
-  border-inline-start: 1px solid var(--vp-c-divider);
-}
-
-.home-stat strong {
+  line-height: 1.16;
+  letter-spacing: -0.035em;
   color: var(--vp-c-text);
-  font-size: 1.05rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.3;
 }
 
-.home-stat span {
+.mint-hero-copy p {
+  margin: 0 0 1.6rem;
+  max-width: 31rem;
+  font-size: 0.98rem;
+  line-height: 1.72;
   color: var(--vp-c-text-mute);
-  font-size: 0.8125rem;
-  line-height: 1.45;
 }
 
-// 首页 8 大知识域矩阵
-.home-domain-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.85rem;
-}
-
-.home-domain-card {
+.mint-cta-row {
   display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  padding: 1rem 1.05rem;
-  border: 1px solid var(--vp-c-border);
-  border-radius: 10px;
-  background: var(--vp-c-bg);
-  text-decoration: none !important;
-  transition:
-    border-color 0.16s ease,
-    background-color 0.16s ease,
-    box-shadow 0.16s ease;
-}
-
-.home-domain-card:hover {
-  border-color: var(--vp-c-accent);
-  background: var(--vp-c-bg-soft);
-  box-shadow: 0 4px 14px var(--vp-c-shadow);
-}
-
-.home-domain-meta {
-  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  font-family: var(--vp-font-mono);
-  font-size: 0.74rem;
-  font-variant-numeric: tabular-nums;
+  gap: 0.65rem;
 }
 
-.home-domain-index {
-  color: var(--vp-c-accent);
-  font-weight: 600;
-}
-
-.home-domain-count {
-  color: var(--vp-c-text-subtle);
-}
-
-.home-domain-card strong {
-  color: var(--vp-c-text);
-  font-size: 0.98rem;
-  font-weight: 650;
-  line-height: 1.35;
-}
-
-.home-domain-card:hover strong {
-  color: var(--vp-c-accent);
-}
-
-.home-domain-card p {
-  margin: 0;
-  color: var(--vp-c-text-mute);
-  font-size: 0.825rem;
-  line-height: 1.55;
-}
-
-// 首页精选高频题卡片（暗色模式已完全对齐）
-.question-radar {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.85rem;
-}
-
-.question-radar a {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 1rem 1.1rem;
-  border: 1px solid var(--vp-c-border);
-  border-radius: 10px;
-  background: var(--vp-c-bg);
-  text-decoration: none !important;
-  transition:
-    border-color 0.16s ease,
-    background-color 0.16s ease,
-    box-shadow 0.16s ease;
-}
-
-.question-radar a:hover {
-  border-color: var(--vp-c-accent);
-  background: var(--vp-c-bg-soft);
-  box-shadow: 0 4px 14px var(--vp-c-shadow);
-}
-
-.question-radar span {
+.mint-btn-primary {
   display: inline-flex;
-  align-self: flex-start;
-  padding: 0.12rem 0.48rem;
-  border-radius: 5px;
-  background: var(--vp-c-accent-soft);
-  color: var(--vp-c-accent);
-  font-size: 0.74rem;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 38px;
+  padding: 0 1.1rem;
+  border-radius: 6px;
+  background: var(--mint-cta-bg);
+  color: var(--mint-cta-text) !important;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.03em;
-}
-
-.question-radar strong {
-  display: block;
-  margin: 0.15rem 0 0;
-  color: var(--vp-c-text);
-  font-size: 0.98rem;
-  font-weight: 650;
-  line-height: 1.45;
-}
-
-.question-radar a:hover strong {
-  color: var(--vp-c-accent);
-}
-
-.question-radar em {
-  display: block;
-  color: var(--vp-c-text-mute);
-  font-size: 0.84rem;
-  font-style: normal;
-  line-height: 1.55;
-}
-
-// 首页最近博客列表
-.home-blog-list {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--vp-c-border);
-  border-radius: 10px;
-  background: var(--vp-c-bg);
-  overflow: hidden;
-}
-
-.home-blog-row {
-  display: grid;
-  grid-template-columns: 9.5rem minmax(0, 1fr);
-  align-items: baseline;
-  gap: 0.45rem 1.15rem;
-  padding: 0.9rem 1.1rem;
   text-decoration: none !important;
   transition: background-color 0.15s ease;
 }
 
-.home-blog-row + .home-blog-row {
-  border-top: 1px solid var(--vp-c-divider);
+.mint-btn-primary:hover {
+  background: var(--mint-cta-hover);
 }
 
-.home-blog-row:hover {
+.mint-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 38px;
+  padding: 0 1rem;
+  border: 1px solid var(--vp-c-border-hard);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text) !important;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.mint-btn-secondary:hover {
   background: var(--vp-c-bg-soft);
 }
 
-.home-blog-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
+// 左侧栏目标签 + 右侧内容区（Mintlify 杂志节奏）
+.mint-section {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  gap: 2.25rem;
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--vp-c-divider);
 }
 
-.home-blog-meta time {
-  color: var(--vp-c-text-subtle);
-  font-family: var(--vp-font-mono);
-  font-size: 0.78rem;
-  font-variant-numeric: tabular-nums;
+.mint-section.is-last {
+  border-bottom: 0;
+  padding-bottom: 0.5rem;
 }
 
-.home-blog-tag {
-  padding: 0.08rem 0.42rem;
-  border-radius: 5px;
-  background: var(--vp-c-accent-soft);
-  color: var(--vp-c-accent);
-  font-size: 0.72rem;
-  font-weight: 600;
-}
-
-.home-blog-tag.is-essay {
-  background: var(--vp-c-control);
-  color: var(--vp-c-text-mute);
-}
-
-.home-blog-body strong {
-  display: block;
+.mint-section-label h2 {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-size: 0.9rem !important;
+  font-weight: 650 !important;
   color: var(--vp-c-text);
-  font-size: 0.95rem;
-  font-weight: 600;
-  line-height: 1.45;
+  letter-spacing: -0.01em;
 }
 
-.home-blog-row:hover .home-blog-body strong {
-  color: var(--vp-c-accent);
-}
-
-.home-blog-body p {
-  margin: 0.25rem 0 0;
-  color: var(--vp-c-text-mute);
-  font-size: 0.84rem;
+.mint-section-label p {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
   line-height: 1.55;
+  color: var(--vp-c-text-subtle);
 }
 
-.home-quick-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
-  margin-top: 1.25rem;
-  font-size: 0.875rem;
+// 核心主线：3 列无边框浅灰面块 + 内嵌微缩架构卡
+.mint-visual-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
-.home-quick-links a {
-  color: var(--vp-c-text-mute);
-  font-weight: 500;
+.mint-visual-card {
+  display: block;
   text-decoration: none !important;
 }
 
-.home-quick-links a:hover {
+.mint-visual-thumb {
+  height: 9.75rem;
+  padding: 1.15rem;
+  margin-bottom: 0.85rem;
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.16s ease;
+}
+
+.mint-visual-card:hover .mint-visual-thumb {
+  background: var(--vp-c-bg-alt);
+}
+
+.mint-mini-diagram {
+  width: 100%;
+  padding: 0.72rem 0.85rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+  box-shadow: 0 2px 8px var(--vp-c-shadow);
+  font-family: var(--vp-font-mono);
+  font-size: 0.7rem;
+  color: var(--vp-c-text-mute);
+}
+
+.mint-mini-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.24rem 0;
+}
+
+.mint-mini-pill {
+  flex-shrink: 0;
+  padding: 0.06rem 0.42rem;
+  border-radius: 4px;
+  background: var(--vp-c-accent-soft);
+  color: var(--vp-c-accent);
+  font-size: 0.66rem;
+  font-weight: 600;
+}
+
+.mint-mini-count {
+  flex-shrink: 0;
+  color: var(--vp-c-text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.mint-visual-card h3 {
+  margin: 0 0 0.32rem !important;
+  font-size: 0.96rem !important;
+  font-weight: 650;
+  color: var(--vp-c-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color 0.15s ease;
+}
+
+.mint-visual-card .mint-arrow {
+  transition: transform 0.16s ease;
+}
+
+.mint-visual-card:hover h3 {
   color: var(--vp-c-accent);
 }
 
-[data-theme="dark"] .home-domain-card,
-[data-theme="dark"] .question-radar a,
-[data-theme="dark"] .home-blog-list {
-  background: var(--vp-c-bg-soft);
+.mint-visual-card:hover .mint-arrow {
+  transform: translateX(3px);
 }
 
-[data-theme="dark"] .home-domain-card:hover,
-[data-theme="dark"] .question-radar a:hover,
-[data-theme="dark"] .home-blog-row:hover {
+.mint-visual-card > p {
+  margin: 0;
+  font-size: 0.825rem;
+  line-height: 1.58;
+  color: var(--vp-c-text-mute);
+}
+
+// 更多专题：4 列无边框柔灰面块
+.mint-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.mint-compact-tile {
+  display: block;
+  padding: 1rem 1.1rem;
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  text-decoration: none !important;
+  transition: background-color 0.15s ease;
+}
+
+.mint-compact-tile:hover {
   background: var(--vp-c-bg-alt);
+}
+
+.mint-compact-tile strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--vp-c-text);
+}
+
+.mint-compact-tile:hover strong {
+  color: var(--vp-c-accent);
+}
+
+.mint-compact-tile span {
+  display: block;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--vp-c-text-subtle);
+}
+
+// 精选与博客：双栏纯排印列表（发丝线分隔，零边框盒）
+.mint-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+
+.mint-ed-item {
+  display: block;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+  text-decoration: none !important;
+}
+
+.mint-ed-item:first-child {
+  padding-top: 0;
+}
+
+.mint-ed-item:last-child {
+  border-bottom: 0;
+}
+
+.mint-ed-kicker {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--vp-c-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.mint-ed-item strong {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--vp-c-text);
+  transition: color 0.15s ease;
+}
+
+.mint-ed-item:hover strong {
+  color: var(--vp-c-accent);
+}
+
+.mint-ed-item p {
+  margin: 0.22rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--vp-c-text-subtle);
 }
 
 // ============================================================================
@@ -914,7 +879,7 @@ html.layout-hidden {
   [vp-content],
   .vp-page-nav,
   .vp-page-meta {
-    max-width: 56rem !important;
+    max-width: 54rem !important;
     margin-inline: auto !important;
   }
 
@@ -928,26 +893,28 @@ html.layout-hidden {
 // ============================================================================
 
 @media (max-width: 1024px) {
-  .home-domain-grid {
+  .mint-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .mint-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 2.25rem 0;
+  }
+
+  .mint-compact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .home-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .home-stat:nth-child(3) {
-    border-inline-start: 0;
-  }
-
-  .home-stat:nth-child(n + 3) {
-    border-top: 1px solid var(--vp-c-divider);
   }
 }
 
 @media (max-width: 959px) {
-  .question-radar {
+  .mint-visual-grid,
+  .mint-editorial-grid {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
 
   .vp-page-nav {
@@ -960,7 +927,6 @@ html.layout-hidden {
 // ============================================================================
 
 @media (max-width: 719px) {
-  // 品牌名在移动端保持可见且自适应宽度
   .vp-site-name {
     width: auto !important;
     max-width: 7.5rem;
@@ -968,10 +934,12 @@ html.layout-hidden {
   }
 
   .vp-nav-logo {
+    width: 1.6rem;
+    height: 1.6rem;
     margin-inline-end: 0.4rem;
   }
 
-  // 在移动端顶栏保留一键深色切换，隐藏次要的 GitHub 图标腾出呼吸空间
+  // 在移动端顶栏保留一键深色切换，隐藏次要的 GitHub 图标
   .vp-navbar-end > .vp-nav-item.hide-in-mobile:has(.vp-color-mode-switch) {
     display: inline-flex !important;
   }
@@ -980,7 +948,7 @@ html.layout-hidden {
     display: none;
   }
 
-  // 把左侧「专栏目录」按钮改造成带文字的清晰胶囊，彻底与右侧「全站菜单」区分（仅在有侧边栏的页面显示）
+  // 仅在有侧边栏的页面显示带文字「目录」胶囊，彻底与右侧全站菜单区分
   .theme-container:not(.no-sidebar) .vp-toggle-sidebar-button {
     display: inline-flex;
     align-items: center;
@@ -989,13 +957,13 @@ html.layout-hidden {
     height: auto;
     min-block-size: 30px;
     margin-inline-end: 0.45rem !important;
-    padding: 0.2rem 0.52rem;
-    border: 1px solid var(--vp-c-border);
+    padding: 0.22rem 0.55rem;
+    border: 0;
     border-radius: 7px;
     background: var(--vp-c-bg-soft);
     color: var(--vp-c-text);
     font-size: 0.78rem;
-    font-weight: 500;
+    font-weight: 550;
     line-height: 1;
   }
 
@@ -1028,7 +996,6 @@ html.layout-hidden {
   }
 
   .theme-container:not(.no-sidebar).sidebar-open .vp-toggle-sidebar-button {
-    border-color: var(--vp-c-accent);
     background: var(--vp-c-accent-soft);
     color: var(--vp-c-accent);
   }
@@ -1038,7 +1005,6 @@ html.layout-hidden {
     content: "关闭";
   }
 
-  // 搜索按钮在移动端紧凑圆形、不突兀
   .slimsearch-button {
     width: 34px;
     height: 34px;
@@ -1048,7 +1014,6 @@ html.layout-hidden {
     margin-inline: 0.15rem;
   }
 
-  // 全站导航抽屉：精简排版，隐藏底部占位过大的默认博主大图
   .vp-nav-screen {
     padding: 0 1.25rem;
   }
@@ -1059,7 +1024,7 @@ html.layout-hidden {
   }
 
   .nav-screen-links .navbar-links-item {
-    padding-block: 0.7rem;
+    padding-block: 0.72rem;
     font-size: 0.95rem;
   }
 
@@ -1068,7 +1033,6 @@ html.layout-hidden {
     display: none;
   }
 
-  // 侧边栏抽屉：收紧多级缩进，避免 4 级长问句挤成窄条
   .vp-sidebar {
     width: min(84vw, 19rem);
     font-size: 0.875rem;
@@ -1078,21 +1042,11 @@ html.layout-hidden {
     padding-inline-start: 0.65rem;
   }
 
-  // 文章页首屏减负：面包屑、标题、目录条与正文统一 1rem 左右对齐
+  // 文章页首屏减负与 1rem 左右精准对齐
   .vp-breadcrumb {
     padding-block: 0.45rem 0.2rem;
     padding-inline: 1rem !important;
     font-size: 0.76rem;
-  }
-
-  .vp-toc-placeholder {
-    padding-inline: 1rem !important;
-  }
-
-  .vp-toc-placeholder #toc {
-    margin-bottom: 0.5rem;
-    border: 1px solid var(--vp-c-divider);
-    background: var(--vp-c-bg-soft);
   }
 
   .vp-breadcrumb ol {
@@ -1113,13 +1067,23 @@ html.layout-hidden {
 
   .vp-page-title h1 {
     font-size: 1.48rem;
-    line-height: 1.32;
+    line-height: 1.3;
     margin-bottom: 0.5rem;
   }
 
   .page-info {
     font-size: 0.76rem;
     gap: 0.15rem 0.45rem;
+  }
+
+  .vp-toc-placeholder {
+    padding-inline: 1rem !important;
+  }
+
+  .vp-toc-placeholder #toc {
+    margin-bottom: 0.5rem;
+    border: 0;
+    background: var(--vp-c-bg-soft);
   }
 
   [vp-content]:not(.custom) {
@@ -1130,7 +1094,7 @@ html.layout-hidden {
 
   [vp-content]:not(.custom) blockquote {
     margin: 0.85rem 0;
-    padding: 0.6rem 0.85rem;
+    padding: 0.65rem 0.9rem;
     font-size: 0.875rem;
   }
 
@@ -1149,73 +1113,54 @@ html.layout-hidden {
   }
 
   // 首页移动端精排
-  .vp-project-home .vp-hero-info-wrapper {
-    padding: 2rem 0 1.6rem;
+  .vp-project-home [vp-content] {
+    padding: 1.5rem 1rem 2.5rem !important;
   }
 
-  .vp-project-home .vp-hero-info {
-    padding-inline: 1rem;
+  .mint-hero {
+    gap: 1.5rem;
+    padding-bottom: 1.85rem;
   }
 
-  .vp-project-home .vp-hero-title {
-    font-size: 2rem;
+  .mint-hero-copy,
+  .mint-hero-visual {
+    min-width: 0;
   }
 
-  .vp-project-home #main-description {
-    margin: 0.65rem auto 1.25rem;
-    font-size: 0.9375rem;
+  .mint-hero-copy h1 {
+    font-size: 1.78rem;
+    margin-bottom: 0.75rem;
   }
 
-  .vp-project-home .vp-hero-action {
+  .mint-hero-copy p {
+    font-size: 0.91rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .mint-btn-primary,
+  .mint-btn-secondary {
     flex: 1 1 auto;
     min-width: 8.5rem;
-    padding: 0.5rem 1rem;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
   }
 
-  .vp-project-home [vp-content] {
-    padding: 1.15rem 1rem 2rem !important;
+  .mint-section {
+    padding: 1.75rem 0;
+    gap: 1rem;
   }
 
-  .vp-project-home [vp-content] #markdown-content > h2 {
-    margin-top: 1.85rem !important;
-    font-size: 1.15rem;
+  .mint-visual-thumb {
+    height: auto;
+    padding: 0.9rem;
+    margin-bottom: 0.65rem;
   }
 
-  .home-stat {
-    padding: 0.7rem 0.8rem;
-  }
-
-  .home-stat strong {
-    font-size: 0.95rem;
-  }
-
-  .home-stat span {
-    font-size: 0.75rem;
-  }
-
-  .home-domain-grid {
-    grid-template-columns: 1fr;
+  .mint-compact-grid {
     gap: 0.6rem;
   }
 
-  .home-domain-card {
-    padding: 0.82rem 0.95rem;
-    gap: 0.25rem;
-  }
-
-  .question-radar {
-    gap: 0.65rem;
-  }
-
-  .question-radar a {
-    padding: 0.85rem 0.95rem;
-  }
-
-  .home-blog-row {
-    grid-template-columns: 1fr;
-    gap: 0.3rem;
-    padding: 0.8rem 0.9rem;
+  .mint-compact-tile {
+    padding: 0.85rem 0.9rem;
   }
 
   .vp-page-nav {
@@ -1229,7 +1174,6 @@ html.layout-hidden {
   }
 }
 
-// 粗指针触摸设备保证核心交互按钮舒适热区
 @media (pointer: coarse) {
   .vp-color-mode-switch,
   .vp-toggle-navbar-button,

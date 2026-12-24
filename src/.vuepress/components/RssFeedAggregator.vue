@@ -429,7 +429,7 @@ const formattedUpdatedAt = computed(() =>
   justify-content: space-between;
   gap: 0.6rem 1rem;
   padding: 0.75rem 1rem;
-  border: 1px solid var(--vp-c-border);
+  border: 0;
   border-radius: 10px;
   background: var(--vp-c-bg-soft);
   font-size: 0.86rem;
@@ -632,9 +632,9 @@ const formattedUpdatedAt = computed(() =>
   gap: 0.38rem;
   min-block-size: 34px;
   padding: 0.36rem 0.78rem;
-  border: 1px solid var(--vp-c-border);
-  border-radius: 8px;
-  background: var(--vp-c-bg);
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-mute);
   font-size: 0.84rem;
   font-weight: 500;
@@ -645,18 +645,18 @@ const formattedUpdatedAt = computed(() =>
     color 0.16s ease;
 
   &:hover {
-    border-color: var(--vp-c-border-hard);
+    background: var(--vp-c-bg-alt);
     color: var(--vp-c-text);
   }
 
   &.is-active {
-    background: var(--vp-c-accent-bg);
-    border-color: var(--vp-c-accent-bg);
-    color: #fff;
+    background: var(--mint-cta-bg);
+    border-color: var(--mint-cta-bg);
+    color: var(--mint-cta-text);
 
     .rss-tab-count {
-      background: rgba(255, 255, 255, 0.22);
-      color: #fff;
+      background: rgba(128, 128, 128, 0.24);
+      color: var(--mint-cta-text);
     }
   }
 }

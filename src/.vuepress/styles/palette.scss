@@ -9,65 +9,74 @@
     "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas,
     "Liberation Mono", monospace;
 
-  --vp-c-accent: #2563eb;
-  --vp-c-accent-bg: #2563eb;
-  --vp-c-accent-hover: #1d4ed8;
-  --vp-c-accent-soft: rgba(37, 99, 235, 0.09);
+  // Mintlify 极净编辑文档风 · 浅色色盘（纯白纸感 + 纯黑主色 + 深翡翠绿单点缀）
+  --vp-c-accent: #0d7a55;
+  --vp-c-accent-bg: #0d7a55;
+  --vp-c-accent-hover: #095e41;
+  --vp-c-accent-soft: rgba(13, 122, 85, 0.085);
   --vp-c-accent-text: #ffffff;
 
   --vp-c-bg: #ffffff;
-  --vp-c-bg-soft: #f8fafc;
-  --vp-c-bg-alt: #f1f5f9;
+  --vp-c-bg-soft: #f5f6f7;
+  --vp-c-bg-alt: #eceef0;
   --vp-c-bg-elv: #ffffff;
   --vp-c-bg-elv-soft: rgba(255, 255, 255, 0.92);
 
-  --vp-c-text: #0f172a;
-  --vp-c-text-mute: #475569;
-  --vp-c-text-subtle: #64748b;
+  --vp-c-text: #0a0b0d;
+  --vp-c-text-mute: #4b5563;
+  --vp-c-text-subtle: #717784;
 
-  --vp-c-border: #e2e8f0;
-  --vp-c-divider: #e9eef5;
-  --vp-c-border-hard: #cbd5e1;
-  --vp-c-shadow: rgba(15, 23, 42, 0.06);
+  --vp-c-border: #e4e7eb;
+  --vp-c-divider: #eaecef;
+  --vp-c-border-hard: #cfd5dc;
+  --vp-c-shadow: rgba(10, 11, 13, 0.06);
 
-  --vp-c-control: rgba(15, 23, 42, 0.05);
-  --vp-c-control-hover: rgba(15, 23, 42, 0.09);
+  --vp-c-control: rgba(10, 11, 13, 0.045);
+  --vp-c-control-hover: rgba(10, 11, 13, 0.085);
 
-  --code-c-bg: #f6f8fa;
-  --code-c-highlight-bg: rgba(37, 99, 235, 0.08);
+  --mint-cta-bg: #0a0b0d;
+  --mint-cta-text: #ffffff;
+  --mint-cta-hover: #26292e;
+
+  --code-c-bg: #f6f7f8;
+  --code-c-highlight-bg: rgba(13, 122, 85, 0.08);
   --navbar-height: 3.5rem;
   --navbar-mobile-height: 3.25rem;
-  --sidebar-width: 17.5rem;
+  --sidebar-width: 17rem;
   --sidebar-mobile-width: 18rem;
   --content-width: 780px;
-  --home-page-width: 1120px;
+  --home-page-width: 1180px;
 }
 
 [data-theme="dark"] {
-  --vp-c-accent: #60a5fa;
-  --vp-c-accent-bg: #2563eb;
-  --vp-c-accent-hover: #3b82f6;
-  --vp-c-accent-soft: rgba(96, 165, 250, 0.14);
-  --vp-c-accent-text: #ffffff;
+  --vp-c-accent: #34d399;
+  --vp-c-accent-bg: #059669;
+  --vp-c-accent-hover: #10b981;
+  --vp-c-accent-soft: rgba(52, 211, 153, 0.12);
+  --vp-c-accent-text: #052e1f;
 
-  --vp-c-bg: #0b0f19;
-  --vp-c-bg-soft: #111827;
-  --vp-c-bg-alt: #161f32;
-  --vp-c-bg-elv: #131b2c;
-  --vp-c-bg-elv-soft: rgba(11, 15, 25, 0.92);
+  --vp-c-bg: #0b0d0e;
+  --vp-c-bg-soft: #14171a;
+  --vp-c-bg-alt: #1b2024;
+  --vp-c-bg-elv: #121518;
+  --vp-c-bg-elv-soft: rgba(11, 13, 14, 0.92);
 
-  --vp-c-text: #e6edf7;
-  --vp-c-text-mute: #94a3b8;
-  --vp-c-text-subtle: #64748b;
+  --vp-c-text: #f3f5f7;
+  --vp-c-text-mute: #9ca3af;
+  --vp-c-text-subtle: #6b7280;
 
-  --vp-c-border: rgba(148, 163, 184, 0.16);
-  --vp-c-divider: rgba(148, 163, 184, 0.11);
-  --vp-c-border-hard: rgba(148, 163, 184, 0.28);
-  --vp-c-shadow: rgba(0, 0, 0, 0.35);
+  --vp-c-border: rgba(255, 255, 255, 0.1);
+  --vp-c-divider: rgba(255, 255, 255, 0.075);
+  --vp-c-border-hard: rgba(255, 255, 255, 0.2);
+  --vp-c-shadow: rgba(0, 0, 0, 0.42);
 
-  --vp-c-control: rgba(148, 163, 184, 0.12);
-  --vp-c-control-hover: rgba(148, 163, 184, 0.2);
+  --vp-c-control: rgba(255, 255, 255, 0.06);
+  --vp-c-control-hover: rgba(255, 255, 255, 0.11);
 
-  --code-c-bg: #111827;
-  --code-c-highlight-bg: rgba(96, 165, 250, 0.14);
+  --mint-cta-bg: #f3f5f7;
+  --mint-cta-text: #0b0d0e;
+  --mint-cta-hover: #dde2e7;
+
+  --code-c-bg: #121518;
+  --code-c-highlight-bg: rgba(52, 211, 153, 0.12);
 }
