@@ -1,0 +1,128 @@
+name: Sync RSS feeds and open digest issue
+
+on:
+  schedule:
+    # 每天北京时间 09:00（UTC 01:00）自动巡检多源 RSS 动态
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      create_issue:
+        description: "有重点源新增动态时自动创建选题雷达 Issue"
+        required: false
+        type: boolean
+        default: true
+
+concurrency:
+  group: rss-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      commit_sha: ${{ steps.commit.outputs.commit_sha }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch and merge RSS feeds
+        run: node scripts/sync-rss.mjs --digest-output /tmp/rss-digest.json
+
+      - name: Format and verify snapshot when changed
+        id: check
+        run: |
+          if git diff --quiet -- src/.vuepress/data/rss-feed-data.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No RSS feed changes detected."
+          else
+            npx prettier --write src/.vuepress/data/rss-feed-data.json
+            npm test
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit and push updated snapshot
+        id: commit
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/.vuepress/data/rss-feed-data.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          HUSKY=0 git commit -m "chore(rss): 同步多源技术订阅动态"
+          git push origin main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Create RSS digest issue when new items arrive
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.create_issue }}
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("node:fs");
+            const digestPath = "/tmp/rss-digest.json";
+            if (!fs.existsSync(digestPath)) {
+              core.info("No digest file generated.");
+              return;
+            }
+            const digest = JSON.parse(fs.readFileSync(digestPath, "utf8"));
+            if (!digest || !digest.count || digest.count <= 0) {
+              core.info("No new notify-enabled RSS items; skipping issue creation.");
+              return;
+            }
+
+            const { owner, repo } = context.repo;
+            const labelName = "rss-digest";
+
+            try {
+              await github.rest.issues.getLabel({ owner, repo, name: labelName });
+            } catch (error) {
+              if (error.status === 404) {
+                await github.rest.issues.createLabel({
+                  owner,
+                  repo,
+                  name: labelName,
+                  color: "1d4ed8",
+                  description: "RSS 订阅雷达自动生成的选题提醒",
+                });
+              }
+            }
+
+            const issue = await github.rest.issues.create({
+              owner,
+              repo,
+              title: digest.title,
+              body: digest.body,
+              labels: [labelName],
+            });
+            core.info(`Created RSS digest issue #${issue.data.number}: ${issue.data.html_url}`);
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      ref: ${{ needs.sync.outputs.commit_sha }}
+    secrets: inherit

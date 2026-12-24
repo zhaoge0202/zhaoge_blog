@@ -1,6 +1,6 @@
 {
   "$comment": "自动生成的内容清单快照，请勿手改。新增/删除笔记后运行 `npm run manifest:update` 刷新。",
-  "count": 557,
+  "count": 558,
   "files": [
     "src/README.md",
     "src/about-the-author/README.md",
@@ -335,6 +335,7 @@
     "src/engineering/engineering-testing-strategy.md",
     "src/engineering/engineering-unit-test-junit5.md",
     "src/engineering/engineering-user-story-ac.md",
+    "src/feeds/README.md",
     "src/high-availability/README.md",
     "src/high-availability/high-availability-arthas-diagnostics.md",
     "src/high-availability/high-availability-circuit-breaker.md",

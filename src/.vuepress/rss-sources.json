@@ -1,0 +1,115 @@
+{
+  "maxItemsPerSource": 15,
+  "maxTotalItems": 160,
+  "maxSummaryLength": 160,
+  "sources": [
+    {
+      "id": "poteto-fyi",
+      "name": "poteto.fyi",
+      "category": "AI 工程",
+      "siteUrl": "https://poteto.fyi/",
+      "feedUrl": "https://poteto.fyi/feed.xml",
+      "language": "zh",
+      "description": "Lauren Tan (@poteto) 的 Agent 工程、提示词与 pstack 中文一手整理站",
+      "maxItems": 20,
+      "enabled": true,
+      "notify": true
+    },
+    {
+      "id": "simon-willison",
+      "name": "Simon Willison",
+      "category": "AI 工程",
+      "siteUrl": "https://simonwillison.net/",
+      "feedUrl": "https://simonwillison.net/atom/everything/",
+      "language": "en",
+      "description": "LLM、Coding Agent 与开源工具链高频一线实战笔记",
+      "maxItems": 12,
+      "enabled": true,
+      "notify": false
+    },
+    {
+      "id": "inside-java",
+      "name": "Inside.java",
+      "category": "Java 生态",
+      "siteUrl": "https://inside.java/",
+      "feedUrl": "https://inside.java/feed.xml",
+      "language": "en",
+      "description": "Oracle Java 团队官方博客，覆盖 JVM、虚拟线程、GC 与新版本演进",
+      "maxItems": 15,
+      "enabled": true,
+      "notify": true
+    },
+    {
+      "id": "spring-blog",
+      "name": "Spring Blog",
+      "category": "Java 生态",
+      "siteUrl": "https://spring.io/blog",
+      "feedUrl": "https://spring.io/blog.atom",
+      "language": "en",
+      "description": "Spring Boot、Spring AI 与 Spring Cloud 官方发布与技术动态",
+      "maxItems": 15,
+      "enabled": true,
+      "notify": true
+    },
+    {
+      "id": "rabbitmq-blog",
+      "name": "RabbitMQ Blog",
+      "category": "数据库与中间件",
+      "siteUrl": "https://www.rabbitmq.com/blog",
+      "feedUrl": "https://www.rabbitmq.com/blog/rss.xml",
+      "language": "en",
+      "description": "RabbitMQ 4.x、Quorum Queue、Streams 与消息系统官方技术博客",
+      "maxItems": 12,
+      "enabled": true,
+      "notify": true
+    },
+    {
+      "id": "redis-blog",
+      "name": "Redis Blog",
+      "category": "数据库与中间件",
+      "siteUrl": "https://redis.io/blog/",
+      "feedUrl": "https://redis.io/blog/feed/",
+      "language": "en",
+      "description": "Redis 官方架构动态、数据结构演进与向量检索实践",
+      "maxItems": 12,
+      "enabled": true,
+      "notify": true
+    },
+    {
+      "id": "meituan-tech",
+      "name": "美团技术团队",
+      "category": "架构与工程",
+      "siteUrl": "https://tech.meituan.com/",
+      "feedUrl": "https://tech.meituan.com/feed/",
+      "language": "zh",
+      "description": "国内一线大规模后端架构、数据库、高可用与 AI 工程落地实践",
+      "maxItems": 15,
+      "enabled": true,
+      "notify": true
+    },
+    {
+      "id": "cloudflare-blog",
+      "name": "Cloudflare Blog",
+      "category": "架构与工程",
+      "siteUrl": "https://blog.cloudflare.com/",
+      "feedUrl": "https://blog.cloudflare.com/rss/",
+      "language": "en",
+      "description": "全球边缘网络、协议底层、高可用架构与故障复盘标杆",
+      "maxItems": 12,
+      "enabled": true,
+      "notify": false
+    },
+    {
+      "id": "martin-fowler",
+      "name": "Martin Fowler",
+      "category": "架构与工程",
+      "siteUrl": "https://martinfowler.com/",
+      "feedUrl": "https://martinfowler.com/feed.atom",
+      "language": "en",
+      "description": "软件架构设计、代码重构与 AI 时代工程方法论深度长文",
+      "maxItems": 12,
+      "enabled": true,
+      "notify": true
+    }
+  ]
+}

@@ -15,6 +15,8 @@
     "lint:md": "markdownlint-cli2",
     "lint": "prettier --check . && markdownlint-cli2",
     "media:sync": "node scripts/sync-media.mjs",
+    "rss:sync": "node scripts/sync-rss.mjs",
+    "rss:sync:dry": "node scripts/sync-rss.mjs --dry-run",
     "manifest:update": "node scripts/update-content-manifest.mjs",
     "private:init": "node scripts/private-repo.mjs init",
     "private:save": "node scripts/private-repo.mjs save",

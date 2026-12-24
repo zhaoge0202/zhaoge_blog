@@ -201,6 +201,7 @@ export const navigationSidebar = {
     },
   ],
   "/roadmap/": [""],
+  "/feeds/": [""],
   "/open-source-project/": [
     "",
     "source-reading-spring-entry",

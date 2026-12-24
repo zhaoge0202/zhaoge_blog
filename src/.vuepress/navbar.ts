@@ -80,6 +80,7 @@ const navbar = [
     icon: "mdi:book-open-page-variant-outline",
     children: [
       { text: "学习路线", icon: "mdi:map-outline", link: "/roadmap/" },
+      { text: "订阅动态", icon: "mdi:rss", link: "/feeds/" },
       { text: "开源项目", icon: "mdi:github", link: "/open-source-project/" },
       { text: "技术书籍", icon: "mdi:bookshelf", link: "/books/" },
       {
