@@ -2,7 +2,6 @@ import { defineClientConfig, withBase } from "vuepress/client";
 import { h } from "vue";
 import DeferredLayoutToggle from "./components/DeferredLayoutToggle.vue";
 import ClickImagePreview from "./components/ClickImagePreview.vue";
-import FullscreenToggle from "./components/FullscreenToggle.vue";
 
 const CHUNK_LOAD_ERROR_PATTERN =
   /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Unable to preload CSS/i;
@@ -129,9 +128,5 @@ export default defineClientConfig({
       });
     }
   },
-  rootComponents: [
-    () => h(DeferredLayoutToggle),
-    () => h(FullscreenToggle),
-    () => h(ClickImagePreview),
-  ],
+  rootComponents: [() => h(DeferredLayoutToggle), () => h(ClickImagePreview)],
 });

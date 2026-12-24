@@ -1,24 +1,73 @@
 :root {
-  --vp-c-accent: #1155ff;
-  --vp-c-accent-bg: #1155ff;
-  --vp-c-accent-hover: #0c47c4;
+  --vp-font:
+    "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --vp-font-heading:
+    "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --vp-font-mono:
+    "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas,
+    "Liberation Mono", monospace;
+
+  --vp-c-accent: #2563eb;
+  --vp-c-accent-bg: #2563eb;
+  --vp-c-accent-hover: #1d4ed8;
+  --vp-c-accent-soft: rgba(37, 99, 235, 0.09);
   --vp-c-accent-text: #ffffff;
-  --vp-c-bg: #f6f9fc;
-  --vp-c-bg-soft: #e9eff8;
-  --vp-c-bg-alt: #f0f4fb;
-  --vp-c-text: #1f2a3d;
-  --vp-c-text-mute: #5c6b7a;
-  --vp-c-border: rgba(20, 60, 120, 0.14);
+
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-soft: #f8fafc;
+  --vp-c-bg-alt: #f1f5f9;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-elv-soft: rgba(255, 255, 255, 0.92);
+
+  --vp-c-text: #0f172a;
+  --vp-c-text-mute: #475569;
+  --vp-c-text-subtle: #64748b;
+
+  --vp-c-border: #e2e8f0;
+  --vp-c-divider: #e9eef5;
+  --vp-c-border-hard: #cbd5e1;
+  --vp-c-shadow: rgba(15, 23, 42, 0.06);
+
+  --vp-c-control: rgba(15, 23, 42, 0.05);
+  --vp-c-control-hover: rgba(15, 23, 42, 0.09);
+
+  --code-c-bg: #f6f8fa;
+  --code-c-highlight-bg: rgba(37, 99, 235, 0.08);
+  --navbar-height: 3.5rem;
+  --navbar-mobile-height: 3.25rem;
+  --sidebar-width: 17.5rem;
+  --sidebar-mobile-width: 18rem;
+  --content-width: 780px;
+  --home-page-width: 1120px;
 }
 
 [data-theme="dark"] {
-  --vp-c-accent: #3b9eff;
-  --vp-c-accent-bg: #0e4fd6;
-  --vp-c-accent-hover: #1f6fff;
-  --vp-c-bg: #0b1220;
-  --vp-c-bg-soft: #121a2e;
-  --vp-c-bg-alt: #0e1626;
-  --vp-c-text: #e8eefc;
-  --vp-c-text-mute: #9fb4d4;
-  --vp-c-border: rgba(120, 160, 220, 0.14);
+  --vp-c-accent: #60a5fa;
+  --vp-c-accent-bg: #2563eb;
+  --vp-c-accent-hover: #3b82f6;
+  --vp-c-accent-soft: rgba(96, 165, 250, 0.14);
+  --vp-c-accent-text: #ffffff;
+
+  --vp-c-bg: #0b0f19;
+  --vp-c-bg-soft: #111827;
+  --vp-c-bg-alt: #161f32;
+  --vp-c-bg-elv: #131b2c;
+  --vp-c-bg-elv-soft: rgba(11, 15, 25, 0.92);
+
+  --vp-c-text: #e6edf7;
+  --vp-c-text-mute: #94a3b8;
+  --vp-c-text-subtle: #64748b;
+
+  --vp-c-border: rgba(148, 163, 184, 0.16);
+  --vp-c-divider: rgba(148, 163, 184, 0.11);
+  --vp-c-border-hard: rgba(148, 163, 184, 0.28);
+  --vp-c-shadow: rgba(0, 0, 0, 0.35);
+
+  --vp-c-control: rgba(148, 163, 184, 0.12);
+  --vp-c-control-hover: rgba(148, 163, 184, 0.2);
+
+  --code-c-bg: #111827;
+  --code-c-highlight-bg: rgba(96, 165, 250, 0.14);
 }

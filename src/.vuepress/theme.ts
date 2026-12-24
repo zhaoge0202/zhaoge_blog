@@ -40,6 +40,7 @@ export default hopeTheme({
   docsDir: "src",
   navbar,
   sidebar,
+  hideSiteNameOnMobile: false,
   pure: true,
   focus: false,
   darkmode: "toggle",
@@ -48,8 +49,11 @@ export default hopeTheme({
   contributors: false,
   editLink: false,
   print: false,
-  displayFooter: false,
-  pageInfo: ["Author", "Date", "Category", "Tag", "Word", "ReadingTime"],
+  displayFooter: true,
+  footer:
+    '<a href="/roadmap/">学习路线</a> · <a href="/feeds/">订阅动态</a> · <a href="/about-the-author/">关于作者</a> · <a href="/rss.xml">RSS</a>',
+  copyright: "拾级 · 持续校验与修订的后端知识库",
+  pageInfo: ["Date", "Category", "Tag", "ReadingTime"],
   blog: {
     intro: "/about-the-author/",
     medias: {

@@ -1,75 +1,78 @@
 <template>
-  <button
-    v-if="shouldShow"
-    class="layout-toggle-btn"
-    :class="{ 'is-hidden': isHidden }"
-    :title="isHidden ? '退出沉浸式阅读' : '沉浸式阅读'"
-    @click="toggleLayout"
+  <div
+    v-if="shouldShow && !isHomePage"
+    class="reading-dock"
+    :class="{ 'is-immersive': isHidden }"
+    role="toolbar"
+    aria-label="阅读工具"
   >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+    <button
+      class="layout-toggle-btn"
+      :class="{ 'is-hidden': isHidden }"
+      type="button"
+      :aria-pressed="isHidden"
+      :aria-label="isHidden ? '退出专注阅读' : '专注阅读（隐藏侧栏与导航）'"
+      :title="isHidden ? '退出专注阅读' : '专注阅读（隐藏侧栏与导航）'"
+      @click="toggleLayout"
     >
-      <path
-        v-if="!isHidden"
-        d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"
-      />
-      <path
-        v-else
-        d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"
-      />
-    </svg>
-    <span>{{ isHidden ? "退出沉浸" : "沉浸阅读" }}</span>
-  </button>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.85"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M9 3v18" />
+        <path v-if="!isHidden" d="m16 15-3-3 3-3" />
+        <path v-else d="m14 9 3 3-3 3" />
+      </svg>
+    </button>
+    <span class="reading-dock-sep" aria-hidden="true" />
+    <FullscreenToggle />
+  </div>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { usePageData } from "vuepress/client";
+import FullscreenToggle from "./FullscreenToggle.vue";
 
 const STORAGE_KEY = "interview-layout-hidden";
 const isHidden = ref(false);
 const shouldShow = ref(false);
 const pageData = usePageData();
 
-const originalTitle = computed(() => {
-  const siteTitle = "Java 面试进阶指南";
-  const title = pageData.value.title;
-
-  return title ? `${title} | ${siteTitle}` : siteTitle;
-});
+const isHomePage = computed(
+  () =>
+    pageData.value.path === "/" || pageData.value.frontmatter?.home === true,
+);
 
 const applyState = (hidden: boolean) => {
   if (typeof document === "undefined") return;
 
-  document.documentElement.classList.toggle("layout-hidden", hidden);
-  document.title = hidden
-    ? "Java 面试进阶指南 - 沉浸式阅读"
-    : originalTitle.value;
+  // 首页不进入隐藏导航态，避免回到首页时丢失顶部入口
+  document.documentElement.classList.toggle(
+    "layout-hidden",
+    hidden && !isHomePage.value,
+  );
 };
 
 const toggleLayout = () => {
   isHidden.value = !isHidden.value;
 };
 
-watch(isHidden, (hidden) => {
+watch([isHidden, isHomePage], ([hidden]) => {
   applyState(hidden);
-  window.localStorage?.setItem(STORAGE_KEY, String(hidden));
+  if (typeof window !== "undefined") {
+    window.localStorage?.setItem(STORAGE_KEY, String(hidden));
+  }
 });
-
-watch(
-  () => pageData.value.path,
-  () => {
-    if (isHidden.value) applyState(true);
-  },
-);
 
 onMounted(() => {
   const show = () => {
@@ -77,9 +80,9 @@ onMounted(() => {
   };
 
   if ("requestIdleCallback" in window) {
-    window.requestIdleCallback(show, { timeout: 1500 });
+    window.requestIdleCallback(show, { timeout: 1200 });
   } else {
-    window.setTimeout(show, 800);
+    window.setTimeout(show, 600);
   }
 
   if (window.localStorage?.getItem(STORAGE_KEY) === "true") {
@@ -87,44 +90,82 @@ onMounted(() => {
     applyState(true);
   }
 });
+
+onBeforeUnmount(() => {
+  if (typeof document !== "undefined") {
+    document.documentElement.classList.remove("layout-hidden");
+  }
+});
 </script>
 
 <style scoped lang="scss">
-.layout-toggle-btn {
+.reading-dock {
   position: fixed;
-  right: 20px;
-  bottom: 150px;
-  z-index: 999;
-  display: flex;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 120;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 0.55rem 0.9rem;
-  border: 1px solid var(--home-border);
-  border-radius: 999px;
-  background: var(--home-surface-strong);
-  color: var(--vp-c-text);
-  box-shadow: var(--home-shadow);
-  cursor: pointer;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 10px;
+  background: var(--vp-c-bg-elv);
+  box-shadow: 0 2px 10px var(--vp-c-shadow);
+  opacity: 0.72;
   transition:
-    transform 0.2s ease,
-    border-color 0.2s ease,
-    background 0.2s ease;
+    opacity 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
 
-  &:hover {
-    transform: translateY(-1px);
-    border-color: var(--vp-c-accent);
-    color: var(--vp-c-accent);
-  }
-
-  &.is-hidden {
-    background: var(--vp-c-accent-bg);
-    border-color: var(--vp-c-accent-bg);
-    color: #fff;
+  &:hover,
+  &:focus-within,
+  &.is-immersive {
+    opacity: 1;
+    border-color: var(--vp-c-border-hard);
   }
 }
 
-@media (max-width: 959px) {
-  .layout-toggle-btn {
+.reading-dock-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--vp-c-divider);
+}
+
+.layout-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--vp-c-text-mute);
+  cursor: pointer;
+  transition:
+    color 0.16s ease,
+    background-color 0.16s ease;
+
+  &:hover {
+    background: var(--vp-c-control);
+    color: var(--vp-c-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--vp-c-accent);
+    outline-offset: -2px;
+  }
+
+  &.is-hidden {
+    background: var(--vp-c-accent-soft);
+    color: var(--vp-c-accent);
+  }
+}
+
+@media (max-width: 1199px) {
+  .reading-dock {
     display: none;
   }
 }

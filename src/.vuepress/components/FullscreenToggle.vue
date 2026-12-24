@@ -1,10 +1,11 @@
 <template>
-  <div v-if="shouldShow" class="fullscreen-toggle">
+  <div class="fullscreen-toggle-inline">
     <button
-      class="fullscreen-toggle-btn"
+      class="reading-dock-btn"
       :class="{ 'is-active': isFullscreen }"
       type="button"
       :aria-pressed="isFullscreen"
+      :aria-label="title"
       :title="title"
       @click="toggle"
     >
@@ -15,9 +16,10 @@
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        stroke-width="2"
+        stroke-width="1.85"
         stroke-linecap="round"
         stroke-linejoin="round"
+        aria-hidden="true"
       >
         <path
           v-if="!isFullscreen"
@@ -28,9 +30,8 @@
           d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"
         />
       </svg>
-      <span>{{ isFullscreen ? "退出全屏" : "全屏" }}</span>
     </button>
-    <p v-if="hint" class="fullscreen-toggle-hint">{{ hint }}</p>
+    <p v-if="hint" class="fullscreen-toggle-hint" role="status">{{ hint }}</p>
   </div>
 </template>
 
@@ -48,15 +49,12 @@ type FullscreenDocument = Document & {
   webkitExitFullscreen?: () => Promise<void> | void;
 };
 
-const shouldShow = ref(false);
 const isFullscreen = ref(false);
 const hint = ref("");
 const supported = ref(true);
 let hintTimer: number | undefined;
 
-const title = computed(() =>
-  isFullscreen.value ? "退出浏览器全屏" : "让文档占满整个屏幕",
-);
+const title = computed(() => (isFullscreen.value ? "退出全屏" : "全屏阅读"));
 
 const doc = (): FullscreenDocument => document as unknown as FullscreenDocument;
 
@@ -125,7 +123,7 @@ const toggle = async () => {
     showHint(
       supported.value
         ? "浏览器拒绝了全屏请求，请按 F11（macOS：⌃⌘F）手动全屏"
-        : "当前环境（内嵌预览 / iframe）不允许页面全屏，请在新标签页打开，或按 F11（macOS：⌃⌘F）",
+        : "当前环境不允许页面全屏，请在新标签页打开，或按 F11（macOS：⌃⌘F）",
     );
   } finally {
     sync();
@@ -135,17 +133,6 @@ const toggle = async () => {
 onMounted(() => {
   detectSupport();
   sync();
-
-  const show = () => {
-    shouldShow.value = true;
-  };
-
-  if ("requestIdleCallback" in window) {
-    window.requestIdleCallback(show, { timeout: 1500 });
-  } else {
-    window.setTimeout(show, 800);
-  }
-
   document.addEventListener("fullscreenchange", sync);
   document.addEventListener("webkitfullscreenchange", sync);
 });
@@ -158,62 +145,59 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped lang="scss">
-.fullscreen-toggle {
-  position: fixed;
-  right: 20px;
-  bottom: 205px;
-  z-index: 999;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
+.fullscreen-toggle-inline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
 }
 
-.fullscreen-toggle-btn {
-  display: flex;
+.reading-dock-btn {
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 0.55rem 0.9rem;
-  border: 1px solid var(--home-border);
-  border-radius: 999px;
-  background: var(--home-surface-strong);
-  color: var(--vp-c-text);
-  box-shadow: var(--home-shadow);
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--vp-c-text-mute);
   cursor: pointer;
   transition:
-    transform 0.2s ease,
-    border-color 0.2s ease,
-    background 0.2s ease;
+    color 0.16s ease,
+    background-color 0.16s ease;
 
   &:hover {
-    transform: translateY(-1px);
-    border-color: var(--vp-c-accent);
-    color: var(--vp-c-accent);
+    background: var(--vp-c-control);
+    color: var(--vp-c-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--vp-c-accent);
+    outline-offset: -2px;
   }
 
   &.is-active {
-    background: var(--vp-c-accent-bg);
-    border-color: var(--vp-c-accent-bg);
-    color: #fff;
+    background: var(--vp-c-accent-soft);
+    color: var(--vp-c-accent);
   }
 }
 
 .fullscreen-toggle-hint {
-  max-width: 15rem;
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.5rem);
+  width: max-content;
+  max-width: 16rem;
   margin: 0;
-  padding: 0.4rem 0.6rem;
-  border: 1px solid var(--home-border);
-  border-radius: 0.5rem;
-  background: var(--home-surface);
-  color: var(--home-muted);
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 8px;
+  background: var(--vp-c-bg-elv);
+  color: var(--vp-c-text-mute);
+  box-shadow: 0 4px 14px var(--vp-c-shadow);
   font-size: 0.75rem;
-  line-height: 1.4;
-  text-align: right;
-}
-
-@media (max-width: 959px) {
-  .fullscreen-toggle {
-    display: none;
-  }
+  line-height: 1.45;
+  text-align: left;
 }
 </style>
