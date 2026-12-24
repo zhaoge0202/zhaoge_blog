@@ -11,8 +11,8 @@ tag:
   - "进阶"
   - "体系化"
 prev:
-  text: "RabbitMQ 的 Exchange 路由和 AMQP 模型是怎么回事？"
-  link: "/high-performance/high-performance-rabbitmq-routing-model.html"
+  text: "RabbitMQ 有哪几种工作模式？不同业务场景怎么选？"
+  link: "/high-performance/high-performance-rabbitmq-work-modes.html"
 next:
   text: "RabbitMQ 延迟消息和死信队列怎么落地？"
   link: "/high-performance/high-performance-rabbitmq-delay-and-dlq.html"
@@ -40,7 +40,7 @@ next:
 
 `basicPublish` 是异步 API，方法返回时消息通常只在客户端的发送缓冲区里。TCP 也不保证对端已处理。所以“发送没抛异常”只说明写 socket 没失败，什么都证明不了。
 
-RabbitMQ 提供了一个 AMQP 扩展叫 **Publisher Confirm**：`confirmSelect()` 之后，每条消息会被分配一个从 1 开始自增的序号（sequence number），Broker 处理后通过 `basic.ack`（确认）或 `basic.nack`（失败）回调告知，回调里带 `multiple` 标志表示“到此序号为止全部确认”。
+RabbitMQ 提供了一个 AMQP 扩展叫 **Publisher Confirm**（它也是官方 7 种工作模式中可正交叠加的第 7 种模式；单条同步、批量同步与异步回调三种发送策略的吞吐取舍见[RabbitMQ 工作模式篇](./high-performance-rabbitmq-work-modes.html)）：`confirmSelect()` 之后，每条消息会被分配一个从 1 开始自增的序号（sequence number），Broker 处理后通过 `basic.ack`（确认）或 `basic.nack`（失败）回调告知，回调里带 `multiple` 标志表示“到此序号为止全部确认”。
 
 ```java
 channel.confirmSelect();
@@ -159,7 +159,7 @@ quorum queue 基于 Raft，靠多数派确认保证一致性，是现在“需�
 
 ### prefetch：消费端的限流阀
 
-`basicQos(prefetchCount)` 控制“一个消费者手上最多有多少条未确认消息”。这个值决定了并发度和内存风险：
+`basicQos(prefetchCount)` 控制“一个消费者手上最多有多少条未确认消息”。它同时扮演两个角色：一方面在工作队列（Work Queues）里配合手动 ack 把默认轮询切换成**公平分发（Fair dispatch）**（详见[工作模式篇](./high-performance-rabbitmq-work-modes.html)），另一方面决定了消费端的并发度和内存风险：
 
 | prefetch | 效果                                                          |
 | -------- | ------------------------------------------------------------- |

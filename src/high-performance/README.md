@@ -76,7 +76,7 @@ MySQL 索引与事务基础、Redis 缓存基础、RPC / 分布式基础。
 
 ### 4. RabbitMQ 路由与可靠性
 
-- AMQP 模型、Exchange 路由、队列类型与声明边界
+- AMQP 模型、Exchange 路由、7 种工作模式选型与声明边界
 - 可靠性三段、延迟消息与死信治理、线上常见坑
 
 ### 5. RocketMQ 存储与语义
@@ -110,6 +110,7 @@ MySQL 索引与事务基础、Redis 缓存基础、RPC / 分布式基础。
 ### RabbitMQ 路由与可靠性
 
 - [RabbitMQ 的 Exchange 路由和 AMQP 模型是怎么回事？](./high-performance-rabbitmq-routing-model.html) - 从连接、信道、虚拟主机讲到四种 Exchange 的匹配规则。
+- [RabbitMQ 有哪几种工作模式？不同业务场景怎么选？](./high-performance-rabbitmq-work-modes.html) - 从 Simple、Work Queues 到 RPC 与 Publisher Confirms，串讲七种工作模式的底层组合与业务选型。
 - [RabbitMQ 怎么保证消息不丢、不重复？](./high-performance-rabbitmq-reliability.html) - confirm 与 return、队列类型、ack 与 prefetch 的组合契约。
 - [RabbitMQ 延迟消息和死信队列怎么落地？](./high-performance-rabbitmq-delay-and-dlq.html) - TTL 队头判定的坑、五种延迟方案与重试退避。
 - [RabbitMQ 生产环境最容易踩哪些坑？](./high-performance-rabbitmq-ops-pitfalls.html) - 内存水位、单队列热点、网络分区和 Spring 默认值。

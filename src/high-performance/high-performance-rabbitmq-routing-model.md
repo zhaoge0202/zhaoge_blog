@@ -14,8 +14,8 @@ prev:
   text: "Kafka、RocketMQ、RabbitMQ 怎么选？"
   link: "/high-performance/high-performance-mq-selection.html"
 next:
-  text: "RabbitMQ 怎么保证消息不丢、不重复？"
-  link: "/high-performance/high-performance-rabbitmq-reliability.html"
+  text: "RabbitMQ 有哪几种工作模式？不同业务场景怎么选？"
+  link: "/high-performance/high-performance-rabbitmq-work-modes.html"
 ---
 
 # RabbitMQ 的 Exchange 路由和 AMQP 模型是怎么回事？
@@ -133,7 +133,7 @@ Queue C 绑定 binding key = order.paid
 
 最后一行是重点：**direct 下写错一个字母，消息不会报错，它只是谁都不匹配**。没有路由到任何队列的消息，默认被 Broker 直接丢弃（后面讲怎么兜）。
 
-顺带说一个特殊 Exchange：**默认 Exchange**（名字是空字符串 `""`），它是预声明的 direct 类型，绑定关系是“每个队列自动用自己的队列名当 binding key”。所以在很多示例里直接写 `basicPublish("", "my-queue", ...)` 就能投递——本质是走了默认 Exchange 的全等匹配。这个机制在 RPC 回复队列场景里很常用。
+顺带说一个特殊 Exchange：**默认 Exchange**（名字是空字符串 `""`），它是预声明的 direct 类型，绑定关系是“每个队列自动用自己的队列名当 binding key”。所以在很多示例里直接写 `basicPublish("", "my-queue", ...)` 就能投递——本质是走了默认 Exchange 的全等匹配。这个机制正是简单模式、工作队列以及 [RPC 回复队列模式](./high-performance-rabbitmq-work-modes.html)的底层基础。
 
 ### fanout：忽略 key，绑定即投递
 
@@ -178,6 +178,8 @@ headers 类型不看 routing key，而是匹配消息 `headers` 里的键值对�
 - `x-match: any`：匹配任意一个即可
 
 听起来很灵活，但它的匹配要在 Broker 侧逐条遍历 header 做比较，成本远高于字符串匹配，而且**路由规则藏在消息体属性里，运维在管理界面上根本看不出来消息为什么会去这个队列**。所以实践中的结论很干脆：除非你确实有“按任意属性组合路由”的极端需求，否则用 topic 表达。
+
+> 如果把上面的 Exchange 类型和多消费者关系组合起来，就对应面试常问的“RabbitMQ 工作模式”：默认 Exchange 对应**简单模式 / 工作队列**，`fanout` + 多队列对应**发布/订阅**，`direct` 对应**路由模式**，`topic` 对应**主题模式**，再叠加 **RPC** 和 **Publisher Confirms** 构成完整的官方 7 种模式。具体拆解、公平分发与业务选型见下一篇[RabbitMQ 有哪几种工作模式？不同业务场景怎么选？](./high-performance-rabbitmq-work-modes.html)。
 
 ## 路由失败：这一步最容易被跳过
 

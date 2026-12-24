@@ -817,6 +817,7 @@ export const knowledgeSidebar = {
       collapsible: true,
       children: [
         "high-performance-rabbitmq-routing-model",
+        "high-performance-rabbitmq-work-modes",
         "high-performance-rabbitmq-reliability",
         "high-performance-rabbitmq-delay-and-dlq",
         "high-performance-rabbitmq-ops-pitfalls",

@@ -1,6 +1,6 @@
 {
   "$comment": "自动生成的内容清单快照，请勿手改。新增/删除笔记后运行 `npm run manifest:update` 刷新。",
-  "count": 556,
+  "count": 557,
   "files": [
     "src/README.md",
     "src/about-the-author/README.md",
@@ -373,6 +373,7 @@
     "src/high-performance/high-performance-rabbitmq-ops-pitfalls.md",
     "src/high-performance/high-performance-rabbitmq-reliability.md",
     "src/high-performance/high-performance-rabbitmq-routing-model.md",
+    "src/high-performance/high-performance-rabbitmq-work-modes.md",
     "src/high-performance/high-performance-read-write-splitting-consistency.md",
     "src/high-performance/high-performance-rocketmq-architecture-storage.md",
     "src/high-performance/high-performance-rocketmq-ops-troubleshooting.md",

@@ -173,7 +173,7 @@ RabbitMQ 一个很典型的强项是 Exchange 路由模型灵活：
 - 多种消费者模式并存
 - 对 AMQP 生态兼容有要求
 
-它的使用门槛通常比较友好，但如果场景是超大吞吐日志流，很多团队会更偏 Kafka。
+它的使用门槛通常比较友好（具体路由规则与七种经典工作模式的场景选型见[Exchange 路由和 AMQP 模型](./high-performance-rabbitmq-routing-model.html)与[RabbitMQ 工作模式选型](./high-performance-rabbitmq-work-modes.html)），但如果场景是超大吞吐日志流，很多团队会更偏 Kafka。
 
 ### RabbitMQ 适合什么
 
