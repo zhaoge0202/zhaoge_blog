@@ -1,6 +1,6 @@
 {
-  "maxItemsPerSource": 15,
-  "maxTotalItems": 160,
+  "maxItemsPerSource": 50,
+  "maxTotalItems": 450,
   "maxSummaryLength": 160,
   "sources": [
     {
@@ -11,7 +11,8 @@
       "feedUrl": "https://poteto.fyi/feed.xml",
       "language": "zh",
       "description": "Lauren Tan (@poteto) 的 Agent 工程、提示词与 pstack 中文一手整理站",
-      "maxItems": 20,
+      "maxItems": 50,
+      "maxArchiveItems": 100,
       "enabled": true,
       "notify": true
     },
@@ -20,12 +21,52 @@
       "name": "Simon Willison",
       "category": "AI 工程",
       "siteUrl": "https://simonwillison.net/",
-      "feedUrl": "https://simonwillison.net/atom/everything/",
+      "feedUrl": "https://simonwillison.net/atom/entries/",
       "language": "en",
-      "description": "LLM、Coding Agent 与开源工具链高频一线实战笔记",
-      "maxItems": 12,
+      "description": "LLM、Coding Agent 与开源工具链深度长文（已过滤琐碎短摘）",
+      "maxItems": 30,
+      "maxArchiveItems": 80,
       "enabled": true,
-      "notify": false
+      "notify": true
+    },
+    {
+      "id": "lilian-weng",
+      "name": "Lil'Log",
+      "category": "AI 工程",
+      "siteUrl": "https://lilianweng.github.io/",
+      "feedUrl": "https://lilianweng.github.io/index.xml",
+      "language": "en",
+      "description": "翁荔的深度学习与 Agent 综述博客，LLM 架构与对齐原理标杆长文",
+      "maxItems": 25,
+      "maxArchiveItems": 60,
+      "enabled": true,
+      "notify": true
+    },
+    {
+      "id": "chip-huyen",
+      "name": "Chip Huyen",
+      "category": "AI 工程",
+      "siteUrl": "https://huyenchip.com/",
+      "feedUrl": "https://huyenchip.com/feed.xml",
+      "language": "en",
+      "description": "《AI Engineering》作者博客，聚焦 AI 系统设计、评测与生产落地",
+      "maxItems": 25,
+      "maxArchiveItems": 60,
+      "enabled": true,
+      "notify": true
+    },
+    {
+      "id": "eugene-yan",
+      "name": "Eugene Yan",
+      "category": "AI 工程",
+      "siteUrl": "https://eugeneyan.com/",
+      "feedUrl": "https://eugeneyan.com/rss/",
+      "language": "en",
+      "description": "LLM 应用架构、RAG、推荐系统与评测方法论一线工程复盘",
+      "maxItems": 25,
+      "maxArchiveItems": 60,
+      "enabled": true,
+      "notify": true
     },
     {
       "id": "inside-java",
@@ -35,7 +76,8 @@
       "feedUrl": "https://inside.java/feed.xml",
       "language": "en",
       "description": "Oracle Java 团队官方博客，覆盖 JVM、虚拟线程、GC 与新版本演进",
-      "maxItems": 15,
+      "maxItems": 50,
+      "maxArchiveItems": 80,
       "enabled": true,
       "notify": true
     },
@@ -47,7 +89,8 @@
       "feedUrl": "https://spring.io/blog.atom",
       "language": "en",
       "description": "Spring Boot、Spring AI 与 Spring Cloud 官方发布与技术动态",
-      "maxItems": 15,
+      "maxItems": 50,
+      "maxArchiveItems": 80,
       "enabled": true,
       "notify": true
     },
@@ -59,7 +102,8 @@
       "feedUrl": "https://www.rabbitmq.com/blog/rss.xml",
       "language": "en",
       "description": "RabbitMQ 4.x、Quorum Queue、Streams 与消息系统官方技术博客",
-      "maxItems": 12,
+      "maxItems": 50,
+      "maxArchiveItems": 80,
       "enabled": true,
       "notify": true
     },
@@ -71,7 +115,8 @@
       "feedUrl": "https://redis.io/blog/feed/",
       "language": "en",
       "description": "Redis 官方架构动态、数据结构演进与向量检索实践",
-      "maxItems": 12,
+      "maxItems": 50,
+      "maxArchiveItems": 80,
       "enabled": true,
       "notify": true
     },
@@ -83,7 +128,21 @@
       "feedUrl": "https://tech.meituan.com/feed/",
       "language": "zh",
       "description": "国内一线大规模后端架构、数据库、高可用与 AI 工程落地实践",
-      "maxItems": 15,
+      "maxItems": 50,
+      "maxArchiveItems": 80,
+      "enabled": true,
+      "notify": true
+    },
+    {
+      "id": "github-engineering",
+      "name": "GitHub Engineering",
+      "category": "架构与工程",
+      "siteUrl": "https://github.blog/engineering/",
+      "feedUrl": "https://github.blog/engineering.atom",
+      "language": "en",
+      "description": "GitHub 官方工程博客，覆盖超大规模基础设施、平台安全与 Copilot 架构",
+      "maxItems": 30,
+      "maxArchiveItems": 80,
       "enabled": true,
       "notify": true
     },
@@ -95,7 +154,8 @@
       "feedUrl": "https://blog.cloudflare.com/rss/",
       "language": "en",
       "description": "全球边缘网络、协议底层、高可用架构与故障复盘标杆",
-      "maxItems": 12,
+      "maxItems": 25,
+      "maxArchiveItems": 60,
       "enabled": true,
       "notify": false
     },
@@ -107,7 +167,8 @@
       "feedUrl": "https://martinfowler.com/feed.atom",
       "language": "en",
       "description": "软件架构设计、代码重构与 AI 时代工程方法论深度长文",
-      "maxItems": 12,
+      "maxItems": 50,
+      "maxArchiveItems": 80,
       "enabled": true,
       "notify": true
     }

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T08:37:25.944Z",
+  "updatedAt": "2026-12-24T09:09:49.161Z",
   "sources": [
     {
       "id": "poteto-fyi",
@@ -11,21 +11,60 @@
       "description": "Lauren Tan (@poteto) 的 Agent 工程、提示词与 pstack 中文一手整理站",
       "notify": true,
       "status": "ok",
-      "itemCount": 20,
-      "lastFetchedAt": "2026-12-24T08:37:25.944Z"
+      "itemCount": 40,
+      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
     },
     {
       "id": "simon-willison",
       "name": "Simon Willison",
       "category": "AI 工程",
       "siteUrl": "https://simonwillison.net/",
-      "feedUrl": "https://simonwillison.net/atom/everything/",
+      "feedUrl": "https://simonwillison.net/atom/entries/",
       "language": "en",
-      "description": "LLM、Coding Agent 与开源工具链高频一线实战笔记",
-      "notify": false,
+      "description": "LLM、Coding Agent 与开源工具链深度长文（已过滤琐碎短摘）",
+      "notify": true,
       "status": "ok",
-      "itemCount": 12,
-      "lastFetchedAt": "2026-12-24T08:37:25.944Z"
+      "itemCount": 15,
+      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
+    },
+    {
+      "id": "lilian-weng",
+      "name": "Lil'Log",
+      "category": "AI 工程",
+      "siteUrl": "https://lilianweng.github.io/",
+      "feedUrl": "https://lilianweng.github.io/index.xml",
+      "language": "en",
+      "description": "翁荔的深度学习与 Agent 综述博客，LLM 架构与对齐原理标杆长文",
+      "notify": true,
+      "status": "ok",
+      "itemCount": 25,
+      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
+    },
+    {
+      "id": "chip-huyen",
+      "name": "Chip Huyen",
+      "category": "AI 工程",
+      "siteUrl": "https://huyenchip.com/",
+      "feedUrl": "https://huyenchip.com/feed.xml",
+      "language": "en",
+      "description": "《AI Engineering》作者博客，聚焦 AI 系统设计、评测与生产落地",
+      "notify": true,
+      "status": "ok",
+      "itemCount": 10,
+      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
+    },
+    {
+      "id": "eugene-yan",
+      "name": "Eugene Yan",
+      "category": "AI 工程",
+      "siteUrl": "https://eugeneyan.com/",
+      "feedUrl": "https://eugeneyan.com/rss/",
+      "language": "en",
+      "description": "LLM 应用架构、RAG、推荐系统与评测方法论一线工程复盘",
+      "notify": true,
+      "status": "ok",
+      "itemCount": 25,
+      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
     },
     {
       "id": "inside-java",
@@ -38,7 +77,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 10,
-      "lastFetchedAt": "2026-12-24T08:37:25.944Z"
+      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
     },
     {
       "id": "spring-blog",
@@ -51,7 +90,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 4,
-      "lastFetchedAt": "2026-12-24T08:37:25.944Z"
+      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
     },
     {
       "id": "rabbitmq-blog",
@@ -63,8 +102,8 @@
       "description": "RabbitMQ 4.x、Quorum Queue、Streams 与消息系统官方技术博客",
       "notify": true,
       "status": "ok",
-      "itemCount": 12,
-      "lastFetchedAt": "2026-12-24T08:37:25.944Z"
+      "itemCount": 20,
+      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
     },
     {
       "id": "redis-blog",
@@ -76,8 +115,8 @@
       "description": "Redis 官方架构动态、数据结构演进与向量检索实践",
       "notify": true,
       "status": "ok",
-      "itemCount": 12,
-      "lastFetchedAt": "2026-12-24T08:37:25.944Z"
+      "itemCount": 50,
+      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
     },
     {
       "id": "meituan-tech",
@@ -90,7 +129,20 @@
       "notify": true,
       "status": "ok",
       "itemCount": 10,
-      "lastFetchedAt": "2026-12-24T08:37:25.944Z"
+      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
+    },
+    {
+      "id": "github-engineering",
+      "name": "GitHub Engineering",
+      "category": "架构与工程",
+      "siteUrl": "https://github.blog/engineering/",
+      "feedUrl": "https://github.blog/engineering.atom",
+      "language": "en",
+      "description": "GitHub 官方工程博客，覆盖超大规模基础设施、平台安全与 Copilot 架构",
+      "notify": true,
+      "status": "ok",
+      "itemCount": 10,
+      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
     },
     {
       "id": "cloudflare-blog",
@@ -102,8 +154,8 @@
       "description": "全球边缘网络、协议底层、高可用架构与故障复盘标杆",
       "notify": false,
       "status": "ok",
-      "itemCount": 12,
-      "lastFetchedAt": "2026-12-24T08:37:25.944Z"
+      "itemCount": 20,
+      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
     },
     {
       "id": "martin-fowler",
@@ -115,22 +167,11 @@
       "description": "软件架构设计、代码重构与 AI 时代工程方法论深度长文",
       "notify": true,
       "status": "ok",
-      "itemCount": 12,
-      "lastFetchedAt": "2026-12-24T08:37:25.944Z"
+      "itemCount": 30,
+      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
     }
   ],
   "items": [
-    {
-      "id": "simon-willison::https://simonwillison.net/2026/Dec/23/datasette-edit/",
-      "sourceId": "simon-willison",
-      "sourceName": "Simon Willison",
-      "category": "AI 工程",
-      "language": "en",
-      "title": "Datasette Edit (Datasette Advent Day 23)",
-      "link": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
-      "publishedAt": "2026-12-23T23:55:15.000Z",
-      "summary": "Datasette Edit (at edit.datasette.io ) provides a new way to use Datasette that's designed to help create, modify, and…"
-    },
     {
       "id": "cloudflare-blog::01MAJ6J2FRJKHAMR2R7EGAATC3",
       "sourceId": "cloudflare-blog",
@@ -141,61 +182,6 @@
       "link": "https://blog.cloudflare.com/tepd-disaggregation/",
       "publishedAt": "2026-12-23T20:11:04.000Z",
       "summary": "Standard prefill-decode disaggregation falls short for serving multimodal LLMs at scale. Here’s how we disaggregated the tokenizer and vision encoder to enable…"
-    },
-    {
-      "id": "simon-willison::https://simonwillison.net/2026/Dec/23/boris-cherny/",
-      "sourceId": "simon-willison",
-      "sourceName": "Simon Willison",
-      "category": "AI 工程",
-      "language": "en",
-      "title": "Quoting Boris Cherny",
-      "link": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
-      "publishedAt": "2026-12-23T10:29:47.000Z",
-      "summary": "When Claude Code launched in February 2025, Claude wrote a low single-digit percentage of the code merged at Anthropic. Fifteen months later, it wrote more tha…"
-    },
-    {
-      "id": "simon-willison::https://simonwillison.net/2026/Dec/22/opentelemetry-traces/",
-      "sourceId": "simon-willison",
-      "sourceName": "Simon Willison",
-      "category": "AI 工程",
-      "language": "en",
-      "title": "Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)",
-      "link": "https://simonwillison.net/2026/Dec/22/opentelemetry-traces/",
-      "publishedAt": "2026-12-22T23:58:27.000Z",
-      "summary": "Alex Garcia added OpenTelemetry support to Datasette earlier this year. In to…"
-    },
-    {
-      "id": "simon-willison::https://simonwillison.net/2026/Dec/22/datasette-export-database/",
-      "sourceId": "simon-willison",
-      "sourceName": "Simon Willison",
-      "category": "AI 工程",
-      "language": "en",
-      "title": "datasette-export-database 0.3a3",
-      "link": "https://simonwillison.net/2026/Dec/22/datasette-export-database/",
-      "publishedAt": "2026-12-22T23:57:20.000Z",
-      "summary": "Release: datasette-export-database 0.3a3 Fixed a bug where exporting a database with a malicious filename could trigger code execution. #8 Spotted by Claude Op…"
-    },
-    {
-      "id": "simon-willison::https://simonwillison.net/2026/Dec/22/llm-anthropic/",
-      "sourceId": "simon-willison",
-      "sourceName": "Simon Willison",
-      "category": "AI 工程",
-      "language": "en",
-      "title": "llm-anthropic 0.32",
-      "link": "https://simonwillison.net/2026/Dec/22/llm-anthropic/",
-      "publishedAt": "2026-12-22T23:53:09.000Z",
-      "summary": "Release: llm-anthropic 0.32 Added models claude-opus-5.6 and claude-sonnet-5.6 #110 Tags: llm , anthropic , claude"
-    },
-    {
-      "id": "simon-willison::https://simonwillison.net/2026/Dec/22/asgi-gzip/",
-      "sourceId": "simon-willison",
-      "sourceName": "Simon Willison",
-      "category": "AI 工程",
-      "language": "en",
-      "title": "asgi-gzip 0.4",
-      "link": "https://simonwillison.net/2026/Dec/22/asgi-gzip/",
-      "publishedAt": "2026-12-22T23:49:26.000Z",
-      "summary": "Release: asgi-gzip 0.4 My asgi-gzip library imitates gzip compression support from Starlette using a scraping technique to alert me to changes in that library.…"
     },
     {
       "id": "cloudflare-blog::01MAFQBDWXXVWJMYWVG0KB51M4",
@@ -231,6 +217,17 @@
       "summary": "Incident response calls have jumped 3,000% since December 1 as attackers deploy agentic frameworks against non-production sites, APIs, and stolen tokens. Here…"
     },
     {
+      "id": "github-engineering::https://github.blog/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream",
+      "sourceId": "github-engineering",
+      "sourceName": "GitHub Engineering",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "What if your data analytics agent can learn in between requests?",
+      "link": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "publishedAt": "2026-12-22T16:00:00.000Z",
+      "summary": "This is a first step toward a self-improving analytics agent. The post What if your data analytics agent can learn in between requests? appeared first on The G…"
+    },
+    {
       "id": "spring-blog::https://spring.io/blog/2026/12/22/this-week-in-spring-december-22nd-2026",
       "sourceId": "spring-blog",
       "sourceName": "Spring Blog",
@@ -240,17 +237,6 @@
       "link": "https://spring.io/blog/2026/12/22/this-week-in-spring-december-22nd-2026",
       "publishedAt": "2026-12-22T00:00:00.000Z",
       "summary": "Hi, Spring fans! Happy holidays to you! It's the last installment of This Week in Spring before Christmas arrives, and I am so looking forward to spending the…"
-    },
-    {
-      "id": "simon-willison::https://simonwillison.net/2026/Dec/21/artificial-analysis/",
-      "sourceId": "simon-willison",
-      "sourceName": "Simon Willison",
-      "category": "AI 工程",
-      "language": "en",
-      "title": "Quoting Artificial Analysis",
-      "link": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
-      "publishedAt": "2026-12-21T23:59:32.000Z",
-      "summary": "Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index at less than half…"
     },
     {
       "id": "simon-willison::https://simonwillison.net/2026/Dec/21/claude-5-6/",
@@ -275,15 +261,26 @@
       "summary": "Here’s a second batch of notes from the Thoughtworks Future of Software Development Retreat in Rishikesh. In one conversation about AI my interlocutor observed…"
     },
     {
-      "id": "simon-willison::https://simonwillison.net/2026/Dec/21/datasette-files/",
-      "sourceId": "simon-willison",
-      "sourceName": "Simon Willison",
-      "category": "AI 工程",
+      "id": "github-engineering::https://github.blog/highlights-from-git-2-98",
+      "sourceId": "github-engineering",
+      "sourceName": "GitHub Engineering",
+      "category": "架构与工程",
       "language": "en",
-      "title": "Datasette Files (Datasette Advent Day 21)",
-      "link": "https://simonwillison.net/2026/Dec/21/datasette-files/",
-      "publishedAt": "2026-12-21T20:27:51.000Z",
-      "summary": "datasette-files is a plugin that adds file storage and management to Datasette. File content is stored in a BLOB tabl…"
+      "title": "Highlights from Git 2.98",
+      "link": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+      "publishedAt": "2026-12-21T17:30:16.000Z",
+      "summary": "Git 2.98 speeds up pushes into large repositories and improves performance for repositories sharing objects through alternates, while the project prepares for…"
+    },
+    {
+      "id": "github-engineering::https://github.blog/these-are-the-copilot-skills-github-employees-use-every-day",
+      "sourceId": "github-engineering",
+      "sourceName": "GitHub Engineering",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "These are the Copilot skills GitHub employees use every day",
+      "link": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+      "publishedAt": "2026-12-21T16:00:00.000Z",
+      "summary": "Five GitHub employees share how they work, what they automate, and how you can build a skill of your own. The post These are the Copilot skills GitHub employee…"
     },
     {
       "id": "cloudflare-blog::01MA5RQ1RCT3KFPADDZKRF1CH2",
@@ -297,17 +294,6 @@
       "summary": "Cloudflare's new global rate limiting protects origin servers from highly distributed attacks. Learn how we built a tiered, push-based replication system to sy…"
     },
     {
-      "id": "simon-willison::https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/",
-      "sourceId": "simon-willison",
-      "sourceName": "Simon Willison",
-      "category": "AI 工程",
-      "language": "en",
-      "title": "Fetching and streaming user-provided URLs with safehttpx",
-      "link": "https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/",
-      "publishedAt": "2026-12-21T04:55:00.000Z",
-      "summary": "Research: Fetching and streaming user-provided URLs with safehttpx Making user-initiated HTTP requests from inside a web application is a surprisingly gnarly p…"
-    },
-    {
       "id": "inside-java::https://inside.java/2026/12/21/beyond-java-vector-api/",
       "sourceId": "inside-java",
       "sourceName": "Inside.java",
@@ -319,28 +305,6 @@
       "summary": "This talk traces the evolution of the Vector API, highlighting where it worked well and where it fell short."
     },
     {
-      "id": "simon-willison::https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/",
-      "sourceId": "simon-willison",
-      "sourceName": "Simon Willison",
-      "category": "AI 工程",
-      "language": "en",
-      "title": "The Web Component (Datasette Advent Day 20)",
-      "link": "https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/",
-      "publishedAt": "2026-12-20T22:50:17.000Z",
-      "summary": "The <datasette-lite> Web Component (Datasette Advent Day 20) Datasette Lite runs Datasette entirely in your web browser using Pyodide and WebAssembly - see thi…"
-    },
-    {
-      "id": "simon-willison::https://simonwillison.net/2026/Dec/19/datasette-io/",
-      "sourceId": "simon-willison",
-      "sourceName": "Simon Willison",
-      "category": "AI 工程",
-      "language": "en",
-      "title": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)",
-      "link": "https://simonwillison.net/2026/Dec/19/datasette-io/",
-      "publishedAt": "2026-12-19T23:56:01.000Z",
-      "summary": "A behind-the-scenes look at how datasette.io runs on top of…"
-    },
-    {
       "id": "cloudflare-blog::01MA505FZ1S49TWEDH20JJ4TQK",
       "sourceId": "cloudflare-blog",
       "sourceName": "Cloudflare Blog",
@@ -350,6 +314,17 @@
       "link": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
       "publishedAt": "2026-12-18T16:45:08.000Z",
       "summary": "On November 18, 2026, the RIPE NCC published a renewed RPKI Trust Anchor certificate that caused an RPKI outage for some networks. Here we take a look at how t…"
+    },
+    {
+      "id": "github-engineering::https://github.blog/adding-custom-codeql-queries-to-code-scanning",
+      "sourceId": "github-engineering",
+      "sourceName": "GitHub Engineering",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Adding custom CodeQL queries to Code Scanning",
+      "link": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+      "publishedAt": "2026-12-18T16:00:00.000Z",
+      "summary": "Learn how to configure options in the advanced setup and add custom CodeQL queries. The post Adding custom CodeQL queries to Code Scanning appeared first on Th…"
     },
     {
       "id": "spring-blog::https://spring.io/blog/2026/12/18/spring-ai-2-1-1-and-2-0-4-available-now",
@@ -385,6 +360,17 @@
       "summary": "On behalf of the community, I am pleased to announce that the General Availability (RELEASE) of the Spring Cloud 2026.0.1 Release Train is available today. The…"
     },
     {
+      "id": "github-engineering::https://github.blog/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day",
+      "sourceId": "github-engineering",
+      "sourceName": "GitHub Engineering",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
+      "link": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+      "publishedAt": "2026-12-17T23:34:10.000Z",
+      "summary": "Get answers to your top questions from GitHub Copilot Day, from how Copilot Fusion picks models to fine-tuning code reviews, building automations, and keeping…"
+    },
+    {
       "id": "martin-fowler::tag:martinfowler.com,2026-12-17:Owning-the-story-and-outsourcing-visuals-to-AI",
       "sourceId": "martin-fowler",
       "sourceName": "Martin Fowler",
@@ -405,6 +391,17 @@
       "link": "https://inside.java/podcast/78/",
       "publishedAt": "2026-12-17T00:00:00.000Z",
       "summary": "A discussion of Java's expanding support for AI workloads, from current strengths to future capabilities"
+    },
+    {
+      "id": "github-engineering::https://github.blog/how-to-use-evals-to-make-github-copilot-more-effective",
+      "sourceId": "github-engineering",
+      "sourceName": "GitHub Engineering",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "How to use evals to make GitHub Copilot more effective",
+      "link": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+      "publishedAt": "2026-12-16T17:31:44.000Z",
+      "summary": "This step-by-step guide will help you make and improve the skills you use every day. The post How to use evals to make GitHub Copilot more effective appeared f…"
     },
     {
       "id": "cloudflare-blog::01M9XX5NJ8NNKGBV1F4T5F9V3H",
@@ -462,6 +459,17 @@
       "summary": "Last updated: December 22, 2026, 20:33 UTC Updates December 22, 2026, 20:33 UTC: No additional affected customers identified No additional affected customers h…"
     },
     {
+      "id": "github-engineering::https://github.blog/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks",
+      "sourceId": "github-engineering",
+      "sourceName": "GitHub Engineering",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+      "link": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+      "publishedAt": "2026-12-15T16:00:00.000Z",
+      "summary": "In a new analysis with Microsoft's AI for Good Lab, Copilot Fusion used an estimated 41% less energy per attempt than the runner-up on Terminal-Bench 4.1. The…"
+    },
+    {
       "id": "martin-fowler::https://martinfowler.com/fragments/2026-12-15.html",
       "sourceId": "martin-fowler",
       "sourceName": "Martin Fowler",
@@ -517,6 +525,28 @@
       "summary": "Come hear the details of what’s new in Leyden and what’s in the pipeline."
     },
     {
+      "id": "simon-willison::https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+      "sourceId": "simon-willison",
+      "sourceName": "Simon Willison",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "link": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+      "publishedAt": "2026-12-13T22:16:51.000Z",
+      "summary": "It's only been generally available for about 48 hours, but it's quickly becoming apparent that one of the most impressive capabilities of OpenAI's new GPT-6.3…"
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//speaking/neurips-2026/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "NeurIPS 2026 Keynote - Evals: The Rest of the Iceberg and Horizons to Explore",
+      "link": "https://eugeneyan.com/speaking/neurips-2026",
+      "publishedAt": "2026-12-12T00:00:00.000Z",
+      "summary": "The nuance behind an aggregated eval score, and where evals go next."
+    },
+    {
       "id": "cloudflare-blog::01M9GSE1413AYYV812NYZTW6EC",
       "sourceId": "cloudflare-blog",
       "sourceName": "Cloudflare Blog",
@@ -526,6 +556,17 @@
       "link": "https://blog.cloudflare.com/pq-your-domain/",
       "publishedAt": "2026-12-11T15:59:41.000Z",
       "summary": "Newly disclosed cryptographic weaknesses are driving an urgent migration to post-quantum cryptography, and browsers will start rejecting P-256 CA keys starting…"
+    },
+    {
+      "id": "cloudflare-blog::01M9EA2X45CQ4D8QQMSFJHDW67",
+      "sourceId": "cloudflare-blog",
+      "sourceName": "Cloudflare Blog",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+      "link": "https://blog.cloudflare.com/open-sourcing-infire/",
+      "publishedAt": "2026-12-11T14:00:00.000Z",
+      "summary": "We built Infire in Rust with disaggregated prefill over RDMA to push GPU efficiency, achieving up to 44% faster prefill than SGLang on Kimi K2.7 Code. Now, we’…"
     },
     {
       "id": "redis-blog::https://redis.io/blog/building-apps-that-keep-up-redis-at-microsoft-ignite-2026/",
@@ -572,6 +613,61 @@
       "summary": "Every agent cycle starts by fetching the right context. On Redis 8.10.1, Arm-based AWS Graviton5 served 16–27% more of those context fetches per dollar than th…"
     },
     {
+      "id": "github-engineering::https://github.blog/update-on-the-may-2026-github-security-incident",
+      "sourceId": "github-engineering",
+      "sourceName": "GitHub Engineering",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Update on the May 2026 GitHub security incident",
+      "link": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+      "publishedAt": "2026-12-10T22:01:44.000Z",
+      "summary": "We have completed our review of this incident. In this post, we’re sharing the root cause, impact, and what we’re changing. The post Update on the May 2026 Git…"
+    },
+    {
+      "id": "cloudflare-blog::01M9G236PV6Z0GYDH07XCK7K84",
+      "sourceId": "cloudflare-blog",
+      "sourceName": "Cloudflare Blog",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "What we learned from scaling Git to 40 million repos in 3 months",
+      "link": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
+      "publishedAt": "2026-12-10T14:02:57.000Z",
+      "summary": "Cloudflare Artifacts is now Generally Available (GA) and on the free tier. Here's what we learned from scaling it to more than 40 million repos."
+    },
+    {
+      "id": "cloudflare-blog::01M9BK9W2RGC17Z6C4JKS91HRZ",
+      "sourceId": "cloudflare-blog",
+      "sourceName": "Cloudflare Blog",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Introducing Cloud Workload Security: A policy check before cloud changes",
+      "link": "https://blog.cloudflare.com/introducing-cloud-workload-security/",
+      "publishedAt": "2026-12-10T14:00:00.000Z",
+      "summary": "Most tools find cloud misconfigurations after they're live. Cloud Workload Security prevents them, blocking risky AWS, Google Cloud, and Cloudflare API calls b…"
+    },
+    {
+      "id": "cloudflare-blog::01M9E8ZHG901ABAC66BX8J1QTE",
+      "sourceId": "cloudflare-blog",
+      "sourceName": "Cloudflare Blog",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium",
+      "link": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+      "publishedAt": "2026-12-10T10:00:00.000Z",
+      "summary": "On January 9, 2027, as a result of a recent court order, Cloudflare will stop offering its public DNS resolver 1.1.1.1 to users in Belgium. We have serious con…"
+    },
+    {
+      "id": "github-engineering::https://github.blog/github-availability-report-november-2026",
+      "sourceId": "github-engineering",
+      "sourceName": "GitHub Engineering",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "GitHub availability report: November 2026",
+      "link": "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
+      "publishedAt": "2026-12-10T01:36:41.000Z",
+      "summary": "In November, we experienced five incidents that resulted in degraded performance across GitHub services. The post GitHub availability report: November 2026 app…"
+    },
+    {
       "id": "inside-java::https://inside.java/2026/12/10/devoxxbelgium-big-runtimes-efficient-program/",
       "sourceId": "inside-java",
       "sourceName": "Inside.java",
@@ -592,6 +688,61 @@
       "link": "https://tech.meituan.com/2026/12/10/Agent-Ontology-in-meituan.html",
       "publishedAt": "2026-12-10T00:00:00.000Z",
       "summary": "本文分享在服务零售搜索运营 Agent 中引入本体（Ontology）的探索与实践：通过实体、关系与指标口径建模，让 Agent 理解业务数据，能够自主完成取数、异动诊断、归因分析等任务；同时搭建面向长程任务的分层评测体系，以评测驱动本体持续优化。"
+    },
+    {
+      "id": "cloudflare-blog::01M9E1GQ89DDRC93M5F61XSVZG",
+      "sourceId": "cloudflare-blog",
+      "sourceName": "Cloudflare Blog",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
+      "link": "https://blog.cloudflare.com/new-security-audit-skill/",
+      "publishedAt": "2026-12-09T20:27:24.000Z",
+      "summary": "Our open source security-audit skill has a new version. It finds bugs that other open source tools miss, runs on any modern frontier model, and is built from e…"
+    },
+    {
+      "id": "github-engineering::https://github.blog/podcast-from-algoraves-to-quantum-computing",
+      "sourceId": "github-engineering",
+      "sourceName": "GitHub Engineering",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Creative coding from algoraves to quantum computing",
+      "link": "https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/",
+      "publishedAt": "2026-12-09T18:29:37.000Z",
+      "summary": "We sat down with computational artist and developer Char Stiles to discuss what it means to keep learning without limiting yourself. The post Creative coding f…"
+    },
+    {
+      "id": "cloudflare-blog::01M992J6W8J9NDKMKK6VP06R2N",
+      "sourceId": "cloudflare-blog",
+      "sourceName": "Cloudflare Blog",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Bringing consent-aware real user monitoring to Cloudflare Zaraz",
+      "link": "https://blog.cloudflare.com/consent-aware-rum-zaraz/",
+      "publishedAt": "2026-12-09T14:00:00.000Z",
+      "summary": "Cloudflare RUM now integrates with our tag manager Zaraz, letting you collect performance data with visitor consent, including in the European Economic Area, t…"
+    },
+    {
+      "id": "cloudflare-blog::01M8VY9KRYF49Y5TK1GZGQQ4RY",
+      "sourceId": "cloudflare-blog",
+      "sourceName": "Cloudflare Blog",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Why Cloudflare supports Freedom House's Freedom on the Net",
+      "link": "https://blog.cloudflare.com/freedom-on-the-net/",
+      "publishedAt": "2026-12-09T14:00:00.000Z",
+      "summary": "Global Internet freedom has declined for 16 consecutive years, and funding cuts threaten independent monitoring. Starting in 2027, Cloudflare will become the f…"
+    },
+    {
+      "id": "simon-willison::https://simonwillison.net/2026/Dec/9/dbshare-town/",
+      "sourceId": "simon-willison",
+      "sourceName": "Simon Willison",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
+      "link": "https://simonwillison.net/2026/Dec/9/dbshare-town/",
+      "publishedAt": "2026-12-09T04:01:29.000Z",
+      "summary": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is most…"
     },
     {
       "id": "inside-java::https://inside.java/2026/12/09/quality-heads-up/",
@@ -616,6 +767,17 @@
       "summary": "In a previous article, we explored what agent memory is: the system outside the model that keeps what matters from one conversation and hands it back in the ne…"
     },
     {
+      "id": "cloudflare-blog::01M9BAS3A39BVKQEGXYXT8J8KX",
+      "sourceId": "cloudflare-blog",
+      "sourceName": "Cloudflare Blog",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Making sites using Cloudflare easier to find",
+      "link": "https://blog.cloudflare.com/ai-discovery/",
+      "publishedAt": "2026-12-08T19:06:08.000Z",
+      "summary": "Our pilot helped discover hundreds of millions of new pages using just 1% of our network. Now we're bringing the same benefit to every site using Cloudflare."
+    },
+    {
       "id": "inside-java::https://inside.java/2026/12/08/quality-heads-up/",
       "sourceId": "inside-java",
       "sourceName": "Inside.java",
@@ -636,6 +798,17 @@
       "link": "https://redis.io/blog/more-room-for-your-data-and-simpler-application-workflows-in-redis-812/",
       "publishedAt": "2026-12-08T00:00:00.000Z",
       "summary": "Redis 8.12 lets you fit larger audiences, leaderboards, and vector indexes into the memory you already have. Redis 8.12 delivers the following improvements: Co…"
+    },
+    {
+      "id": "simon-willison::https://simonwillison.net/2026/Dec/7/transcribe-2/",
+      "sourceId": "simon-willison",
+      "sourceName": "Simon Willison",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "A web app for running live transcription through Cohere Transcribe 2",
+      "link": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+      "publishedAt": "2026-12-07T21:46:56.000Z",
+      "summary": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache…"
     },
     {
       "id": "martin-fowler::https://martinfowler.com/fragments/2026-12-05.html",
@@ -825,6 +998,17 @@
       "summary": "Serve repeated reads from your application's memory Go and Redis fit together nicely, because Go makes it cheap to handle many concurrent requests, and Redis a…"
     },
     {
+      "id": "simon-willison::https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+      "sourceId": "simon-willison",
+      "sourceName": "Simon Willison",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Lenny's Podcast: Coding is solved—now what do we do?",
+      "link": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+      "publishedAt": "2026-11-29T23:58:09.000Z",
+      "summary": "I made my second appearance on Lenny Rachitsky's podcast this morning (recorded on the 16th of November), a follow-up to our conversation back in April . We ta…"
+    },
+    {
       "id": "poteto-fyi::https://poteto.fyi/prompts/sprinkle-empirical-into-your-prompts/",
       "sourceId": "poteto-fyi",
       "sourceName": "poteto.fyi",
@@ -834,6 +1018,17 @@
       "link": "https://poteto.fyi/prompts/sprinkle-empirical-into-your-prompts/",
       "publishedAt": "2026-11-29T00:00:00.000Z",
       "summary": "在提示词里撒入 empirical / empirically 几乎是作弊码。她只给了两个最短的用法：be empirical、prove empirically。"
+    },
+    {
+      "id": "simon-willison::https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "sourceId": "simon-willison",
+      "sourceName": "Simon Willison",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+      "link": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "publishedAt": "2026-11-28T17:45:40.000Z",
+      "summary": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than th…"
     },
     {
       "id": "poteto-fyi::https://poteto.fyi/prompts/prompts-should-feel-a-little-delusional/",
@@ -858,6 +1053,28 @@
       "summary": "一个客服模型，能不能越用越聪明？递归自我改进（RSI）的难点不在“学”，而在“判”：错没错、错在谁、按哪一版规则算错。我们团队的闭环是：上线服务 → 巡检找错 → 归因定责 → 构造修复 → 在线自蒸馏（OPSD）→ 评估上线，周而复始。"
     },
     {
+      "id": "redis-blog::https://redis.io/blog/what-is-agent-memory/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "What is agent memory?",
+      "link": "https://redis.io/blog/what-is-agent-memory/",
+      "publishedAt": "2026-11-25T00:00:00.000Z",
+      "summary": "A customer opens your bank’s support chat and tells the billing agent, “For future refunds, I prefer bank transfer rather than PayPal.” The following week, the…"
+    },
+    {
+      "id": "simon-willison::https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+      "sourceId": "simon-willison",
+      "sourceName": "Simon Willison",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Three LLM inflection points in twelve months",
+      "link": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+      "publishedAt": "2026-11-24T23:02:07.000Z",
+      "summary": "I gave a keynote at the AI Engineer Code Summit a couple of weeks ago, constructed around the idea that there have been three significant inflection points in…"
+    },
+    {
       "id": "poteto-fyi::https://poteto.fyi/prompts/reframe-when-you-know-what-you-want-but-cant-say-it/",
       "sourceId": "poteto-fyi",
       "sourceName": "poteto.fyi",
@@ -867,6 +1084,50 @@
       "link": "https://poteto.fyi/prompts/reframe-when-you-know-what-you-want-but-cant-say-it/",
       "publishedAt": "2026-11-24T00:00:00.000Z",
       "summary": "你只能 prompt 你能想象的东西。/reframe 用于“知道自己要什么但表达不出来”的场景，与 /sharpen 配合效果很好。"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/geographic-failover-for-net-with-seredis/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Geographic failover for .NET with SE.Redis",
+      "link": "https://redis.io/blog/geographic-failover-for-net-with-seredis/",
+      "publishedAt": "2026-11-24T00:00:00.000Z",
+      "summary": "StackExchange.Redis, or SE.Redis is the main .NET client for Redis. It provides an API for the core Redis data types, commands and messaging like pub/sub. It o…"
+    },
+    {
+      "id": "simon-willison::https://simonwillison.net/2026/Nov/23/ladybird/",
+      "sourceId": "simon-willison",
+      "sourceName": "Simon Willison",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Ladybird's first alpha release",
+      "link": "https://simonwillison.net/2026/Nov/23/ladybird/",
+      "publishedAt": "2026-11-23T21:46:35.000Z",
+      "summary": "Ladybird is an astonishingly ambitious project: a new browser, in 2026, with its own implementation of most of the key components - HTML parsing, CSS engine, l…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/how-i-made-muse-less-forgetful/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "How I made Muse less forgetful",
+      "link": "https://redis.io/blog/how-i-made-muse-less-forgetful/",
+      "publishedAt": "2026-11-23T00:00:00.000Z",
+      "summary": "My new car was delivered on a Monday in late October. A few days later I asked my agent (Muse) a simple question about it, and it confidently told me about the…"
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//writing/public-evals/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Lessons from 12 Evals: Where They Break and What to Measure Instead",
+      "link": "https://eugeneyan.com/writing/public-evals",
+      "publishedAt": "2026-11-22T00:00:00.000Z",
+      "summary": "How benchmarks are built, the bugs they have, and hot takes on what should change."
     },
     {
       "id": "martin-fowler::https://martinfowler.com/fragments/2026-11-20.html",
@@ -891,6 +1152,17 @@
       "summary": "Grok Bot 1.0 发布周的开放问答：会议参与、电话与 iMessage、Slack 与团队 bot、模板、Tailscale 接入本地 MCP、用量诊断，以及最有价值的一条工程建议——把长期稳定的行为写成技能并存进 Git（Origin/GitHub），把它从 context window 移到「自己的真相」…"
     },
     {
+      "id": "redis-blog::https://redis.io/blog/which-ai-agent-memory-should-you-use/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Which AI agent memory should you use?",
+      "link": "https://redis.io/blog/which-ai-agent-memory-should-you-use/",
+      "publishedAt": "2026-11-20T00:00:00.000Z",
+      "summary": "A language model forgets everything between conversations. Agent memory addresses this limitation by storing what an agent learns about each user and retrievin…"
+    },
+    {
       "id": "martin-fowler::tag:martinfowler.com,2026-11-18:Data-Contracts",
       "sourceId": "martin-fowler",
       "sourceName": "Martin Fowler",
@@ -913,6 +1185,17 @@
       "summary": "自动化的本质是一种人人都能学会的思维方式：先想清「目标」（终局要做成什么），再设计「流程」（怎么一步步达成），然后交给机器或代码去跑。Grok Bot 把这件事对不会写代码的人开放了——bot 有自己的电脑，能做你在这台电脑上能做的几乎所有事。"
     },
     {
+      "id": "redis-blog::https://redis.io/blog/redis-cloud-remote-mcp-server-now-available-for-your-ai-agents/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Redis Cloud remote MCP server now available for your AI agents",
+      "link": "https://redis.io/blog/redis-cloud-remote-mcp-server-now-available-for-your-ai-agents/",
+      "publishedAt": "2026-11-18T00:00:00.000Z",
+      "summary": "Your coding agent can already write code against Redis. Managing the Redis Cloud account behind that code still means leaving the chat for the console or the A…"
+    },
+    {
       "id": "meituan-tech::https://tech.meituan.com/2026/11/18/Papers-EMNLP-2026.html",
       "sourceId": "meituan-tech",
       "sourceName": "美团技术团队",
@@ -922,6 +1205,17 @@
       "link": "https://tech.meituan.com/2026/11/18/Papers-EMNLP-2026.html",
       "publishedAt": "2026-11-18T00:00:00.000Z",
       "summary": "2026 年，美团技术团队共计 20 余篇论文被 EMNLP 2026 收录，我们从中精选了 12 篇主会论文（Long Paper）分享给大家。"
+    },
+    {
+      "id": "simon-willison::https://simonwillison.net/2026/Nov/17/datasette-lite/",
+      "sourceId": "simon-willison",
+      "sourceName": "Simon Willison",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Running the full server-side Datasette Python app in the browser with service workers and Pyodide",
+      "link": "https://simonwillison.net/2026/Nov/17/datasette-lite/",
+      "publishedAt": "2026-11-17T16:48:33.000Z",
+      "summary": "Datasette Lite is my port of the Datasette Python application to run directly in the browser using WebAssembly and Pyodide . I've released a complete rewrite o…"
     },
     {
       "id": "martin-fowler::tag:martinfowler.com,2026-11-17:Deterministic-Simulation-Testing",
@@ -935,6 +1229,17 @@
       "summary": "Distributed systems are hard to test because partial failures overlap with live traffic and the same fault can produce different execution traces on different…"
     },
     {
+      "id": "redis-blog::https://redis.io/blog/stop-repeating-yourself-integrate-azure-managed-redis-with-your-databases/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Stop repeating yourself: integrate Azure Managed Redis with your databases",
+      "link": "https://redis.io/blog/stop-repeating-yourself-integrate-azure-managed-redis-with-your-databases/",
+      "publishedAt": "2026-11-17T00:00:00.000Z",
+      "summary": "It's 9:00 AM on the first day of a big sale. Within seconds, thousands of shoppers open the same 50 product pages on your online store. Every page view runs th…"
+    },
+    {
       "id": "meituan-tech::https://tech.meituan.com/2026/11/17/Agent-Evaluation-White-Paper-02.html",
       "sourceId": "meituan-tech",
       "sourceName": "美团技术团队",
@@ -944,6 +1249,17 @@
       "link": "https://tech.meituan.com/2026/11/17/Agent-Evaluation-White-Paper-02.html",
       "publishedAt": "2026-11-17T00:00:00.000Z",
       "summary": "本文以商家 AI 助手的巡检任务为贯穿案例，介绍如何构建业务 Benchmark，通过评测器校准和错误分析，同时推动评测体系完善与 Agent 能力提升，并借助图灵支撑持续回归与模型选型，为上述方法在具体业务中的落地提供参考。"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/run-redisearch-vector-sets-and-redisjson-natively-on-windows-with-memurai/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Run RediSearch, vector sets, & RedisJSON natively on Windows with Memurai",
+      "link": "https://redis.io/blog/run-redisearch-vector-sets-and-redisjson-natively-on-windows-with-memurai/",
+      "publishedAt": "2026-11-16T00:00:00.000Z",
+      "summary": "Memurai for Redis 8 is now generally available, bringing Redis 8.2 capabilities to Windows developers without requiring Docker, WSL, or a separate Linux enviro…"
     },
     {
       "id": "poteto-fyi::https://poteto.fyi/interviews/all-code-is-slop-except-mine-lauren-tan-spacexsi/",
@@ -1045,6 +1361,39 @@
       "summary": "美团正式开源 LongCat-2.5，采用MIT协议，支持商用推理部署与二次训练，无需额外授权。"
     },
     {
+      "id": "simon-willison::https://simonwillison.net/2026/Nov/9/mysterious-beeps/",
+      "sourceId": "simon-willison",
+      "sourceName": "Simon Willison",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Locating the source of a mysterious beep with Claude",
+      "link": "https://simonwillison.net/2026/Nov/9/mysterious-beeps/",
+      "publishedAt": "2026-11-09T23:57:21.000Z",
+      "summary": "Our house has a box room, full of boxes that we still haven't unpacked from our last move. A couple of weeks ago something in that room started intermittently…"
+    },
+    {
+      "id": "simon-willison::https://simonwillison.net/2026/Nov/9/details-summary/",
+      "sourceId": "simon-willison",
+      "sourceName": "Simon Willison",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Hide your slop PR descriptions behind",
+      "link": "https://simonwillison.net/2026/Nov/9/details-summary/",
+      "publishedAt": "2026-11-09T04:25:05.000Z",
+      "summary": "Most of the changes I make to my projects these days come in the form of PRs opened for me by Claude Code or Codex. The PR is my unit of work - I use them to b…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/give-your-vercel-ai-sdk-agents-memory-with-redis-agent-memory/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Give your Vercel AI SDK agents memory with Redis Agent Memory",
+      "link": "https://redis.io/blog/give-your-vercel-ai-sdk-agents-memory-with-redis-agent-memory/",
+      "publishedAt": "2026-11-09T00:00:00.000Z",
+      "summary": "We've released @redis/vercel-ai-sdk, an open-source package that adds Redis Agent Memory to agents built with Vercel's AI SDK. Most agents start every conversa…"
+    },
+    {
       "id": "poteto-fyi::https://poteto.fyi/prompts/distilling-an-implementation-into-a-prompt/",
       "sourceId": "poteto-fyi",
       "sourceName": "poteto.fyi",
@@ -1089,6 +1438,83 @@
       "summary": "Many organizations adopting data mesh and data products face a common challenge. They may be tasked with building a self-service platform for data products and…"
     },
     {
+      "id": "poteto-fyi::https://poteto.fyi/prompts/the-limits-of-formal-methods-and-how-to-layer-them/",
+      "sourceId": "poteto-fyi",
+      "sourceName": "poteto.fyi",
+      "category": "AI 工程",
+      "language": "zh",
+      "title": "形式方法的能力边界与分层",
+      "link": "https://poteto.fyi/prompts/the-limits-of-formal-methods-and-how-to-layer-them/",
+      "publishedAt": "2026-11-05T00:00:00.000Z",
+      "summary": "对形式方法保持热情但要调低预期（她自己声明不是专家）：它不能保证代码没有 bug，只能证明在某些假设下符合 spec，而 spec 来自人的意图而不是数学；只要软件是给人用的，就没有东西能证明 spec 是对的。她做 /statechart 主要是为了让代码里隐式的状态机变得可读，从而在高层次评审“是否符合意图”。她…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/introducing-the-joint-reference-architecture-for-enterprise-grade-redis-on-vmware-cloud-foundation-9-1/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Introducing the joint reference architecture for enterprise-grade Redis on VMware Cloud Foundation 9.1",
+      "link": "https://redis.io/blog/introducing-the-joint-reference-architecture-for-enterprise-grade-redis-on-vmware-cloud-foundation-9-1/",
+      "publishedAt": "2026-11-05T00:00:00.000Z",
+      "summary": "Joint reference architecture from VMware by Broadcom and Redis Moving beyond caching to enterprise-grade real-time data Teams building fraud detection, streami…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/agents-are-software-introducing-the-next-chapter-of-redis-iris/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Agents Are Software: Introducing the Next Chapter of Redis Iris",
+      "link": "https://redis.io/blog/agents-are-software-introducing-the-next-chapter-of-redis-iris/",
+      "publishedAt": "2026-11-04T00:00:00.000Z",
+      "summary": "The next chapter of Redis Iris is here AI models and infrastructure are now good enough for the enterprise, yet few teams are seeing repeatable, production-lev…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/the-next-chapter-of-redis-iris-what-agents-need-to-work-in-the-real-world/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "The next chapter of Redis Iris: what agents need to work in the real world",
+      "link": "https://redis.io/blog/the-next-chapter-of-redis-iris-what-agents-need-to-work-in-the-real-world/",
+      "publishedAt": "2026-11-04T00:00:00.000Z",
+      "summary": "The other day, I was chatting with a customer support AI agent dealing with a cancelled flight. The experience was terrible. You could tell the agent realistic…"
+    },
+    {
+      "id": "simon-willison::https://simonwillison.net/2026/Nov/3/qwen-can-interpret-model-weights/",
+      "sourceId": "simon-willison",
+      "sourceName": "Simon Willison",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Qwen 3.8 27B on my laptop can interpret model weights, too",
+      "link": "https://simonwillison.net/2026/Nov/3/qwen-can-interpret-model-weights/",
+      "publishedAt": "2026-11-03T16:29:48.000Z",
+      "summary": "Yesterday's hot paper was Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights by Rikiya Takehi, Jayden Teoh, Alex Zhang,…"
+    },
+    {
+      "id": "poteto-fyi::https://poteto.fyi/prompts/adversarial-reviews-mostly-waste-tokens-next-to-empirical-and-formal-ver/",
+      "sourceId": "poteto-fyi",
+      "sourceName": "poteto.fyi",
+      "category": "AI 工程",
+      "language": "zh",
+      "title": "对抗式 Review 往往浪费 Token，不如做实证 + 形式化验证",
+      "link": "https://poteto.fyi/prompts/adversarial-reviews-mostly-waste-tokens-next-to-empirical-and-formal-ver/",
+      "publishedAt": "2026-11-03T00:00:00.000Z",
+      "summary": "Lauren 反思了此前频繁使用的对抗式代码审查（/interrogate），认为抽象层面的代码审查很容易让 Agent 陷入吹毛求疵和过度防御，把同样 Token 投入到实证运行验证与形式化验证价值高得多。"
+    },
+    {
+      "id": "simon-willison::https://simonwillison.net/2026/Nov/2/census-bureau-super-intelligence/",
+      "sourceId": "simon-willison",
+      "sourceName": "Simon Willison",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "The U.S. Census Bureau and “Super Intelligence”",
+      "link": "https://simonwillison.net/2026/Nov/2/census-bureau-super-intelligence/",
+      "publishedAt": "2026-11-02T13:31:26.000Z",
+      "summary": "I was reminded today of AI Adoption Rate Trending Down for Large Companies , a chart produced by Apollo Global Management in September 2025, which appeared to…"
+    },
+    {
       "id": "meituan-tech::https://tech.meituan.com/2026/11/02/Meituan-LongCat-2.5.html",
       "sourceId": "meituan-tech",
       "sourceName": "美团技术团队",
@@ -1098,6 +1524,72 @@
       "link": "https://tech.meituan.com/2026/11/02/Meituan-LongCat-2.5.html",
       "publishedAt": "2026-11-02T00:00:00.000Z",
       "summary": "美团发布 LongCat-2.5，一个面向长程智能体任务的原生多模态模型。模型总参数量为 1.6 万亿，每个 token 激活约 480 亿参数，在 LongCat-2.0 的基础上进一步强化原生视觉理解与智能体编程能力。"
+    },
+    {
+      "id": "poteto-fyi::https://poteto.fyi/prompts/tibo-dog-encoding-constraints-into-file-paths-and-lint/",
+      "sourceId": "poteto-fyi",
+      "sourceName": "poteto.fyi",
+      "category": "AI 工程",
+      "language": "zh",
+      "title": "tibo.dog：把约束编码进文件路径和 lint",
+      "link": "https://poteto.fyi/prompts/tibo-dog-encoding-constraints-into-file-paths-and-lint/",
+      "publishedAt": "2026-11-01T00:00:00.000Z",
+      "summary": "四天做出游戏、约 1150 个 PR 的细节：每次在代码里发现问题，就让 bot 加一条 lint 规则；大量用 TLA+ 找各状态机（剧情、过场、游戏系统）的 bug，每个主要系统一个形式验证 skill；把上下文放进文件路径——每帧/每 tick 运行的代码用 .hot.ts 后缀，并用 lint 禁止在其中分配…"
+    },
+    {
+      "id": "poteto-fyi::https://poteto.fyi/prompts/a-guide-to-high-quality-bots-and-managing-a-bot-team/",
+      "sourceId": "poteto-fyi",
+      "sourceName": "poteto.fyi",
+      "category": "AI 工程",
+      "language": "zh",
+      "title": "Grok Bot 高质量 bot 与团队管理指南",
+      "link": "https://poteto.fyi/prompts/a-guide-to-high-quality-bots-and-managing-a-bot-team/",
+      "publishedAt": "2026-10-31T00:00:00.000Z",
+      "summary": "她建高质量 bot、管理 bot 团队的指南：加 Dr Eggbot 做你的 bot 设计师；bot 不必多，几个好的比一大堆更好用也更好管；在教它做事时让它为自己写 skill（可让它建私有 GitHub 仓库独立保存）；接连接器、用 vault、把工作要用的工具都给到，甚至可以让它自建邮箱和账号做隔离；想想你手工…"
+    },
+    {
+      "id": "martin-fowler::https://martinfowler.com/bliki/LLM-Voice.html",
+      "sourceId": "martin-fowler",
+      "sourceName": "Martin Fowler",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Bliki: LLM Voice",
+      "link": "https://martinfowler.com/bliki/LLM-Voice.html",
+      "publishedAt": "2026-10-29T14:28:00.000Z",
+      "summary": "Sometimes when I read a post, I get the growing feeling that I'm reading the output of an LLM. I can't necessarily define why, although there are the common te…"
+    },
+    {
+      "id": "martin-fowler::https://martinfowler.com/rachels-ramblings/good-devs-wary.html",
+      "sourceId": "martin-fowler",
+      "sourceName": "Martin Fowler",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Why are good developers so wary of agentic development?",
+      "link": "https://martinfowler.com/rachels-ramblings/good-devs-wary.html",
+      "publishedAt": "2026-10-29T13:50:00.000Z",
+      "summary": "TL;DR Good developers’ caution about agentic development comes from knowing that built isn’t the same as working in production. I’ve been surprised by how many…"
+    },
+    {
+      "id": "poteto-fyi::https://poteto.fyi/prompts/statechart-goes-stable/",
+      "sourceId": "poteto-fyi",
+      "sourceName": "poteto.fyi",
+      "category": "AI 工程",
+      "language": "zh",
+      "title": "/statechart 稳定版",
+      "link": "https://poteto.fyi/prompts/statechart-goes-stable/",
+      "publishedAt": "2026-10-29T00:00:00.000Z",
+      "summary": "/statechart 在 pstack v0.15.36 稳定：最好与 /create-formal-verification-skill 组合，抽象建模状态机和分布式系统来抓 bug。skill 内含一个迷你 TLC 编译器（解析、下沉到小型 IR、后端输出 mmd 语法）；也可以让 agent 用任意风格画图，…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/navigable-context-layer-for-coding-agents/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Connecting coding agents to the right documentation with a navigable context layer",
+      "link": "https://redis.io/blog/navigable-context-layer-for-coding-agents/",
+      "publishedAt": "2026-10-29T00:00:00.000Z",
+      "summary": "Ask a question about Redis and the job seems simple: find the right documentation and explain it. But documentation questions come in many shapes. “What does X…"
     },
     {
       "id": "meituan-tech::https://tech.meituan.com/2026/10/29/AI-Coding-IN-Distributed-Storage-System.html",
@@ -1111,6 +1603,50 @@
       "summary": "本文结合美团基础技术部在 AI 评审、问题排查和自动化开发中的真实实践，分享 AI 能帮上什么忙、容易在哪些地方犯错，以及哪些地方仍需要人来把关。比「多写代码」更重要的，是让代码和结论经得起验证。"
     },
     {
+      "id": "simon-willison::https://simonwillison.net/2026/Oct/28/vibe-game-development/",
+      "sourceId": "simon-willison",
+      "sourceName": "Simon Willison",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "The October inflection point for vibe game development",
+      "link": "https://simonwillison.net/2026/Oct/28/vibe-game-development/",
+      "publishedAt": "2026-10-28T13:55:15.000Z",
+      "summary": "I've written before about how November 2025 was an inflection point for coding agents - the point where Opus 4.5 and GPT-5.1 crossed a tipping point that meant…"
+    },
+    {
+      "id": "martin-fowler::https://martinfowler.com/fragments/2026-10-28.html",
+      "sourceId": "martin-fowler",
+      "sourceName": "Martin Fowler",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Fragments: October 28",
+      "link": "https://martinfowler.com/fragments/2026-10-28.html",
+      "publishedAt": "2026-10-28T12:55:00.000Z",
+      "summary": "Andrej Karpathy sees a widening gap in how people see LLM capabilities. The general public has mostly not interacted with these systems. When they have, it loo…"
+    },
+    {
+      "id": "poteto-fyi::https://poteto.fyi/prompts/tibot-the-read-only-mention-monitor/",
+      "sourceId": "poteto-fyi",
+      "sourceName": "poteto.fyi",
+      "category": "AI 工程",
+      "language": "zh",
+      "title": "tibot：只读的提及监控 bot",
+      "link": "https://poteto.fyi/prompts/tibot-the-read-only-mention-monitor/",
+      "publishedAt": "2026-10-27T00:00:00.000Z",
+      "summary": "她把管理 X 账号的 bot tibot 分享出来：找出所有提到你或关键词的帖子（打不打卡都算）；每天给一份简短、排过序的摘要（也可以每小时，你自己定）；跳过垃圾和噪音；翻译非英文帖；可以自动拉黑喷子和滥用者；永不代你发帖。她仍然手写所有帖子和文章。"
+    },
+    {
+      "id": "poteto-fyi::https://poteto.fyi/prompts/yminskys-codebase-advice-for-agents/",
+      "sourceId": "poteto-fyi",
+      "sourceName": "poteto.fyi",
+      "category": "AI 工程",
+      "language": "zh",
+      "title": "yminsky 的代码库改造建议",
+      "link": "https://poteto.fyi/prompts/yminskys-codebase-advice-for-agents/",
+      "publishedAt": "2026-10-26T00:00:00.000Z",
+      "summary": "整理自 yminsky 的演讲：agent 靠反馈成长，类型是最好的反馈之一；用类型让非法状态不可表示，从而在全库执行全局规则；用属性测试、fuzzing、乃至全系统确定性模拟测试；expect tests——把东西打印出来并捕获进测试，让行为可读，类似编译器的 fixture 测试，能缩小评审面；形式方法过去极贵（…"
+    },
+    {
       "id": "meituan-tech::https://tech.meituan.com/2026/10/22/LOOP-AutoResearch.html",
       "sourceId": "meituan-tech",
       "sourceName": "美团技术团队",
@@ -1120,6 +1656,28 @@
       "link": "https://tech.meituan.com/2026/10/22/LOOP-AutoResearch.html",
       "publishedAt": "2026-10-22T00:00:00.000Z",
       "summary": "本文分享这套系统的设计理念、架构演进与可信度设计，希望对大家有所帮助或启发。"
+    },
+    {
+      "id": "martin-fowler::https://martinfowler.com/fragments/2026-10-21.html",
+      "sourceId": "martin-fowler",
+      "sourceName": "Martin Fowler",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Fragments: October 21",
+      "link": "https://martinfowler.com/fragments/2026-10-21.html",
+      "publishedAt": "2026-10-21T16:51:00.000Z",
+      "summary": "Gergely Orosz is frustrated at those that entered his explicitly “No AI” essay competition and used AI. He goes on to say: When I start to suspect some part is…"
+    },
+    {
+      "id": "simon-willison::https://simonwillison.net/2026/Oct/20/battledrones/",
+      "sourceId": "simon-willison",
+      "sourceName": "Simon Willison",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Battle Drones - a vibe coded RTS with audio-based multiplayer",
+      "link": "https://simonwillison.net/2026/Oct/20/battledrones/",
+      "publishedAt": "2026-10-20T19:34:19.000Z",
+      "summary": "My latest vibe coded game experiment is a Command & Conquer style RTS (Real Time Strategy) game called Battle Drones ( play it here ). Unlike my previous exper…"
     },
     {
       "id": "rabbitmq-blog::https://www.rabbitmq.com/blog/2026/10/20/rabbitmq-4.4-release",
@@ -1133,6 +1691,39 @@
       "summary": "RabbitMQ 4.4 expands what you can do with quorum queues and JMS."
     },
     {
+      "id": "poteto-fyi::https://poteto.fyi/prompts/the-inverse-pyramid-of-trusting-agents/",
+      "sourceId": "poteto-fyi",
+      "sourceName": "poteto.fyi",
+      "category": "AI 工程",
+      "language": "zh",
+      "title": "信任 agent 的反金字塔",
+      "link": "https://poteto.fyi/prompts/the-inverse-pyramid-of-trusting-agents/",
+      "publishedAt": "2026-10-16T00:00:00.000Z",
+      "summary": "怎么更信任 agent 的工作？按投入价值排序的四层反金字塔：① 代码库改进（更好的架构、更强的类型与不变量、清晰边界，让容易的事变成正确的事）；② 静态分析（lint、测试、CI、TLA+ 等形式验证，最省 token 的提前拦截）；③ 散文（注释、规则、AGENTS.md、skills，尽量少用）；④ 人工评审（…"
+    },
+    {
+      "id": "martin-fowler::tag:martinfowler.com,2026-10-15:When-Software-Meets-Hardware",
+      "sourceId": "martin-fowler",
+      "sourceName": "Martin Fowler",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "When Software Meets Hardware",
+      "link": "https://martinfowler.com/articles/software-meets-hardware.html",
+      "publishedAt": "2026-10-15T13:25:00.000Z",
+      "summary": "When software meets hardware, engineering principles remain largely the same, but the sensible defaults often change. Kuldeep Singh describes our experience mo…"
+    },
+    {
+      "id": "poteto-fyi::https://poteto.fyi/prompts/pstack-in-ten-seconds/",
+      "sourceId": "poteto-fyi",
+      "sourceName": "poteto.fyi",
+      "category": "AI 工程",
+      "language": "zh",
+      "title": "pstack 十秒上手",
+      "link": "https://poteto.fyi/prompts/pstack-in-ten-seconds/",
+      "publishedAt": "2026-10-15T00:00:00.000Z",
+      "summary": "pstack 是她个人的 skill 集，用于严谨且自主的 agent 工程，会持续精简。十秒教程：① 跑 /setup-pstack 选预算；② 在任何想要严谨执行的 prompt 前加 /poteto-mode；③ 不确定用哪个 skill 就问 /poteto-help。"
+    },
+    {
       "id": "meituan-tech::https://tech.meituan.com/2026/10/15/Small-Language-Model-in-meituan.html",
       "sourceId": "meituan-tech",
       "sourceName": "美团技术团队",
@@ -1144,6 +1735,622 @@
       "summary": "本文为SLM（Small Language Model， 小参数量语言模型0.5~1B）在搜推场景的大规模落地提供了一套高性能、可复用的工程实践。"
     },
     {
+      "id": "martin-fowler::tag:martinfowler.com,2026-10-14:Build-your-slide-template",
+      "sourceId": "martin-fowler",
+      "sourceName": "Martin Fowler",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Build your slide template",
+      "link": "https://martinfowler.com/articles/never-send-slides/build-your-slide-template.html",
+      "publishedAt": "2026-10-14T14:20:00.000Z",
+      "summary": "Building a slide template starts with three foundational choices — colours, fonts and layouts. Sumeet Gayathri Moghe covers the basics of color theory and how…"
+    },
+    {
+      "id": "poteto-fyi::https://poteto.fyi/prompts/make-the-agent-name-the-principles-it-used/",
+      "sourceId": "poteto-fyi",
+      "sourceName": "poteto.fyi",
+      "category": "AI 工程",
+      "language": "zh",
+      "title": "让 agent 报出它用了哪条原则",
+      "link": "https://poteto.fyi/prompts/make-the-agent-name-the-principles-it-used/",
+      "publishedAt": "2026-10-14T00:00:00.000Z",
+      "summary": "pstack 最耐久的部分是工程原则：10-20 行的极短 skill，把好实践蒸馏成核心。随着模型变强，她预期大多数 skill 会压缩成短原则或工作流。/poteto-mode 里有一份原则索引，并要求 agent “在回复里说出每条影响了决策的原则，以及它具体改变了哪个选择”，所以回复末尾常出现 Princip…"
+    },
+    {
+      "id": "martin-fowler::tag:martinfowler.com,2026-10-13:The-Craft-of-Practitioner-Voice",
+      "sourceId": "martin-fowler",
+      "sourceName": "Martin Fowler",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "The Craft of Practitioner Voice",
+      "link": "https://martinfowler.com/articles/practitioner-voice.html#TheCraftOfPractitionerVoice",
+      "publishedAt": "2026-10-13T14:06:00.000Z",
+      "summary": "A couple of months ago Jim Highsmith explained how practitioners writing for each other forms a distinct style of writing. He now adds a section to the article…"
+    },
+    {
+      "id": "martin-fowler::tag:martinfowler.com,2026-10-13:Are-Harnesses-Worth-the-Cost-",
+      "sourceId": "martin-fowler",
+      "sourceName": "Martin Fowler",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Are Harnesses Worth the Cost?",
+      "link": "https://martinfowler.com/articles/are-harnesses-worth-the-cost.html",
+      "publishedAt": "2026-10-13T13:35:00.000Z",
+      "summary": "Naresh Jain compares coding agents building the same API service with and without a behavioral harness. A frontier model, GPT-6 Sol, passed every external eval…"
+    },
+    {
+      "id": "poteto-fyi::https://poteto.fyi/prompts/ban-comments-and-weed-them-out-with-no-comments/",
+      "sourceId": "poteto-fyi",
+      "sourceName": "poteto.fyi",
+      "category": "AI 工程",
+      "language": "zh",
+      "title": "禁掉注释，用 /no-comments 除草",
+      "link": "https://poteto.fyi/prompts/ban-comments-and-weed-them-out-with-no-comments/",
+      "publishedAt": "2026-10-13T00:00:00.000Z",
+      "summary": "禁掉并删除几乎所有代码注释：注释是 agent 的逃逸舱，一条解释临时 workaround 的注释会像杂草一样迅速蔓延，很快整个代码库都是 hack 和过期注释。/no-comments 会挑出无用注释（保留真正该存在的，比如解释浏览器怪癖），并从第一性原理上解决它们。附一段可直接给 @bot 的提示词：建一个 p…"
+    },
+    {
+      "id": "poteto-fyi::https://poteto.fyi/prompts/writing-is-thinking-so-never-let-agents-write-for-you/",
+      "sourceId": "poteto-fyi",
+      "sourceName": "poteto.fyi",
+      "category": "AI 工程",
+      "language": "zh",
+      "title": "写作即思考，别让 agent 代笔",
+      "link": "https://poteto.fyi/prompts/writing-is-thinking-so-never-let-agents-write-for-you/",
+      "publishedAt": "2026-10-13T00:00:00.000Z",
+      "summary": "他不让 agent 代写任何东西——文档、推文、shitpost，甚至 prompt（这一条他自己也说更难，因为 agent 要管理其他 agent）。原因很简单：写作就是思考，是他不想放弃的技能；他也希望自己说的每句话都真实，包括错误。他怀疑这对提示也有帮助：能清楚表达想要什么、掌握指挥 agent 所需的词汇，确…"
+    },
+    {
+      "id": "poteto-fyi::https://poteto.fyi/prompts/verification-is-the-entrypoint-into-the-agentic-loop/",
+      "sourceId": "poteto-fyi",
+      "sourceName": "poteto.fyi",
+      "category": "AI 工程",
+      "language": "zh",
+      "title": "验证闭环是 agentic loop 的入口",
+      "link": "https://poteto.fyi/prompts/verification-is-the-entrypoint-into-the-agentic-loop/",
+      "publishedAt": "2026-10-12T00:00:00.000Z",
+      "summary": "让 agent 写出更正确的代码，第一步是验证：给它自己验证工作的能力，最常见的形式是像真实用户一样运行并交互（CLI / API / UI 都行）。目标是让它产出某种能证明三件事的产物——工作是对的、符合你的意图、并且比读整个 PR 更容易评审（UI 工作通常是视频和截图）。相比之下，skill 包都只是可选的加成。"
+    },
+    {
+      "id": "poteto-fyi::https://poteto.fyi/prompts/your-codebase-is-memory/",
+      "sourceId": "poteto-fyi",
+      "sourceName": "poteto.fyi",
+      "category": "AI 工程",
+      "language": "zh",
+      "title": "你的代码库就是记忆",
+      "link": "https://poteto.fyi/prompts/your-codebase-is-memory/",
+      "publishedAt": "2026-10-12T00:00:00.000Z",
+      "summary": "反驳“slop 是发生在自己身上的事”的无力感：你是软件工程师，你教会了沙子思考，现在却说无能为力？穿透噪音只需要两件事——给 agent 自我验证的能力；以及“你的代码库就是记忆”。agent 喜欢扩展已经存在的东西，所以你观察到的每一个坏模式和坑都必须变成约束，否则会像病毒一样被复制；更好的方向是重构到这些反模式…"
+    },
+    {
+      "id": "poteto-fyi::https://poteto.fyi/prompts/the-catch-up-prompt-after-running-16-projects-in-parallel/",
+      "sourceId": "poteto-fyi",
+      "sourceName": "poteto.fyi",
+      "category": "AI 工程",
+      "language": "zh",
+      "title": "并行 16 个 Project 后的追赶提示词",
+      "link": "https://poteto.fyi/prompts/the-catch-up-prompt-after-running-16-projects-in-parallel/",
+      "publishedAt": "2026-10-10T00:00:00.000Z",
+      "summary": "同时跑 16 个 Cursor Projects 之后，他最常用的提示词变成了 /bro catch me up on everything since my last message，并且要求对需要她决策的事项给出足够上下文（exec summary）以便直接拍板。"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/how-we-built-the-redis-docs-mcp-for-agents/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "How we built the Redis Docs MCP for agents",
+      "link": "https://redis.io/blog/how-we-built-the-redis-docs-mcp-for-agents/",
+      "publishedAt": "2026-10-09T00:00:00.000Z",
+      "summary": "Ask a coding agent how to configure eviction in Redis 8 and you'll usually get an answer. Less often than we'd like, that answer comes from authoritative docs.…"
+    },
+    {
+      "id": "poteto-fyi::https://poteto.fyi/prompts/why-volume-matters/",
+      "sourceId": "poteto-fyi",
+      "sourceName": "poteto.fyi",
+      "category": "AI 工程",
+      "language": "zh",
+      "title": "产量为什么重要",
+      "link": "https://poteto.fyi/prompts/why-volume-matters/",
+      "publishedAt": "2026-10-08T00:00:00.000Z",
+      "summary": "为“PR 数量”辩护：过去只谈影响力，是因为产量只在分布两端有意义（挣扎的人，和能把自己关起来甩出一叠 PR 的“编码机器”）。agent 让每个人都可能成为编码机器，如果你还是原来的产量，就该停下来想想为什么。前提是你已经建立了对 agent 产出的信任，否则生产力无法放大。token 该按“每单位智能的成本”来算…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/redis-oss-is-now-available-on-aws-marketplace/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Redis OSS Is Now Available on AWS Marketplace",
+      "link": "https://redis.io/blog/redis-oss-is-now-available-on-aws-marketplace/",
+      "publishedAt": "2026-10-08T00:00:00.000Z",
+      "summary": "Redis Open Source Software (OSS) is now available through an official AWS Marketplace listing owned by Redis. The listing includes a Redis-published Amazon Mac…"
+    },
+    {
+      "id": "poteto-fyi::https://poteto.fyi/prompts/two-team-bots-for-release-and-qa/",
+      "sourceId": "poteto-fyi",
+      "sourceName": "poteto.fyi",
+      "category": "AI 工程",
+      "language": "zh",
+      "title": "用两个 Team Bot 自动化发布与 QA",
+      "link": "https://poteto.fyi/prompts/two-team-bots-for-release-and-qa/",
+      "publishedAt": "2026-10-06T00:00:00.000Z",
+      "summary": "她用 Grok Bot 做了两个 Team Bot：sandcastle（发布经理）和 poteto（工程师 bot），加进 Slack 并新建发布频道。说一声要 cut，sandcastle 就 DM 所有贡献者附上各自 PR 链接，收集阻塞和异议；然后启动构建、自动盯构建、拉起 fuzz swarm——通常 10…"
+    },
+    {
+      "id": "martin-fowler::https://martinfowler.com/fragments/2026-10-04.html",
+      "sourceId": "martin-fowler",
+      "sourceName": "Martin Fowler",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Fragments: October 4",
+      "link": "https://martinfowler.com/fragments/2026-10-04.html",
+      "publishedAt": "2026-10-05T04:28:00.000Z",
+      "summary": "In response to my last fragments (probably the bit about us worrying if LLMs have consciousness when we when we should be wondering why they don’t have a consc…"
+    },
+    {
+      "id": "poteto-fyi::https://poteto.fyi/prompts/correct-stop-micromanaging-fix-the-environment/",
+      "sourceId": "poteto-fyi",
+      "sourceName": "poteto.fyi",
+      "category": "AI 工程",
+      "language": "zh",
+      "title": "/correct：别微观管理，去改环境",
+      "link": "https://poteto.fyi/prompts/correct-stop-micromanaging-fix-the-environment/",
+      "publishedAt": "2026-10-04T00:00:00.000Z",
+      "summary": "与其微观管理 agent，不如修正塑造它行为的环境。pstack 0.15.9 的 /correct 会在你反复纠正同类错误时找出模式，并用架构、类型和检查来根治。她把快速流入的 commit 比作随意生长的盆景：不要顺从混乱，而要用正确的约束有意修剪。附一段 /poteto-mode 提示词：新建 Project…"
+    },
+    {
+      "id": "poteto-fyi::https://poteto.fyi/interviews/live-poteto-creator-of-pstack-on-shipping-1-000s-of-prs-a-month-at-space/",
+      "sourceId": "poteto-fyi",
+      "sourceName": "poteto.fyi",
+      "category": "AI 工程",
+      "language": "zh",
+      "title": "直播：pstack 作者 Poteto 谈如何在 SpaceX 每月 ship 上千个 PR",
+      "link": "https://poteto.fyi/interviews/live-poteto-creator-of-pstack-on-shipping-1-000s-of-prs-a-month-at-space/",
+      "publishedAt": "2026-10-03T00:00:00.000Z",
+      "summary": "Matt Pocock 围绕那场「一个月 2,500 个 PR」的爆款演讲做 Q&A：Lauren 讲清信任梯子、verification 与确定性 CLI、把环境当工作，以及内外双循环如何把 bug 报告变成自动 merge 的 PR。"
+    },
+    {
+      "id": "martin-fowler::tag:martinfowler.com,2026-09-30:Principles-for-effective-slides",
+      "sourceId": "martin-fowler",
+      "sourceName": "Martin Fowler",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Principles for effective slides",
+      "link": "https://martinfowler.com/articles/never-send-slides/slide-principles.html",
+      "publishedAt": "2026-09-30T14:14:00.000Z",
+      "summary": "Not every presentation needs slides, but when they earn their place, they work as a visual channel that complements the speaker rather than replacing them. Sum…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/scale-your-workloads-without-paying-all-ram-prices/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Scale your workloads without paying all-RAM prices",
+      "link": "https://redis.io/blog/scale-your-workloads-without-paying-all-ram-prices/",
+      "publishedAt": "2026-09-30T00:00:00.000Z",
+      "summary": "AI is pushing memory prices up, fast For decades, memory got cheaper every year. In late 2025 that reversed. Memory makers shifted capacity to the high-bandwid…"
+    },
+    {
+      "id": "martin-fowler::https://martinfowler.com/bliki/SensibleDefault.html",
+      "sourceId": "martin-fowler",
+      "sourceName": "Martin Fowler",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Bliki: Sensible Default",
+      "link": "https://martinfowler.com/bliki/SensibleDefault.html",
+      "publishedAt": "2026-09-29T13:43:00.000Z",
+      "summary": "A Sensible Default is a practice that, absent some overriding context, should be used when carrying out a certain kind of task. In software development such se…"
+    },
+    {
+      "id": "martin-fowler::https://martinfowler.com/fragments/2026-09-29.html",
+      "sourceId": "martin-fowler",
+      "sourceName": "Martin Fowler",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Fragments: September 29",
+      "link": "https://martinfowler.com/fragments/2026-09-29.html",
+      "publishedAt": "2026-09-29T12:41:00.000Z",
+      "summary": "Simon Willison: The more time I spend working with coding agents, the more convinced I am that they make software engineering even harder We can do amazing thi…"
+    },
+    {
+      "id": "poteto-fyi::https://poteto.fyi/prompts/have-the-agent-restate-your-goal-in-its-own-words/",
+      "sourceId": "poteto-fyi",
+      "sourceName": "poteto.fyi",
+      "category": "AI 工程",
+      "language": "zh",
+      "title": "让 agent 复述你的目标",
+      "link": "https://poteto.fyi/prompts/have-the-agent-restate-your-goal-in-its-own-words/",
+      "publishedAt": "2026-09-29T00:00:00.000Z",
+      "summary": "她近期最常用的提示词之一：让 agent 用自己的话复述它认为你的目标是什么、你要解决的问题是什么。续帖补充了更省力的用法：先对着语音口述十分钟，再让它复述问题和你的目标。这条提示词后来被固化成 pstack 的 /in-your-own-words skill。"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/redis-expands-strategic-collaboration-agreement-with-aws-to-accelerate-real-rime-and-ai-applications/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Redis expands strategic collaboration agreement with AWS to accelerate real-time data and AI apps",
+      "link": "https://redis.io/blog/redis-expands-strategic-collaboration-agreement-with-aws-to-accelerate-real-rime-and-ai-applications/",
+      "publishedAt": "2026-09-29T00:00:00.000Z",
+      "summary": "Expanded collaboration will help customers modernize apps, build faster AI experiences, and simplify adoption of Redis Cloud on AWS Redis has announced an expa…"
+    },
+    {
+      "id": "martin-fowler::https://martinfowler.com/fragments/2026-09-24.html",
+      "sourceId": "martin-fowler",
+      "sourceName": "Martin Fowler",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Fragments: September 24",
+      "link": "https://martinfowler.com/fragments/2026-09-24.html",
+      "publishedAt": "2026-09-24T15:35:00.000Z",
+      "summary": "Rob Bowley is “flipping tables in his head” with anger at the current media coverage of the danger of AI killing us all The risk I’m worried about isn’t a futu…"
+    },
+    {
+      "id": "martin-fowler::tag:martinfowler.com,2026-09-24:Healthy-Feedback",
+      "sourceId": "martin-fowler",
+      "sourceName": "Martin Fowler",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Healthy Feedback",
+      "link": "https://martinfowler.com/articles/healthy-peer-feedback.html",
+      "publishedAt": "2026-09-24T14:10:00.000Z",
+      "summary": "Human collaboration, like most things, improves with feedback. But it's not obvious how to make feedback effective. Anuja Karnik and Sumeet Gayathri Moghe pass…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/the-official-fastapi-redis-sdk-is-now-available/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "The official FastAPI Redis SDK is now available",
+      "link": "https://redis.io/blog/the-official-fastapi-redis-sdk-is-now-available/",
+      "publishedAt": "2026-09-24T00:00:00.000Z",
+      "summary": "FastAPI now has an official Redis integration. With the fastapi-redis-sdk, we worked closely with the FastAPI team on what a naturally integrated Redis experie…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/how-moving-from-azure-cache-for-redis-to-azure-managed-redis-can-cut-costs-by-40percent/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "How moving from Azure Cache for Redis to Azure Managed Redis can cut costs by 40%",
+      "link": "https://redis.io/blog/how-moving-from-azure-cache-for-redis-to-azure-managed-redis-can-cut-costs-by-40percent/",
+      "publishedAt": "2026-09-23T00:00:00.000Z",
+      "summary": "Moving to Azure Managed Redis can cut your monthly Redis service cost by around 40%. In four East US 2 Premium-to-Balanced price comparisons, the reduction is…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/stay-up-when-a-region-goes-down-highly-available-redis-for-python-applications/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Stay up when a region goes down: Highly available Redis for Python apps",
+      "link": "https://redis.io/blog/stay-up-when-a-region-goes-down-highly-available-redis-for-python-applications/",
+      "publishedAt": "2026-09-23T00:00:00.000Z",
+      "summary": "Active-Active Redis & client-side geographic failover Active-Active Redis distributes data across multiple regions, allowing each regional database instance to…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/introducing-redis-radar/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Introducing Redis Radar: a single view for your whole Redis fleet",
+      "link": "https://redis.io/blog/introducing-redis-radar/",
+      "publishedAt": "2026-09-22T00:00:00.000Z",
+      "summary": "Redis environments grow across teams, applications, and infrastructure. You might run Redis Software on-premises, use Redis Cloud for another application, and…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/monitor-redis-cloud-with-datadog/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Announcing: Monitor Redis Cloud with Datadog",
+      "link": "https://redis.io/blog/monitor-redis-cloud-with-datadog/",
+      "publishedAt": "2026-09-22T00:00:00.000Z",
+      "summary": "Your Redis Cloud metrics belong next to the rest of your monitoring data. Getting them there shouldn’t mean standing up more infrastructure. The native Redis C…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/multi-source-and-multi-pipeline-rdi/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "RDI support for federated caches, sharded data sources and multiple pipelines",
+      "link": "https://redis.io/blog/multi-source-and-multi-pipeline-rdi/",
+      "publishedAt": "2026-09-22T00:00:00.000Z",
+      "summary": "Modern applications rarely rely on one database. Data is often distributed across regions, business units, shards, and different technology stacks. Bringing th…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/redis-introduces-new-capabilities-0926/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Redis introduces new capabilities to help you operate, build, and scale with confidence",
+      "link": "https://redis.io/blog/redis-introduces-new-capabilities-0926/",
+      "publishedAt": "2026-09-22T00:00:00.000Z",
+      "summary": "Your apps are growing more distributed, data-intensive, and business-critical. As Redis has become a larger part of your architecture, managing deployments, co…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/search-on-flex-comes-to-redis-cloud-pro/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Search on Flex comes to Redis Cloud Pro: same Search API, a fraction of the RAM",
+      "link": "https://redis.io/blog/search-on-flex-comes-to-redis-cloud-pro/",
+      "publishedAt": "2026-09-22T00:00:00.000Z",
+      "summary": "Redis Search indexes can now live on Flex tiered storage in Redis Cloud. Large-scale search on Redis is within reach in the cloud, with no changes to your quer…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/smooth-scaling-in-redis-cloud-pro/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Introducing Smooth Scaling: faster, more intelligent scaling",
+      "link": "https://redis.io/blog/smooth-scaling-in-redis-cloud-pro/",
+      "publishedAt": "2026-09-22T00:00:00.000Z",
+      "summary": "Scaling your Redis Cloud Pro database is now significantly faster and gentler on your application, without changing how you scale. Demand is rarely predictable…"
+    },
+    {
+      "id": "martin-fowler::https://martinfowler.com/articles/2026-dont-like-llms.html",
+      "sourceId": "martin-fowler",
+      "sourceName": "Martin Fowler",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "I don't like LLMs",
+      "link": "https://martinfowler.com/articles/2026-dont-like-llms.html",
+      "publishedAt": "2026-09-17T13:50:00.000Z",
+      "summary": "I have a lot of mixed feelings about AI and LLM technology. I’m fascinated by its effect on our profession, excited by the potential gains in productivity - an…"
+    },
+    {
+      "id": "martin-fowler::tag:martinfowler.com,2026-09-15:Nail-the-Narrative",
+      "sourceId": "martin-fowler",
+      "sourceName": "Martin Fowler",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Nail the Narrative",
+      "link": "https://martinfowler.com/articles/never-send-slides/nail-your-narrative.html",
+      "publishedAt": "2026-09-15T15:11:00.000Z",
+      "summary": "Sumeet Gayathri Moghe finds many folks building presentations get tangled in building slides without a coherent narrative. He advises distilling the big idea,…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/announcing-redis-810-compact-hash-jsonpath-extensions-performance-improvements-and-more/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Announcing Redis 8.10: Compact Hash, JSONPath extensions, performance improvements, & more",
+      "link": "https://redis.io/blog/announcing-redis-810-compact-hash-jsonpath-extensions-performance-improvements-and-more/",
+      "publishedAt": "2026-09-14T00:00:00.000Z",
+      "summary": "Redis 8.10 in Redis Open Source is now available, delivering improvements that make Redis more memory efficient, expressive, and easier to operate at scale. Hi…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/put-redis-data-and-engineering-guidance-to-work-in-chatgpt-work/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Put Redis data and engineering guidance to work in ChatGPT Work",
+      "link": "https://redis.io/blog/put-redis-data-and-engineering-guidance-to-work-in-chatgpt-work/",
+      "publishedAt": "2026-09-11T00:00:00.000Z",
+      "summary": "Redis has launched a development plugin that brings current Redis engineering guidance into ChatGPT Work and Codex. It helps teams write, review, and troublesh…"
+    },
+    {
+      "id": "martin-fowler::tag:martinfowler.com,2026-09-09:Social-Media-Engagement--summer-2026",
+      "sourceId": "martin-fowler",
+      "sourceName": "Martin Fowler",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Social Media Engagement: summer 2026",
+      "link": "https://martinfowler.com/articles/2026-social-traffic.html",
+      "publishedAt": "2026-09-09T16:21:00.000Z",
+      "summary": "A quick survey of recent engagement of my posts on social media, indicating which service has by far the most engagement, and which service has seen a precipit…"
+    },
+    {
+      "id": "martin-fowler::tag:martinfowler.com,2026-09-08:Do-you-even-need-a-presentation-",
+      "sourceId": "martin-fowler",
+      "sourceName": "Martin Fowler",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Do you even need a presentation?",
+      "link": "https://martinfowler.com/articles/never-send-slides/need-presentation.html",
+      "publishedAt": "2026-09-08T13:42:00.000Z",
+      "summary": "Like me, Sumeet Gayathri Moghe is tired of poor presentations with bad slide decks. He's started to write a series of posts on how to avoid these calamities, b…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/delivering-real-time-personalization-with-databricks-and-redis/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Delivering Real-Time Personalization with Databricks and Redis",
+      "link": "https://redis.io/blog/delivering-real-time-personalization-with-databricks-and-redis/",
+      "publishedAt": "2026-09-08T00:00:00.000Z",
+      "summary": "Why real-time matters A customer is browsing an e-commerce site. They search for running shoes, open a product, read reviews, and add an item to the cart. Ever…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/security-advisory-cve-2026-81934/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Security Advisory: CVE-2026-81934",
+      "link": "https://redis.io/blog/security-advisory-cve-2026-81934/",
+      "publishedAt": "2026-08-28T00:00:00.000Z",
+      "summary": "Update 9/1/2026: Following further review, the public CVE record for CVE-2026-81934 was updated to reflect a revised CVSS score of 7.5 (High). What happened? R…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/efficient-bulk-hash-insertion-with-redis-810s-himport/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Efficient Bulk Hash Insertion with Redis 8.10’s HIMPORT",
+      "link": "https://redis.io/blog/efficient-bulk-hash-insertion-with-redis-810s-himport/",
+      "publishedAt": "2026-08-24T00:00:00.000Z",
+      "summary": "I’m not a Ruby developer, and my code samples might make that clear. However, there are two reasons I’m using Ruby for the examples in this article: A new rele…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/react-agents-explained-concepts-practical-uses/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "ReAct agents explained: concepts & practical uses",
+      "link": "https://redis.io/blog/react-agents-explained-concepts-practical-uses/",
+      "publishedAt": "2026-08-18T00:00:00.000Z",
+      "summary": "If you've watched an AI coding assistant hunt down a bug, run a test, read the failure, and adapt its next fix, you've watched Reasoning and Acting (ReAct)-lik…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/choosing-integrating-llm-apis-practical-guide/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Choosing & integrating LLM APIs: a practical guide",
+      "link": "https://redis.io/blog/choosing-integrating-llm-apis-practical-guide/",
+      "publishedAt": "2026-08-17T00:00:00.000Z",
+      "summary": "Making your first LLM API call is easy: with most provider SDKs, it's about five lines of code. Keeping that call fast, affordable, and reliable once real user…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/metadata-filtering-vector-search-precision/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Metadata filtering: boost search precision as data grows",
+      "link": "https://redis.io/blog/metadata-filtering-vector-search-precision/",
+      "publishedAt": "2026-08-17T00:00:00.000Z",
+      "summary": "Vector search is great at finding things that are semantically similar, but similarity isn't the same as correctness. A pure vector query doesn't know that a p…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/vector-search-practical-guide/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Vector search in production: index trade-offs, failure modes & what to watch",
+      "link": "https://redis.io/blog/vector-search-practical-guide/",
+      "publishedAt": "2026-08-14T00:00:00.000Z",
+      "summary": "Vector search runs on a simple idea: turn data into coordinates, and treat similarity as distance. An embedding model maps each sentence, image, or document to…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/vector-search-database-news-2026-guide/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Vector search database: news & 2026 guide",
+      "link": "https://redis.io/blog/vector-search-database-news-2026-guide/",
+      "publishedAt": "2026-08-13T00:00:00.000Z",
+      "summary": "If you've built anything on top of an LLM in the past couple of years, you may have hit the wall many builders hit: the model writes fluently but has no view i…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/change-data-capture-vs-batch-etl-ai-agents/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Fresh context: change data capture, not batch ETL",
+      "link": "https://redis.io/blog/change-data-capture-vs-batch-etl-ai-agents/",
+      "publishedAt": "2026-08-12T00:00:00.000Z",
+      "summary": "In many systems, the reason an agent quotes yesterday's data isn't the model. It's the pipeline behind it: a nightly ETL job that refreshed the agent's context…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/compounding-context-memory-as-the-moat/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Agent memory as a moat: how context compounds",
+      "link": "https://redis.io/blog/compounding-context-memory-as-the-moat/",
+      "publishedAt": "2026-08-12T00:00:00.000Z",
+      "summary": "Base LLM inference is stateless. The model doesn't remember your last conversation, your users' preferences, or the mistake your agent made ten minutes ago. Un…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/text-embeddings-how-language-becomes-vectors/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Vector embeddings & language: how models turn words into geometry",
+      "link": "https://redis.io/blog/text-embeddings-how-language-becomes-vectors/",
+      "publishedAt": "2026-08-10T00:00:00.000Z",
+      "summary": "A user types \"refund policy\" into your search box, but the doc they need is titled \"returns and reimbursements.\" Keyword matching scores it near zero even thou…"
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2026-07-04-harness/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Harness Engineering for Self-Improvement",
+      "link": "https://lilianweng.github.io/posts/2026-07-04-harness/",
+      "publishedAt": "2026-07-04T00:00:00.000Z",
+      "summary": "The concept of recursive self-improvement (RSI) dates back to I. J. Good (1965) , where he defined an “ultraintelligent machine” as a system that can surpass h…"
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//speaking/aie-2026/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "AI Engineer 2026 - Using LLMs to Secure Source Code",
+      "link": "https://eugeneyan.com/speaking/aie-2026",
+      "publishedAt": "2026-06-30T00:00:00.000Z",
+      "summary": "Sharing what we learned from Project Glasswing."
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2026-06-24-scaling-laws/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Scaling Laws, Carefully",
+      "link": "https://lilianweng.github.io/posts/2026-06-24-scaling-laws/",
+      "publishedAt": "2026-06-24T00:00:00.000Z",
+      "summary": "Scaling laws are one of the most critical empirical findings in deep learning. The observation is simple in form: the training loss $L$ decreases predictably a…"
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//writing/cybersecurity-evals/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Patterns for Building Cybersecurity Evals",
+      "link": "https://eugeneyan.com/writing/cybersecurity-evals",
+      "publishedAt": "2026-06-21T00:00:00.000Z",
+      "summary": "A sandboxed target, inputs that influence task difficulty, tools, and a grader."
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//writing/secure-source-code/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Using LLMs to Secure Source Code",
+      "link": "https://eugeneyan.com/writing/secure-source-code",
+      "publishedAt": "2026-05-27T00:00:00.000Z",
+      "summary": "Build a threat model, discover vulnerabilities, verify, triage, and patch."
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//writing/working-with-ai/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "How to Work and Compound with AI",
+      "link": "https://eugeneyan.com/writing/working-with-ai",
+      "publishedAt": "2026-05-03T00:00:00.000Z",
+      "summary": "Context as infra, taste as config, verify for autonomy, scale via delegation, close the loop."
+    },
+    {
       "id": "rabbitmq-blog::https://www.rabbitmq.com/blog/2026/04/23/rabbitmq-4.3-release",
       "sourceId": "rabbitmq-blog",
       "sourceName": "RabbitMQ Blog",
@@ -1153,6 +2360,39 @@
       "link": "https://www.rabbitmq.com/blog/2026/04/23/rabbitmq-4.3-release",
       "publishedAt": "2026-04-23T00:00:00.000Z",
       "summary": "We are excited to announce the release of RabbitMQ 4.3."
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//writing/2025-review/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "2025 Year in Review",
+      "link": "https://eugeneyan.com/writing/2025-review",
+      "publishedAt": "2025-12-14T00:00:00.000Z",
+      "summary": "An eventful year of progress in health and career, while making time for travel and reflection."
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//writing/product-evals/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Product Evals in Three Simple Steps",
+      "link": "https://eugeneyan.com/writing/product-evals",
+      "publishedAt": "2025-11-23T00:00:00.000Z",
+      "summary": "Label some data, align LLM-evaluators, and run the eval harness with each change."
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//writing/principal/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Advice for New Principal Tech ICs (i.e., Notes to Myself)",
+      "link": "https://eugeneyan.com/writing/principal",
+      "publishedAt": "2025-10-19T00:00:00.000Z",
+      "summary": "Based on what I've learned from role models and mentors in Amazon"
     },
     {
       "id": "rabbitmq-blog::https://www.rabbitmq.com/blog/2025/09/26/stream-delivery-optimization",
@@ -1175,6 +2415,17 @@
       "link": "https://www.rabbitmq.com/blog/2025/09/23/sql-filter-expressions",
       "publishedAt": "2025-09-23T00:00:00.000Z",
       "summary": "RabbitMQ 4.2 introduces SQL filter expressions for streams, enabling powerful broker-side message filtering."
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//writing/semantic-ids/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Training an LLM-RecSys Hybrid for Steerable Recs with Semantic IDs",
+      "link": "https://eugeneyan.com/writing/semantic-ids",
+      "publishedAt": "2025-09-14T00:00:00.000Z",
+      "summary": "An LLM that can converse in English & item IDs, and make recommendations w/o retrieval or tools."
     },
     {
       "id": "rabbitmq-blog::https://www.rabbitmq.com/blog/2025/09/01/6-khepri-default",
@@ -1221,6 +2472,61 @@
       "summary": "RabbitMQ Go Stream client 1.5.8 is a newbug fix release that includes"
     },
     {
+      "id": "eugene-yan::https://eugeneyan.com//writing/qa-evals/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Evaluating Long-Context Question & Answer Systems",
+      "link": "https://eugeneyan.com/writing/qa-evals",
+      "publishedAt": "2025-06-22T00:00:00.000Z",
+      "summary": "Evaluation metrics, how to build eval datasets, eval methodology, and a review of several benchmarks."
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//speaking/aie-2025/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "AI Engineer 2025 - Improving RecSys & Search with LLM techniques",
+      "link": "https://eugeneyan.com/speaking/aie-2025",
+      "publishedAt": "2025-06-04T00:00:00.000Z",
+      "summary": "Recsys & search are converging with LLMs via semantic IDs, data augmentation, and unified foundation models."
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//writing/leadership/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Exceptional Leadership: Some Qualities, Behaviors, and Styles",
+      "link": "https://eugeneyan.com/writing/leadership",
+      "publishedAt": "2025-05-18T00:00:00.000Z",
+      "summary": "What makes a good leader? What do good leaders do? And commando, soldier, and police leadership."
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//writing/news-agents/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Building News Agents for Daily News Recaps with MCP, Q, and tmux",
+      "link": "https://eugeneyan.com/writing/news-agents",
+      "publishedAt": "2025-05-04T00:00:00.000Z",
+      "summary": "Learning to automate simple agentic workflows with Amazon Q CLI, Anthropic MCP, and tmux."
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2025-05-01-thinking/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Why We Think",
+      "link": "https://lilianweng.github.io/posts/2025-05-01-thinking/",
+      "publishedAt": "2025-05-01T00:00:00.000Z",
+      "summary": "Special thanks to John Schulman for a lot of super valuable feedback and direct edits on this post. Test time compute ( Graves et al. 2016 , Ling, et al. 2017…"
+    },
+    {
       "id": "rabbitmq-blog::https://www.rabbitmq.com/blog/2025/04/24/rabbitmq-is-not-affected-by-cve-2025-32433",
       "sourceId": "rabbitmq-blog",
       "sourceName": "RabbitMQ Blog",
@@ -1230,6 +2536,17 @@
       "link": "https://www.rabbitmq.com/blog/2025/04/24/rabbitmq-is-not-affected-by-cve-2025-32433",
       "publishedAt": "2025-04-24T00:00:00.000Z",
       "summary": "RabbitMQ is not affected by CVE-2025-32433,"
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//writing/eval-process/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "An LLM-as-Judge Won't Save The Product—Fixing Your Process Will",
+      "link": "https://eugeneyan.com/writing/eval-process",
+      "publishedAt": "2025-04-20T00:00:00.000Z",
+      "summary": "Applying the scientific method, building via eval-driven development, and monitoring AI output."
     },
     {
       "id": "rabbitmq-blog::https://www.rabbitmq.com/blog/2025/04/16/amqp-websocket",
@@ -1263,6 +2580,556 @@
       "link": "https://www.rabbitmq.com/blog/2025/04/14/rabbitmq-4.0.9-is-released",
       "publishedAt": "2025-04-14T00:00:00.000Z",
       "summary": "RabbitMQ 4.0.9 is"
+    },
+    {
+      "id": "rabbitmq-blog::https://www.rabbitmq.com/blog/2025/04/08/4.1-performance-improvements",
+      "sourceId": "rabbitmq-blog",
+      "sourceName": "RabbitMQ Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "RabbitMQ 4.1 Performance Improvements",
+      "link": "https://www.rabbitmq.com/blog/2025/04/08/4.1-performance-improvements",
+      "publishedAt": "2025-04-08T00:00:00.000Z",
+      "summary": "RabbitMQ 4.1 is around the corner (update: has been released)"
+    },
+    {
+      "id": "rabbitmq-blog::https://www.rabbitmq.com/blog/2025/04/04/new-k8s-peer-discovery",
+      "sourceId": "rabbitmq-blog",
+      "sourceName": "RabbitMQ Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "RabbitMQ 4.1: New Kubernetes Peer Discovery Mechanism",
+      "link": "https://www.rabbitmq.com/blog/2025/04/04/new-k8s-peer-discovery",
+      "publishedAt": "2025-04-04T00:00:00.000Z",
+      "summary": "RabbitMQ 4.1 includes a completely redesigned peer discovery plugin for Kubernetes."
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//writing/writing-faq/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Frequently Asked Questions about My Writing Process",
+      "link": "https://eugeneyan.com/writing/writing-faq",
+      "publishedAt": "2025-03-30T00:00:00.000Z",
+      "summary": "How I started, why I write, who I write for, how I write, and more."
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//speaking/nvidia-gtc-2025/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "NVIDIA GTC 2025 - Building LLM-Powered Applications",
+      "link": "https://eugeneyan.com/speaking/nvidia-gtc-2025",
+      "publishedAt": "2025-03-18T00:00:00.000Z",
+      "summary": "Chip Huyen and I share what we've learned, best practices, and insights at NVIDIA GTC 2025."
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//writing/recsys-llm/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Improving Recommendation Systems & Search in the Age of LLMs",
+      "link": "https://eugeneyan.com/writing/recsys-llm",
+      "publishedAt": "2025-03-16T00:00:00.000Z",
+      "summary": "Model architectures, data generation, training paradigms, and unified frameworks inspired by LLMs."
+    },
+    {
+      "id": "rabbitmq-blog::https://www.rabbitmq.com/blog/2025/02/26/rabbitmq-4.0.7-is-released",
+      "sourceId": "rabbitmq-blog",
+      "sourceName": "RabbitMQ Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "RabbitMQ 4.0.7 is released",
+      "link": "https://www.rabbitmq.com/blog/2025/02/26/rabbitmq-4.0.7-is-released",
+      "publishedAt": "2025-02-26T00:00:00.000Z",
+      "summary": "RabbitMQ 4.0.7"
+    },
+    {
+      "id": "rabbitmq-blog::https://www.rabbitmq.com/blog/2025/02/11/rabbitmq-4.0.6-is-released",
+      "sourceId": "rabbitmq-blog",
+      "sourceName": "RabbitMQ Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "RabbitMQ 4.0.6 is released",
+      "link": "https://www.rabbitmq.com/blog/2025/02/11/rabbitmq-4.0.6-is-released",
+      "publishedAt": "2025-02-11T00:00:00.000Z",
+      "summary": "RabbitMQ 4.0.6"
+    },
+    {
+      "id": "rabbitmq-blog::https://www.rabbitmq.com/blog/2025/02/07/rabbitmq-3.13.8-is-released",
+      "sourceId": "rabbitmq-blog",
+      "sourceName": "RabbitMQ Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "RabbitMQ 3.13.8 is released",
+      "link": "https://www.rabbitmq.com/blog/2025/02/07/rabbitmq-3.13.8-is-released",
+      "publishedAt": "2025-02-07T00:00:00.000Z",
+      "summary": "RabbitMQ 3.13.8 is a new patch release in the 3.13.x series."
+    },
+    {
+      "id": "rabbitmq-blog::https://www.rabbitmq.com/blog/2025/02/07/tanzu-rabbitmq-3.13.8-is-released",
+      "sourceId": "rabbitmq-blog",
+      "sourceName": "RabbitMQ Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Tanzu RabbitMQ 3.13.8 is released",
+      "link": "https://www.rabbitmq.com/blog/2025/02/07/tanzu-rabbitmq-3.13.8-is-released",
+      "publishedAt": "2025-02-07T00:00:00.000Z",
+      "summary": "Tanzu RabbitMQ 3.13.8 is a new patch release in the 3.13.x series of"
+    },
+    {
+      "id": "rabbitmq-blog::https://www.rabbitmq.com/blog/2025/01/17/how-are-the-messages-stored",
+      "sourceId": "rabbitmq-blog",
+      "sourceName": "RabbitMQ Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "How Are The Messages Stored? Not in Memory!",
+      "link": "https://www.rabbitmq.com/blog/2025/01/17/how-are-the-messages-stored",
+      "publishedAt": "2025-01-17T00:00:00.000Z",
+      "summary": "It's time to retire the myth that RabbitMQ stores messages in memory. While it was true in the early days of RabbitMQ,"
+    },
+    {
+      "id": "chip-huyen::https://huyenchip.com/2025/01/16/ai-engineering-pitfalls.html",
+      "sourceId": "chip-huyen",
+      "sourceName": "Chip Huyen",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Common pitfalls when building generative AI applications",
+      "link": "https://huyenchip.com//2025/01/16/ai-engineering-pitfalls.html",
+      "publishedAt": "2025-01-16T00:00:00.000Z",
+      "summary": "As we’re still in the early days of building applications with foundation models, it’s normal to make mistakes. This is a quick note with examples of some of t…"
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//writing/aireadingclub/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Building AI Reading Club: Features & Behind the Scenes",
+      "link": "https://eugeneyan.com/writing/aireadingclub",
+      "publishedAt": "2025-01-12T00:00:00.000Z",
+      "summary": "Exploring how an AI-powered reading experience could look like."
+    },
+    {
+      "id": "chip-huyen::https://huyenchip.com/2025/01/07/agents.html",
+      "sourceId": "chip-huyen",
+      "sourceName": "Chip Huyen",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Agents",
+      "link": "https://huyenchip.com//2025/01/07/agents.html",
+      "publishedAt": "2025-01-07T00:00:00.000Z",
+      "summary": "Intelligent agents are considered by many to be the ultimate goal of AI. The classic book by Stuart Russell and Peter Norvig, Artificial Intelligence: A Modern…"
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//writing/2024-review/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "2024 Year in Review",
+      "link": "https://eugeneyan.com/writing/2024-review",
+      "publishedAt": "2024-12-22T00:00:00.000Z",
+      "summary": "A peaceful year of steady progress on my craft and health."
+    },
+    {
+      "id": "rabbitmq-blog::https://www.rabbitmq.com/blog/2024/12/18/epmd-public-exposure",
+      "sourceId": "rabbitmq-blog",
+      "sourceName": "RabbitMQ Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Security Best Practices: epmd",
+      "link": "https://www.rabbitmq.com/blog/2024/12/18/epmd-public-exposure",
+      "publishedAt": "2024-12-18T00:00:00.000Z",
+      "summary": "Security Best Practices: epmd"
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//writing/anti/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "A Spark of the Anti-AI Backlash (on Bluesky)",
+      "link": "https://eugeneyan.com/writing/anti",
+      "publishedAt": "2024-12-08T00:00:00.000Z",
+      "summary": "How the sharing of 1M Bluesky posts uncovered the strong anti-AI sentiment on Bluesky."
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//writing/paradox/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Seemingly Paradoxical Rules of Writing",
+      "link": "https://eugeneyan.com/writing/paradox",
+      "publishedAt": "2024-12-01T00:00:00.000Z",
+      "summary": "With regard to writing, there are many rules and also no rules at all."
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2024-11-28-reward-hacking/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Reward Hacking in Reinforcement Learning",
+      "link": "https://lilianweng.github.io/posts/2024-11-28-reward-hacking/",
+      "publishedAt": "2024-11-28T00:00:00.000Z",
+      "summary": "Reward hacking occurs when a reinforcement learning (RL) agent exploits flaws or ambiguities in the reward function to achieve high rewards, without genuinely…"
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//writing/paper-club/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "How to Run a Weekly Paper Club (and Build a Learning Community)",
+      "link": "https://eugeneyan.com/writing/paper-club",
+      "publishedAt": "2024-11-24T00:00:00.000Z",
+      "summary": "Benefits of running a weekly paper club, how to start one, and how to read and facilitate papers."
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//writing/mac-setup/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "My Minimal MacBook Pro Setup Guide",
+      "link": "https://eugeneyan.com/writing/mac-setup",
+      "publishedAt": "2024-11-17T00:00:00.000Z",
+      "summary": "Setting up my new MacBook Pro from scratch"
+    },
+    {
+      "id": "eugene-yan::https://eugeneyan.com//writing/conf-lessons/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "39 Lessons on Building ML Systems, Scaling, Execution, and More",
+      "link": "https://eugeneyan.com/writing/conf-lessons",
+      "publishedAt": "2024-11-03T00:00:00.000Z",
+      "summary": "ML systems, production & scaling, execution & collaboration, building for users, conference etiquette."
+    },
+    {
+      "id": "chip-huyen::https://huyenchip.com/2024/07/25/genai-platform.html",
+      "sourceId": "chip-huyen",
+      "sourceName": "Chip Huyen",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Building A Generative AI Platform",
+      "link": "https://huyenchip.com//2024/07/25/genai-platform.html",
+      "publishedAt": "2024-07-25T00:00:00.000Z",
+      "summary": "After studying how companies deploy generative AI applications, I noticed many similarities in their platforms. This post outlines the common components of a g…"
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2024-07-07-hallucination/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Extrinsic Hallucinations in LLMs",
+      "link": "https://lilianweng.github.io/posts/2024-07-07-hallucination/",
+      "publishedAt": "2024-07-07T00:00:00.000Z",
+      "summary": "Hallucination in large language models usually refers to the model generating unfaithful, fabricated, inconsistent, or nonsensical content. As a term, hallucin…"
+    },
+    {
+      "id": "chip-huyen::https://huyenchip.com/2024/04/17/personal-growth.html",
+      "sourceId": "chip-huyen",
+      "sourceName": "Chip Huyen",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Measuring personal growth",
+      "link": "https://huyenchip.com//2024/04/17/personal-growth.html",
+      "publishedAt": "2024-04-17T00:00:00.000Z",
+      "summary": "My founder friends constantly think about growth. They think about how to measure their business growth and how to get to the next order of magnitude scale. If…"
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2024-04-12-diffusion-video/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Diffusion Models for Video Generation",
+      "link": "https://lilianweng.github.io/posts/2024-04-12-diffusion-video/",
+      "publishedAt": "2024-04-12T00:00:00.000Z",
+      "summary": "Diffusion models have demonstrated strong results on image synthesis in past years. Now the research community has started working on a harder task—using it fo…"
+    },
+    {
+      "id": "chip-huyen::https://huyenchip.com/2024/03/14/ai-oss.html",
+      "sourceId": "chip-huyen",
+      "sourceName": "Chip Huyen",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "What I learned from looking at 900 most popular open source AI tools",
+      "link": "https://huyenchip.com//2024/03/14/ai-oss.html",
+      "publishedAt": "2024-03-14T00:00:00.000Z",
+      "summary": "[ Hacker News discussion , LinkedIn discussion , Twitter thread ] Update (Feb 2026) : The full list of open source AI repos is hosted at Good AI List , updated…"
+    },
+    {
+      "id": "chip-huyen::https://huyenchip.com/2024/02/28/predictive-human-preference.html",
+      "sourceId": "chip-huyen",
+      "sourceName": "Chip Huyen",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Predictive Human Preference: From Model Ranking to Model Routing",
+      "link": "https://huyenchip.com//2024/02/28/predictive-human-preference.html",
+      "publishedAt": "2024-02-28T00:00:00.000Z",
+      "summary": "A challenge of building AI applications is choosing which model to use. What if we don’t have to? What if we can predict the best model for any prompt? Predict…"
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2024-02-05-human-data-quality/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Thinking about High-Quality Human Data",
+      "link": "https://lilianweng.github.io/posts/2024-02-05-human-data-quality/",
+      "publishedAt": "2024-02-05T00:00:00.000Z",
+      "summary": "[Special thank you to Ian Kivlichan for many useful pointers (E.g. the 100+ year old Nature paper “Vox populi”) and nice feedback. 🙏 ] High-quality data is th…"
+    },
+    {
+      "id": "chip-huyen::https://huyenchip.com/2024/01/16/sampling.html",
+      "sourceId": "chip-huyen",
+      "sourceName": "Chip Huyen",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Generation configurations: temperature, top-k, top-p, and test time compute",
+      "link": "https://huyenchip.com//2024/01/16/sampling.html",
+      "publishedAt": "2024-01-16T00:00:00.000Z",
+      "summary": "ML models are probabilistic. Imagine that you want to know what’s the best cuisine in the world. If you ask someone this question twice, a minute apart, their…"
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2023-10-25-adv-attack-llm/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Adversarial Attacks on LLMs",
+      "link": "https://lilianweng.github.io/posts/2023-10-25-adv-attack-llm/",
+      "publishedAt": "2023-10-25T00:00:00.000Z",
+      "summary": "The use of large language models in the real world has strongly accelerated by the launch of ChatGPT. We (including my team at OpenAI, shoutout to them) have i…"
+    },
+    {
+      "id": "chip-huyen::https://huyenchip.com/2023/10/10/multimodal.html",
+      "sourceId": "chip-huyen",
+      "sourceName": "Chip Huyen",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Multimodality and Large Multimodal Models (LMMs)",
+      "link": "https://huyenchip.com//2023/10/10/multimodal.html",
+      "publishedAt": "2023-10-10T00:00:00.000Z",
+      "summary": "For a long time, each ML model operated in one data mode – text (translation, language modeling), image (object detection, image classification), or audio (spe…"
+    },
+    {
+      "id": "chip-huyen::https://huyenchip.com/2023/08/16/llm-research-open-challenges.html",
+      "sourceId": "chip-huyen",
+      "sourceName": "Chip Huyen",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Open challenges in LLM research",
+      "link": "https://huyenchip.com//2023/08/16/llm-research-open-challenges.html",
+      "publishedAt": "2023-08-16T00:00:00.000Z",
+      "summary": "[ LinkedIn discussion , Twitter thread ] Never before in my life had I seen so many smart people working on the same goal: making LLMs better. After talking to…"
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2023-06-23-agent/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "LLM Powered Autonomous Agents",
+      "link": "https://lilianweng.github.io/posts/2023-06-23-agent/",
+      "publishedAt": "2023-06-23T00:00:00.000Z",
+      "summary": "Building agents with LLM (large language model) as its core controller is a cool concept. Several proof-of-concepts demos, such as AutoGPT , GPT-Engineer and B…"
+    },
+    {
+      "id": "chip-huyen::https://huyenchip.com/2023/06/07/generative-ai-strategy.html",
+      "sourceId": "chip-huyen",
+      "sourceName": "Chip Huyen",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Generative AI Strategy",
+      "link": "https://huyenchip.com//2023/06/07/generative-ai-strategy.html",
+      "publishedAt": "2023-06-07T00:00:00.000Z",
+      "summary": "I had a lot of fun preparing the talk: “Leadership needs us to do generative AI. What do we do?” for Fully Connected . The idea for the talk came from many con…"
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Prompt Engineering",
+      "link": "https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/",
+      "publishedAt": "2023-03-15T00:00:00.000Z",
+      "summary": ", also known as In-Context Prompting , refers to methods for how to communicate with LLM to steer its behavior for desired outcomes without…"
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2023-01-27-the-transformer-family-v2/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "The Transformer Family Version 2.0",
+      "link": "https://lilianweng.github.io/posts/2023-01-27-the-transformer-family-v2/",
+      "publishedAt": "2023-01-27T00:00:00.000Z",
+      "summary": "Many new Transformer architecture improvements have been proposed since my last post on “The Transformer Family” about three years ago. Here I did a big refact…"
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2023-01-10-inference-optimization/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Large Transformer Model Inference Optimization",
+      "link": "https://lilianweng.github.io/posts/2023-01-10-inference-optimization/",
+      "publishedAt": "2023-01-10T17:00:00.000Z",
+      "summary": "[Updated on 2023-01-24: add a small section on Distillation .] Large transformer models are mainstream nowadays, creating SoTA results for a variety of tasks.…"
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2022-09-08-ntk/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Some Math behind Neural Tangent Kernel",
+      "link": "https://lilianweng.github.io/posts/2022-09-08-ntk/",
+      "publishedAt": "2022-09-08T17:00:00.000Z",
+      "summary": "Neural networks are well known to be over-parameterized and can often easily fit data with near-zero training loss with decent generalization performance on te…"
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2022-06-09-vlm/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Generalized Visual Language Models",
+      "link": "https://lilianweng.github.io/posts/2022-06-09-vlm/",
+      "publishedAt": "2022-06-09T22:10:30.000Z",
+      "summary": "Processing images to generate text, such as image captioning and visual question-answering, has been studied for years. Traditionally such systems rely on an o…"
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2022-04-15-data-gen/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Learning with not Enough Data Part 3: Data Generation",
+      "link": "https://lilianweng.github.io/posts/2022-04-15-data-gen/",
+      "publishedAt": "2022-04-15T22:10:30.000Z",
+      "summary": "Here comes the Part 3 on learning with not enough data (Previous: Part 1 and Part 2 ). Let’s consider two approaches for generating synthetic data for training…"
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2022-02-20-active-learning/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Learning with not Enough Data Part 2: Active Learning",
+      "link": "https://lilianweng.github.io/posts/2022-02-20-active-learning/",
+      "publishedAt": "2022-02-20T00:00:00.000Z",
+      "summary": "This is part 2 of what to do when facing a limited amount of labeled data for supervised learning tasks. This time we will get some amount of human labeling wo…"
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2021-12-05-semi-supervised/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Learning with not Enough Data Part 1: Semi-Supervised Learning",
+      "link": "https://lilianweng.github.io/posts/2021-12-05-semi-supervised/",
+      "publishedAt": "2021-12-05T00:00:00.000Z",
+      "summary": "When facing a limited amount of labeled data for supervised learning tasks, four approaches are commonly discussed."
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2021-09-25-train-large/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "How to Train Really Large Models on Many GPUs?",
+      "link": "https://lilianweng.github.io/posts/2021-09-25-train-large/",
+      "publishedAt": "2021-09-24T00:00:00.000Z",
+      "summary": "[Updated on 2022-03-13: add expert choice routing .] [Updated on 2022-06-10]: Greg and I wrote a shorted and upgraded version of this post, published on OpenAI…"
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2021-07-11-diffusion-models/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "What are Diffusion Models?",
+      "link": "https://lilianweng.github.io/posts/2021-07-11-diffusion-models/",
+      "publishedAt": "2021-07-11T00:00:00.000Z",
+      "summary": "[Updated on 2021-09-19: Highly recommend this blog post on score-based generative modeling by Yang Song (author of several key papers in the references)]. [Upd…"
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2021-05-31-contrastive/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Contrastive Representation Learning",
+      "link": "https://lilianweng.github.io/posts/2021-05-31-contrastive/",
+      "publishedAt": "2021-05-31T00:00:00.000Z",
+      "summary": "The goal of contrastive representation learning is to learn such an embedding space in which similar sample pairs stay close to each other while dissimilar one…"
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2021-03-21-lm-toxicity/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Reducing Toxicity in Language Models",
+      "link": "https://lilianweng.github.io/posts/2021-03-21-lm-toxicity/",
+      "publishedAt": "2021-03-21T00:00:00.000Z",
+      "summary": "Large pretrained language models are trained over a sizable collection of online data. They unavoidably acquire certain toxic behavior and biases from the Inte…"
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2021-01-02-controllable-text-generation/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Controllable Neural Text Generation",
+      "link": "https://lilianweng.github.io/posts/2021-01-02-controllable-text-generation/",
+      "publishedAt": "2021-01-02T00:00:00.000Z",
+      "summary": "[Updated on 2021-02-01: Updated to version 2.0 with several work added and many typos fixed.] [Updated on 2021-05-26: Add P-tuning and Prompt Tuning in the “pr…"
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2020-10-29-odqa/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "How to Build an Open-Domain Question Answering System?",
+      "link": "https://lilianweng.github.io/posts/2020-10-29-odqa/",
+      "publishedAt": "2020-10-29T00:00:00.000Z",
+      "summary": "[Updated on 2020-11-12: add an example on closed-book factual QA using OpenAI API (beta). A model that can answer any question with regard to factual knowledge…"
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2020-08-06-nas/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Neural Architecture Search",
+      "link": "https://lilianweng.github.io/posts/2020-08-06-nas/",
+      "publishedAt": "2020-08-06T00:00:00.000Z",
+      "summary": "Although most popular and successful model architectures are designed by human experts, it doesn’t mean we have explored the entire network architecture space…"
+    },
+    {
+      "id": "lilian-weng::https://lilianweng.github.io/posts/2020-06-07-exploration-drl/",
+      "sourceId": "lilian-weng",
+      "sourceName": "Lil'Log",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Exploration Strategies in Deep Reinforcement Learning",
+      "link": "https://lilianweng.github.io/posts/2020-06-07-exploration-drl/",
+      "publishedAt": "2020-06-07T00:00:00.000Z",
+      "summary": "[Updated on 2020-06-17: Add “exploration via disagreement” in the “Forward Dynamics” section . Exploitation versus exploration is a critical topic in Reinforce…"
     }
   ]
 }

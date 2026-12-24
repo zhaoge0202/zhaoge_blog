@@ -29,7 +29,7 @@ function parseArgs(argv) {
     outputPath: DEFAULT_OUTPUT_PATH,
     digestOutputPath: "",
     dryRun: false,
-    timeoutMs: 12000,
+    timeoutMs: 20000,
     concurrency: 4,
   };
 
@@ -54,67 +54,76 @@ function parseArgs(argv) {
 }
 
 async function fetchSingleSource(source, config, timeoutMs) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const maxAttempts = 2;
+  let lastResult = null;
 
-  try {
-    const response = await fetch(source.feedUrl, {
-      method: "GET",
-      redirect: "follow",
-      signal: controller.signal,
-      headers: {
-        "user-agent": USER_AGENT,
-        accept:
-          "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
-      },
-    });
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
 
-    if (!response.ok) {
+    try {
+      const response = await fetch(source.feedUrl, {
+        method: "GET",
+        redirect: "follow",
+        signal: controller.signal,
+        headers: {
+          "user-agent": USER_AGENT,
+          accept:
+            "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+        },
+      });
+
+      if (!response.ok) {
+        lastResult = {
+          sourceId: source.id,
+          ok: false,
+          error: `HTTP ${response.status} ${response.statusText}`.trim(),
+          items: [],
+        };
+        if (response.status >= 500 && attempt < maxAttempts) continue;
+        return lastResult;
+      }
+
+      const xmlText = await response.text();
+      const items = parseFeedXml(xmlText, source, {
+        maxItemsPerSource: config.maxItemsPerSource,
+        maxSummaryLength: config.maxSummaryLength,
+      });
+
+      if (items.length === 0) {
+        return {
+          sourceId: source.id,
+          ok: false,
+          error: "未解析出任何有效条目（可能不是标准 RSS/Atom XML）",
+          items: [],
+        };
+      }
+
       return {
         sourceId: source.id,
-        ok: false,
-        error: `HTTP ${response.status} ${response.statusText}`.trim(),
-        items: [],
+        ok: true,
+        items,
       };
-    }
+    } catch (error) {
+      const message =
+        error?.name === "AbortError"
+          ? `请求超时（>${timeoutMs}ms）`
+          : error instanceof Error
+            ? error.message
+            : String(error);
 
-    const xmlText = await response.text();
-    const items = parseFeedXml(xmlText, source, {
-      maxItemsPerSource: config.maxItemsPerSource,
-      maxSummaryLength: config.maxSummaryLength,
-    });
-
-    if (items.length === 0) {
-      return {
+      lastResult = {
         sourceId: source.id,
         ok: false,
-        error: "未解析出任何有效条目（可能不是标准 RSS/Atom XML）",
+        error: message,
         items: [],
       };
+    } finally {
+      clearTimeout(timer);
     }
-
-    return {
-      sourceId: source.id,
-      ok: true,
-      items,
-    };
-  } catch (error) {
-    const message =
-      error?.name === "AbortError"
-        ? `请求超时（>${timeoutMs}ms）`
-        : error instanceof Error
-          ? error.message
-          : String(error);
-
-    return {
-      sourceId: source.id,
-      ok: false,
-      error: message,
-      items: [],
-    };
-  } finally {
-    clearTimeout(timer);
   }
+
+  return lastResult;
 }
 
 async function mapWithConcurrency(items, concurrency, worker) {
@@ -176,7 +185,8 @@ async function main() {
     sourceConfigs: config.sources,
     fetchResults,
     nowIso,
-    maxTotalItems: config.maxTotalItems ?? 160,
+    maxItemsPerSource: config.maxItemsPerSource ?? 60,
+    maxTotalItems: config.maxTotalItems ?? 400,
   });
 
   // 仅比较核心内容（sources 除 lastFetchedAt 外 + items）是否真的变化；

@@ -265,16 +265,20 @@ export function parseFeedXml(xmlText, source, options = {}) {
 }
 
 /**
- * 合并本次抓取结果与历史快照：
+ * 合并本次抓取结果与历史快照（增量累计归档模式）：
+ * - 抓取成功时：以最新抓取条目优先（可同步标题/摘要修订），再合并保留历史快照中尚未被覆盖的老文章，
+ *   按发布时间倒序并按单源归档上限裁切，解决部分源站 RSS 仅提供最新 4~10 条的滑窗问题；
+ * - 若某源更换了 feedUrl，则视为重新建立该源基线，不混入旧源历史、也不误报新增；
  * - 单源失败时保留该源上次快照条目，并标记 status="stale"，防止单源波动清空站内数据；
- * - 精准识别本次新增条目（仅当该源在历史快照中已存在基线时记为新增，避免首次接入刷屏）。
+ * - 精准识别本次新增条目（仅当该源已有同 feedUrl 基线时记为新增，避免首次接入刷屏）。
  */
 export function mergeFeedSnapshot({
   previousData,
   sourceConfigs,
   fetchResults,
   nowIso,
-  maxTotalItems = 160,
+  maxItemsPerSource = 60,
+  maxTotalItems = 400,
 }) {
   const prevItems = Array.isArray(previousData?.items)
     ? previousData.items
@@ -310,8 +314,15 @@ export function mergeFeedSnapshot({
 
     const result = resultMap.get(config.id);
     const prevSource = prevSourcesMap.get(config.id);
-    const prevSourceItems = prevItemsBySource.get(config.id) ?? [];
-    const hasBaseline = prevSource !== undefined && prevSourceItems.length > 0;
+    const feedUrlChanged =
+      Boolean(prevSource?.feedUrl) && prevSource.feedUrl !== config.feedUrl;
+    const prevSourceItems = feedUrlChanged
+      ? []
+      : (prevItemsBySource.get(config.id) ?? []);
+    const hasBaseline =
+      !feedUrlChanged && prevSource !== undefined && prevSourceItems.length > 0;
+    const sourceArchiveLimit =
+      config.maxArchiveItems ?? config.maxItems ?? maxItemsPerSource;
 
     let activeItems = [];
     let status = "ok";
@@ -319,13 +330,11 @@ export function mergeFeedSnapshot({
     let lastFetchedAt = nowIso;
 
     if (result && result.ok) {
-      activeItems = result.items;
-
       if (hasBaseline) {
         const knownLinks = prevLinkSetBySource.get(config.id) ?? new Set();
         const knownIds = prevIdSetBySource.get(config.id) ?? new Set();
 
-        for (const item of activeItems) {
+        for (const item of result.items) {
           if (!knownLinks.has(item.link) && !knownIds.has(item.id)) {
             newItems.push(item);
             if (config.notify !== false) {
@@ -334,6 +343,27 @@ export function mergeFeedSnapshot({
           }
         }
       }
+
+      // 增量归档合并：本次抓取条目优先，历史旧条目补齐并去重，按时间倒序保留至单源上限
+      const combined = [];
+      const seenLinks = new Set();
+      const seenIds = new Set();
+
+      for (const item of [...result.items, ...prevSourceItems]) {
+        if (seenLinks.has(item.link) || seenIds.has(item.id)) continue;
+        seenLinks.add(item.link);
+        seenIds.add(item.id);
+        combined.push(item);
+      }
+
+      combined.sort((a, b) => {
+        const ta = a.publishedAt ? Date.parse(a.publishedAt) : 0;
+        const tb = b.publishedAt ? Date.parse(b.publishedAt) : 0;
+        if (tb !== ta) return tb - ta;
+        return a.link.localeCompare(b.link);
+      });
+
+      activeItems = combined.slice(0, sourceArchiveLimit);
     } else {
       // 抓取失败：回退保留历史快照中的条目，保持页面可用
       activeItems = prevSourceItems;

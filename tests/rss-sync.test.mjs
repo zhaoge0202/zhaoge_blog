@@ -218,6 +218,142 @@ test("mergeFeedSnapshot skips initial noise, detects deltas, and preserves stale
   );
 });
 
+test("mergeFeedSnapshot archives historical items beyond the feed sliding window and respects archive cap", () => {
+  const sourceConfigs = [
+    {
+      id: "spring-blog",
+      name: "Spring Blog",
+      category: "Java 生态",
+      siteUrl: "https://spring.io/blog",
+      feedUrl: "https://spring.io/blog.atom",
+      maxArchiveItems: 3,
+      notify: true,
+    },
+  ];
+
+  const mkItem = (n, date) => ({
+    id: `spring-blog::${n}`,
+    sourceId: "spring-blog",
+    sourceName: "Spring Blog",
+    category: "Java 生态",
+    language: "en",
+    title: `Post ${n}`,
+    link: `https://spring.io/blog/${n}`,
+    publishedAt: date,
+    summary: `Summary ${n}`,
+  });
+
+  const step1 = mergeFeedSnapshot({
+    previousData: null,
+    sourceConfigs,
+    fetchResults: [
+      {
+        sourceId: "spring-blog",
+        ok: true,
+        items: [
+          mkItem(2, "2026-12-02T00:00:00.000Z"),
+          mkItem(1, "2026-12-01T00:00:00.000Z"),
+        ],
+      },
+    ],
+    nowIso: "2026-12-02T01:00:00.000Z",
+  });
+
+  // 源站滑窗只返回最新 2 篇（Post 4、Post 3），Post 2 应被增量归档保留，Post 1 超出 maxArchiveItems=3 被淘汰
+  const step2 = mergeFeedSnapshot({
+    previousData: step1.data,
+    sourceConfigs,
+    fetchResults: [
+      {
+        sourceId: "spring-blog",
+        ok: true,
+        items: [
+          mkItem(4, "2026-12-04T00:00:00.000Z"),
+          mkItem(3, "2026-12-03T00:00:00.000Z"),
+        ],
+      },
+    ],
+    nowIso: "2026-12-04T01:00:00.000Z",
+  });
+
+  assert.equal(step2.newItems.length, 2);
+  assert.deepEqual(
+    step2.data.items.map((i) => i.title),
+    ["Post 4", "Post 3", "Post 2"],
+  );
+});
+
+test("mergeFeedSnapshot resets baseline cleanly when a source changes its feedUrl", () => {
+  const prev = {
+    updatedAt: "2026-12-01T00:00:00.000Z",
+    sources: [
+      {
+        id: "simon-willison",
+        name: "Simon Willison",
+        category: "AI 工程",
+        siteUrl: "https://simonwillison.net/",
+        feedUrl: "https://simonwillison.net/atom/everything/",
+        itemCount: 1,
+        status: "ok",
+        lastFetchedAt: "2026-12-01T00:00:00.000Z",
+      },
+    ],
+    items: [
+      {
+        id: "simon-willison::old-everything",
+        sourceId: "simon-willison",
+        sourceName: "Simon Willison",
+        category: "AI 工程",
+        language: "en",
+        title: "Linklog Item",
+        link: "https://simonwillison.net/old-linklog",
+        publishedAt: "2026-12-01T00:00:00.000Z",
+        summary: "Old linklog",
+      },
+    ],
+  };
+
+  const switched = mergeFeedSnapshot({
+    previousData: prev,
+    sourceConfigs: [
+      {
+        id: "simon-willison",
+        name: "Simon Willison",
+        category: "AI 工程",
+        siteUrl: "https://simonwillison.net/",
+        feedUrl: "https://simonwillison.net/atom/entries/",
+        notify: true,
+      },
+    ],
+    fetchResults: [
+      {
+        sourceId: "simon-willison",
+        ok: true,
+        items: [
+          {
+            id: "simon-willison::entry-1",
+            sourceId: "simon-willison",
+            sourceName: "Simon Willison",
+            category: "AI 工程",
+            language: "en",
+            title: "Deep Entry",
+            link: "https://simonwillison.net/deep-entry",
+            publishedAt: "2026-12-10T00:00:00.000Z",
+            summary: "Long essay",
+          },
+        ],
+      },
+    ],
+    nowIso: "2026-12-24T01:00:00.000Z",
+  });
+
+  assert.equal(switched.newItems.length, 0);
+  assert.deepEqual(
+    switched.data.items.map((i) => i.title),
+    ["Deep Entry"],
+  );
+});
+
 test("renderDigestIssue generates checklist markdown grouped by source", () => {
   assert.equal(
     renderDigestIssue({ newItems: [], updatedAt: "2026-12-24T01:00:00.000Z" }),
