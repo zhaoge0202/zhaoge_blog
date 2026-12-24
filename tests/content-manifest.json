@@ -1,6 +1,6 @@
 {
   "$comment": "自动生成的内容清单快照，请勿手改。新增/删除笔记后运行 `npm run manifest:update` 刷新。",
-  "count": 555,
+  "count": 556,
   "files": [
     "src/README.md",
     "src/about-the-author/README.md",
@@ -37,6 +37,7 @@
     "src/ai-skills/pstack/pstack-pr-and-babysit.md",
     "src/ai-skills/pstack/pstack-principles-core-and-arch.md",
     "src/ai-skills/pstack/pstack-principles-verify-and-delegate.md",
+    "src/ai-skills/pstack/pstack-reframe-and-sharpen.md",
     "src/ai-skills/pstack/pstack-router-and-prompting.md",
     "src/ai-skills/pstack/pstack-self-evolution-and-eval.md",
     "src/ai-skills/pstack/pstack-setup-and-models.md",

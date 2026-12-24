@@ -31,6 +31,7 @@ next:
 - [Poteto Mode（pstack）是什么？它怎样把 AI 编程变成工程工作流？](./pstack-overview.html) — 五层架构、设计哲学，以及原版 `cursor/plugins/pstack` 与 `pstack-claude` 的全貌对比。
 - [pstack 怎样做模型分层预算与初始化配置？](./pstack-setup-and-models.html) — `setup-pstack` 角色模型表、推理预算、`auto` 真实语义与跨平台落盘。
 - [poteto-mode 怎样路由任务，提示词该怎么写才不跑偏？](./pstack-router-and-prompting.html) — 22 剧本路由器、五要素提示词写法、`sharpen`/`reframe`/`bro` 分工与 `worker.md` 铁律。
+- [需求说不清或问得太浅？深度拆解 /reframe 与 /sharpen 的提示词升维设计](./pstack-reframe-and-sharpen.html) — 术语重构与四步深化机制、提交演进踩坑史、串联打法与 `disable-model-invocation` 跨宿主差异。
 
 ### 模块二：调研、设计与 24 条工程原则
 

@@ -12,8 +12,8 @@ tag:
   - "体系化"
 prev:
   {
-    text: "poteto-mode 怎样路由任务，提示词该怎么写才不跑偏？",
-    link: "/ai-skills/pstack/pstack-router-and-prompting.html",
+    text: "需求说不清或问得太浅？深度拆解 /reframe 与 /sharpen 的提示词升维设计",
+    link: "/ai-skills/pstack/pstack-reframe-and-sharpen.html",
   }
 next:
   {

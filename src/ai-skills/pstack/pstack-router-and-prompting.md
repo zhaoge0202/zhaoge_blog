@@ -17,8 +17,8 @@ prev:
   }
 next:
   {
-    text: "改代码前，pstack 怎样靠只读调研和历史考古摸清真相？",
-    link: "/ai-skills/pstack/pstack-understand-before-edit.html",
+    text: "需求说不清或问得太浅？深度拆解 /reframe 与 /sharpen 的提示词升维设计",
+    link: "/ai-skills/pstack/pstack-reframe-and-sharpen.html",
   }
 ---
 
@@ -158,7 +158,7 @@ CSV 导出好像最后一行丢了，应该是流没 flush 完。你先用 /how 
 /sharpen 为 v2 配置格式写一份迁移指南。
 ```
 
-拿到 `/reframe` 给出的术语清单后，再把结果丢给 `/sharpen` 补全一手源码材料与外部校验标准，最后把打磨好的这段话喂给 `/poteto-mode` 正式开工，产出的质量与直接拍脑袋提问完全不在一个量级。
+拿到 `/reframe` 给出的术语清单后，再把结果丢给 `/sharpen` 补全一手源码材料与外部校验标准，最后把打磨好的这段话喂给 `/poteto-mode` 正式开工，产出的质量与直接拍脑袋提问完全不在一个量级。这两个技能的详细机制、历史演进踩坑与跨宿主适配差异，见下一篇[需求说不清或问得太浅？深度拆解 /reframe 与 /sharpen 的提示词升维设计](./pstack-reframe-and-sharpen.html)。
 
 ## 长会话与并行任务怎么控制才不串台？
 

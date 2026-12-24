@@ -145,6 +145,7 @@ export const navigationSidebar = {
             "pstack-overview",
             "pstack-setup-and-models",
             "pstack-router-and-prompting",
+            "pstack-reframe-and-sharpen",
           ],
         },
         {
