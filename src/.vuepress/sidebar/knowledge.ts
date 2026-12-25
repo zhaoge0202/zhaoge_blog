@@ -820,6 +820,7 @@ export const knowledgeSidebar = {
         "high-performance-rabbitmq-work-modes",
         "high-performance-rabbitmq-reliability",
         "high-performance-rabbitmq-delay-and-dlq",
+        "high-performance-rabbitmq-cluster",
         "high-performance-rabbitmq-ops-pitfalls",
       ],
     },

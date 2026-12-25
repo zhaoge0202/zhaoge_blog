@@ -14,8 +14,8 @@ prev:
   text: "RabbitMQ 怎么保证消息不丢、不重复？"
   link: "/high-performance/high-performance-rabbitmq-reliability.html"
 next:
-  text: "RabbitMQ 生产环境最容易踩哪些坑？"
-  link: "/high-performance/high-performance-rabbitmq-ops-pitfalls.html"
+  text: "RabbitMQ 集群怎么工作？磁盘节点、内存节点与高可用如何演进？"
+  link: "/high-performance/high-performance-rabbitmq-cluster.html"
 ---
 
 # RabbitMQ 延迟消息和死信队列怎么落地？

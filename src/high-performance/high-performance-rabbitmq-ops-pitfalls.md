@@ -11,8 +11,8 @@ tag:
   - "项目实战"
   - "细节题"
 prev:
-  text: "RabbitMQ 延迟消息和死信队列怎么落地？"
-  link: "/high-performance/high-performance-rabbitmq-delay-and-dlq.html"
+  text: "RabbitMQ 集群怎么工作？磁盘节点、内存节点与高可用如何演进？"
+  link: "/high-performance/high-performance-rabbitmq-cluster.html"
 next:
   text: "RocketMQ 的 CommitLog 和 ConsumeQueue 怎么配合？"
   link: "/high-performance/high-performance-rocketmq-architecture-storage.html"
