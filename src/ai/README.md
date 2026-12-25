@@ -2,6 +2,7 @@
 title: "AI 应用开发"
 description: "系统理解模型原理、RAG证据、Agent运行与安全、MCP和Java应用设计。"
 article: false
+pageInfo: false
 breadcrumb: true
 editLink: false
 next:
@@ -11,8 +12,25 @@ next:
 
 # AI 应用开发
 
-面向后端开发者，先理解模型怎样处理输入，再学习证据、Agent运行和业务接入。
-推荐按“模型基础 → RAG与证据 → Agent运行 → 执行安全 → MCP → 应用工程 → Java设计”阅读，也可以按具体问题查阅。
+<script setup>
+const aiTracks = [
+  { title: "模型基础与输出", tag: "9 篇", link: "/ai/#模型基础与输出", desc: "Token、Attention、推理延迟、思考预算、幻觉拒答与微调决策。" },
+  { title: "RAG 与证据处理", tag: "11 篇", link: "/ai/#rag-与证据处理", desc: "文档解析、表格查数、重排诊断、租户过滤召回与知识撤权。" },
+  { title: "Agent 运行与治理", tag: "11 篇", link: "/ai/#agent-运行与治理", desc: "Runtime Loop、上下文预算压缩、记忆撤销、恢复与评测。" },
+  { title: "Agent 执行安全", tag: "6 篇", link: "/ai/#agent-执行安全", desc: "提示注入防线、沙箱隔离、工具供应链与桌面 Agent 安全栈。" },
+  { title: "MCP 协议与实践", tag: "7 篇", link: "/ai/#mcp-协议与工程实践", desc: "三大原语、Streamable HTTP、远程授权与 Java MCP Server。" },
+  { title: "业务接入与 Java 设计", tag: "26 篇", link: "/ai/#ai-能力接入业务系统", desc: "Spring AI、SSE 排障、网关预算台账、灰度兜底与工单 Agent。" },
+];
+</script>
+
+<DomainHub
+  badge="AI & AGENT ENGINEERING"
+  stat="6 条进阶主线 · 70+ 篇生产笔记"
+  lead="面向 Java 后端开发者的生产级 AI 工程知识库：先建立模型与推理预算直觉，再依次打通 RAG 证据、Agent 运行时、执行安全、MCP 协议与业务系统接入。"
+  subdomain-title="快速跳转主线"
+  :compact-subdomains="true"
+  :subdomains="aiTracks"
+/>
 
 ## 面试怎么复习
 

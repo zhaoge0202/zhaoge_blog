@@ -1,6 +1,6 @@
 // ============================================================================
-// 拾级 · Mintlify 极净编辑文档风（Scheme B）全局样式系统
-// 原则：纯白画布 + 纯黑主按钮 + 深翡翠绿单点缀 + 面块色差替代满屏线框
+// 拾级 v3 · 现代旗舰工程文档视觉体系（Stripe + Tailwind v4 + 蓝青品牌基因）
+// 核心：统一 Logo 电光蓝青色盘 / 彻底重塑文章页与导航树 / 统一深海代码窗
 // ============================================================================
 
 :root {
@@ -8,22 +8,13 @@
   --home-surface: var(--vp-c-bg-soft);
   --home-surface-strong: var(--vp-c-bg);
   --home-border: var(--vp-c-border);
-  --home-muted: var(--vp-c-text-mute);
+  --home-muted: var(--vp-c-text-subtle);
   --home-accent-soft: var(--vp-c-accent-soft);
-  --home-shadow: 0 2px 10px var(--vp-c-shadow);
-}
-
-[data-theme="dark"] {
-  --home-surface: var(--vp-c-bg-soft);
-  --home-surface-strong: var(--vp-c-bg-elv);
-  --home-border: var(--vp-c-border);
-  --home-muted: var(--vp-c-text-mute);
-  --home-accent-soft: var(--vp-c-accent-soft);
-  --home-shadow: 0 4px 18px rgba(0, 0, 0, 0.44);
+  --home-shadow: var(--surface-shadow-sm);
 }
 
 html {
-  scroll-padding-top: calc(var(--navbar-height) + 1rem);
+  scroll-padding-top: calc(var(--navbar-height) + 1.25rem);
 }
 
 body {
@@ -31,6 +22,9 @@ body {
   background: var(--vp-c-bg);
   color: var(--vp-c-text);
   overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 h1,
@@ -39,7 +33,7 @@ h3,
 h4,
 .vp-hero-title {
   font-family: var(--vp-font-heading);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.028em;
   text-wrap: balance;
 }
 
@@ -49,16 +43,22 @@ kbd {
   font-family: var(--vp-font-mono);
 }
 
+// 统一键盘焦点高亮，遵循可访问性对比度
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--vp-c-accent);
+  outline-offset: 2px;
+}
+
 // ============================================================================
-// 1. 顶部导航栏（Mintlify 极净风：翡翠绿底线激活态 + 无边框柔灰搜索框）
+// 1. 顶部导航栏（通透微磨砂 + 蓝青梯度激活指示条 + 精致白底搜索胶囊）
 // ============================================================================
 
 .vp-navbar {
   background: var(--vp-c-bg-elv-soft);
   border-bottom: 1px solid var(--vp-c-divider);
   box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
   padding-block: 0;
   transition:
     transform 0.24s ease,
@@ -66,12 +66,12 @@ kbd {
     border-color var(--vp-t-color);
 }
 
-// 显式锁定 logo 1:1 尺寸消除 CLS
 .vp-nav-logo {
   width: 1.75rem;
   height: 1.75rem;
   aspect-ratio: 1 / 1;
   margin-inline-end: 0.55rem;
+  filter: drop-shadow(0 2px 6px rgba(17, 85, 255, 0.2));
 }
 
 .vp-brand {
@@ -80,9 +80,9 @@ kbd {
 }
 
 .vp-site-name {
-  font-size: 1.02rem;
+  font-size: 1.04rem;
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   color: var(--vp-c-text);
 }
 
@@ -97,12 +97,13 @@ kbd {
 
 .vp-navbar-end {
   flex: 1 0 auto;
+  gap: 0.25rem;
 }
 
 .vp-nav-links {
   height: 100%;
-  gap: 0.35rem;
-  font-size: 0.855rem;
+  gap: 0.3rem;
+  font-size: 0.875rem;
 }
 
 .vp-nav-item {
@@ -119,9 +120,9 @@ kbd {
   display: inline-flex;
   align-items: center;
   height: 100%;
-  padding: 0 0.55rem;
+  padding: 0 0.62rem;
   font-weight: 500;
-  color: var(--vp-c-text-subtle);
+  color: var(--vp-c-text-mute);
   transition: color 0.15s ease;
 }
 
@@ -131,21 +132,21 @@ kbd {
 }
 
 .vp-nav-item > .auto-link.route-link-active {
-  color: var(--vp-c-text);
+  color: var(--vp-c-accent);
   font-weight: 600;
 }
 
-// Mintlify 签名细节：激活导航项底部 2px 翡翠绿指示条
+// 品牌蓝青渐隐 2px 精细底条
 .vp-nav-item > .auto-link::before {
   content: "";
   position: absolute;
   inset: auto 0.55rem 0;
   height: 2px;
   border-radius: 2px 2px 0 0;
-  background: var(--vp-c-accent);
+  background: var(--brand-gradient);
   visibility: hidden;
   opacity: 0;
-  transition: opacity 0.15s ease;
+  transition: opacity 0.16s ease;
 }
 
 .vp-nav-item > .auto-link.route-link-active::before {
@@ -160,12 +161,12 @@ kbd {
 }
 
 .vp-dropdown {
-  min-width: 10rem;
-  padding: 0.4rem;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 10px;
+  min-width: 11rem;
+  padding: 0.45rem;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 12px;
   background: var(--vp-c-bg-elv);
-  box-shadow: 0 12px 32px var(--vp-c-shadow);
+  box-shadow: var(--surface-shadow-md);
 }
 
 .vp-dropdown-item {
@@ -173,10 +174,14 @@ kbd {
 }
 
 .vp-dropdown-wrapper .auto-link {
-  padding: 0.42rem 0.65rem;
-  border-radius: 6px;
-  font-size: 0.84rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.845rem;
+  font-weight: 500;
   color: var(--vp-c-text-mute);
+  transition:
+    background-color 0.14s ease,
+    color 0.14s ease;
 }
 
 .vp-dropdown-wrapper .auto-link:hover,
@@ -185,60 +190,68 @@ kbd {
   background: var(--vp-c-accent-soft);
 }
 
-// 无边框柔和灰搜索胶囊（Mintlify 同款）
+// Tailwind / Stripe 风格精致搜索按钮
 .slimsearch-button {
   height: auto;
-  min-block-size: 32px;
+  min-block-size: 34px;
   margin-inline-start: 0.35rem;
-  padding: 0.28rem 0.65rem;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: var(--vp-c-bg-soft);
+  padding: 0.3rem 0.65rem 0.3rem 0.72rem;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 999px;
+  background: var(--vp-c-bg);
+  box-shadow: var(--surface-shadow-xs);
   color: var(--vp-c-text-subtle);
   font-size: 0.82rem;
   transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    color 0.16s ease;
+}
+
+[data-theme="dark"] .slimsearch-button {
+  background: var(--vp-c-bg-soft);
 }
 
 .slimsearch-button:hover {
-  border-color: var(--vp-c-border);
-  background: var(--vp-c-bg-alt);
+  border-color: var(--brand-ring);
   color: var(--vp-c-text);
+  box-shadow: 0 2px 10px rgba(29, 91, 255, 0.1);
 }
 
 .slimsearch-button .search-icon {
-  width: 0.92rem;
-  height: 0.92rem;
+  width: 0.9rem;
+  height: 0.9rem;
 }
 
 .slimsearch-placeholder {
-  font-size: 0.82rem;
-  margin-inline: 0.3rem 0.55rem;
+  font-size: 0.81rem;
+  margin-inline: 0.32rem 0.65rem;
 }
 
 .slimsearch-key {
   font-size: 0.68rem;
-  padding: 0.12rem 0.32rem;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 4px;
+  padding: 0.12rem 0.38rem;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 5px;
   box-shadow: none;
-  background: var(--vp-c-bg);
+  background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-subtle);
 }
 
+// 保持搜索弹窗零重度动画与零 backdrop-filter（兼顾性能与结构单测契约）
 .slimsearch-mask {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  background: rgba(10, 11, 13, 0.34);
+  background: rgba(15, 23, 42, 0.42);
   animation: none;
 }
 
 .slimsearch-modal {
   animation: none;
-  border: 1px solid var(--vp-c-divider);
-  box-shadow: 0 20px 52px rgba(10, 11, 13, 0.18);
+  border: 1px solid var(--vp-c-border);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22);
 }
 
 .vp-color-mode-switch,
@@ -246,10 +259,10 @@ kbd {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 32px;
-  min-height: 32px;
-  padding: 5px;
-  border-radius: 7px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 8px;
   color: var(--vp-c-text-subtle);
   transition:
     color 0.15s ease,
@@ -259,11 +272,11 @@ kbd {
 .vp-color-mode-switch:hover,
 .vp-navbar .vp-action-link:hover {
   color: var(--vp-c-text);
-  background: var(--vp-c-bg-soft);
+  background: var(--vp-c-control);
 }
 
 // ============================================================================
-// 2. 侧边栏与右侧目录（纯白通透底 + 翡翠绿激活态）
+// 2. 左侧导航树（Tailwind v4 同款精密左轨风，彻底告别臃肿大色块）
 // ============================================================================
 
 .vp-sidebar {
@@ -272,28 +285,47 @@ kbd {
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  font-size: 0.865rem;
+  font-size: 0.855rem;
 }
 
-.vp-sidebar .vp-sidebar-link,
+.vp-sidebar > .vp-sidebar-links {
+  padding: 1.25rem 0.85rem 3.5rem;
+}
+
+.vp-sidebar .vp-sidebar-group .vp-sidebar-links {
+  margin: 0.2rem 0 0.4rem 0.72rem;
+  padding-inline-start: 0.65rem;
+  border-inline-start: 1px solid var(--vp-c-divider);
+}
+
 .vp-sidebar .vp-sidebar-heading {
-  border-radius: 6px;
-  line-height: 1.5;
-  color: var(--vp-c-text-mute);
+  padding: 0.38rem 0.65rem;
+  border-radius: 7px;
+  color: var(--vp-c-text);
+  font-size: 0.855rem;
+  font-weight: 650;
+  line-height: 1.45;
   transition:
     color 0.14s ease,
     background-color 0.14s ease;
 }
 
-.vp-sidebar .vp-sidebar-heading {
-  color: var(--vp-c-text);
-  font-weight: 600;
+.vp-sidebar .vp-sidebar-heading:hover {
+  background: var(--vp-c-bg-soft);
 }
 
-.vp-sidebar .vp-sidebar-link.active {
-  background: var(--vp-c-accent-soft);
-  color: var(--vp-c-accent);
-  font-weight: 600;
+.vp-sidebar .vp-sidebar-link {
+  position: relative;
+  display: block;
+  padding: 0.36rem 0.7rem;
+  margin-block: 1px;
+  border-radius: 7px;
+  line-height: 1.48;
+  color: var(--vp-c-text-mute);
+  font-weight: 450;
+  transition:
+    color 0.14s ease,
+    background-color 0.14s ease;
 }
 
 .vp-sidebar .vp-sidebar-link:not(.active):hover {
@@ -301,197 +333,505 @@ kbd {
   background: var(--vp-c-bg-soft);
 }
 
-#toc {
-  font-size: 0.8125rem;
-}
-
-#toc .vp-toc-header {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--vp-c-text);
-}
-
-#toc .vp-toc-link {
-  line-height: 1.5;
-  color: var(--vp-c-text-subtle);
-}
-
-#toc .vp-toc-link:hover,
-#toc .vp-toc-item.active > .vp-toc-link {
+// 精密左轨高亮：2px 品牌蓝竖条 + 极克制微蓝底 + 高可读品牌蓝字
+.vp-sidebar .vp-sidebar-link.active {
+  background: var(--vp-c-accent-soft);
   color: var(--vp-c-accent);
+  font-weight: 600;
+}
+
+.vp-sidebar .vp-sidebar-group .vp-sidebar-link.active::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(-0.65rem - 1px);
+  top: 0.25rem;
+  bottom: 0.25rem;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--vp-c-accent);
 }
 
 // ============================================================================
-// 3. 文章页排版、元信息、代码块、无框柔面表格与上下篇导航
+// 3. 右侧 TOC 目录（Tailwind v4 同款清透轨道）
+// ============================================================================
+
+#toc {
+  font-size: 0.8rem;
+}
+
+#toc .vp-toc-header {
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--vp-c-text);
+  margin-bottom: 0.45rem;
+}
+
+#toc .vp-toc-wrapper > .vp-toc-list::before {
+  width: 1px;
+  background: var(--vp-c-divider);
+}
+
+#toc .vp-toc-marker {
+  width: 2px;
+  border-radius: 2px;
+  background: var(--vp-c-accent);
+}
+
+#toc .vp-toc-link {
+  line-height: 1.55;
+  color: var(--vp-c-text-subtle);
+  transition: color 0.14s ease;
+}
+
+#toc .vp-toc-link:hover {
+  color: var(--vp-c-text);
+}
+
+#toc .vp-toc-item.active > .vp-toc-link {
+  color: var(--vp-c-accent);
+  font-weight: 600;
+}
+
+// ============================================================================
+// 4. 文章页彻底重塑（消灭古董尖角标签 / 现代页头 / 深海代码窗 / Callout 卡片）
 // ============================================================================
 
 .vp-page {
   backdrop-filter: none;
 }
 
+// 现代面包屑（› 分隔，清透品牌蓝层级）
 .vp-breadcrumb {
-  font-size: 0.8rem;
+  padding-top: 1.45rem;
+  font-size: 0.8125rem;
   color: var(--vp-c-text-subtle);
 }
 
+.vp-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.vp-breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.vp-breadcrumb li + li::before {
+  content: "›";
+  margin-inline: 0.35rem;
+  color: var(--vp-c-text-subtle);
+  opacity: 0.55;
+  font-size: 0.92em;
+}
+
 .vp-breadcrumb a {
+  padding: 0;
   color: var(--vp-c-accent);
-  font-weight: 500;
+  font-weight: 550;
+  transition: opacity 0.14s ease;
+}
+
+.vp-breadcrumb a:hover {
+  opacity: 0.8;
 }
 
 .vp-breadcrumb li.is-active a {
   color: var(--vp-c-text-subtle);
-  font-weight: 400;
+  font-weight: 450;
 }
 
+// 页头标题与现代化元数据带
 .vp-page-title {
-  padding-top: 0.65rem;
+  padding-top: 0.55rem;
 }
 
 .vp-page-title h1 {
-  font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.08rem);
-  font-weight: 700;
-  line-height: 1.26;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.62rem, 1.18rem + 1.55vw, 2.25rem);
+  font-weight: 750;
+  line-height: 1.24;
+  letter-spacing: -0.034em;
   color: var(--vp-c-text);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
 }
 
 .page-info {
-  gap: 0.2rem 0.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: 0.35rem;
+  border-bottom: 1px solid var(--vp-c-divider);
   font-size: 0.8rem;
   color: var(--vp-c-text-subtle);
 }
 
 .page-info > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   margin-inline-end: 0;
-  line-height: 1.75;
+  line-height: 1.6;
+  font-size: 0.8rem !important;
 }
 
+// 隐藏 Theme Hope 陈旧厚重的灰色小图标（日历/四方块/吊牌/沙漏）
+.page-info > span > svg,
+.page-info > span > .icon {
+  display: none !important;
+}
+
+.page-info > .page-date-info,
+.page-info > .page-reading-time-info {
+  color: var(--vp-c-text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.page-info > .page-reading-time-info {
+  padding-inline-start: 0.1rem;
+}
+
+// 现代扁平分类胶囊
+.page-category-info {
+  gap: 0.35rem;
+}
+
+.page-category-item {
+  display: inline-flex !important;
+  align-items: center;
+  margin: 0 !important;
+  padding: 0.14rem 0.58rem !important;
+  border: 1px solid rgba(29, 91, 255, 0.2) !important;
+  border-radius: 999px !important;
+  background: var(--vp-c-accent-soft) !important;
+  color: var(--vp-c-accent) !important;
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+  line-height: 1.45 !important;
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease;
+}
+
+.page-category-item.clickable:hover {
+  border-color: var(--vp-c-accent) !important;
+}
+
+// 彻底摧毁 Theme Hope 古董尖角缺口书签标签（清掉 135deg/45deg 渐变切角）
+.page-tag-info {
+  gap: 0.35rem;
+}
+
+.page-tag-item {
+  display: inline-flex !important;
+  align-items: center;
+  min-width: auto !important;
+  margin: 0 !important;
+  padding: 0.14rem 0.55rem !important;
+  border: 1px solid var(--vp-c-border) !important;
+  border-radius: 6px !important;
+  background: var(--vp-c-bg-soft) !important;
+  background-image: none !important;
+  background-size: auto !important;
+  color: var(--vp-c-text-mute) !important;
+  font-size: 0.73rem !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+  transition:
+    border-color 0.14s ease,
+    color 0.14s ease,
+    background-color 0.14s ease;
+}
+
+.page-tag-item.clickable:hover {
+  border-color: var(--brand-ring) !important;
+  background: var(--vp-c-accent-soft) !important;
+  color: var(--vp-c-accent) !important;
+}
+
+// 正文阅读排印
 [vp-content]:not(.custom) {
-  font-size: 0.96875rem;
-  line-height: 1.84;
+  font-size: 0.975rem;
+  line-height: 1.85;
   color: var(--vp-c-text);
 }
 
 [vp-content]:not(.custom) p,
 [vp-content]:not(.custom) li {
   text-wrap: pretty;
+  color: var(--vp-c-text);
+}
+
+[vp-content]:not(.custom) a:not([class]) {
+  color: var(--vp-c-accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(29, 91, 255, 0.28);
+  text-underline-offset: 3px;
+  transition:
+    color 0.14s ease,
+    text-decoration-color 0.14s ease;
+}
+
+[vp-content]:not(.custom) a:not([class]):hover {
+  color: var(--vp-c-accent-hover);
+  text-decoration-color: var(--vp-c-accent);
 }
 
 [vp-content]:not(.custom) h2 {
-  font-size: clamp(1.22rem, 1.05rem + 0.6vw, 1.45rem);
-  font-weight: 650;
+  margin-top: 2.35rem;
+  margin-bottom: 1rem;
+  font-size: clamp(1.26rem, 1.08rem + 0.62vw, 1.5rem);
+  font-weight: 700;
   line-height: 1.35;
-  padding-bottom: 0.45rem;
+  padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text);
 }
 
 [vp-content]:not(.custom) h3 {
-  font-size: clamp(1.06rem, 0.98rem + 0.35vw, 1.18rem);
+  margin-top: 1.7rem;
+  font-size: clamp(1.06rem, 0.98rem + 0.35vw, 1.2rem);
   font-weight: 650;
-  line-height: 1.4;
+  line-height: 1.42;
+  color: var(--vp-c-text);
 }
 
+// 现代 Callout 引用卡片（彻底替代死板粗竖条灰方框）
 [vp-content]:not(.custom) blockquote {
-  margin: 1.2rem 0;
-  padding: 0.8rem 1.1rem;
-  border-inline-start: 3px solid var(--vp-c-accent);
-  border-radius: 0 8px 8px 0;
-  background: var(--vp-c-bg-soft);
+  position: relative;
+  margin: 1.35rem 0;
+  padding: 0.95rem 1.2rem 0.95rem 1.35rem;
+  border: 1px solid rgba(29, 91, 255, 0.15);
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    rgba(29, 91, 255, 0.045) 0%,
+    rgba(6, 182, 212, 0.03) 100%
+  );
   color: var(--vp-c-text-mute);
-  font-size: 0.9375rem;
-  line-height: 1.75;
+  font-size: 0.935rem;
+  line-height: 1.78;
+  overflow: hidden;
 }
 
-[vp-content]:not(.custom) :not(pre) > code {
-  padding: 0.14em 0.4em;
-  border: 0;
-  border-radius: 5px;
+[vp-content]:not(.custom) blockquote::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3.5px;
+  background: var(--brand-gradient);
+}
+
+[vp-content]:not(.custom) blockquote p {
+  margin: 0;
+  color: var(--vp-c-text-mute);
+}
+
+[vp-content]:not(.custom) blockquote p + p {
+  margin-top: 0.5rem;
+}
+
+[data-theme="dark"] [vp-content]:not(.custom) blockquote {
+  border-color: rgba(56, 189, 248, 0.18);
+  background: linear-gradient(
+    135deg,
+    rgba(37, 99, 235, 0.1) 0%,
+    rgba(6, 182, 212, 0.06) 100%
+  );
+}
+
+// 精致行内代码芯片（仅作用于文章正文的 Markdown 行内代码）
+.vp-page [vp-content]:not(.custom) :not(pre) > code {
+  padding: 0.15em 0.44em;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 6px;
   background: var(--vp-c-bg-soft);
-  font-size: 0.86em;
+  color: var(--vp-c-text);
+  font-size: 0.85em;
+  font-weight: 500;
   overflow-wrap: anywhere;
 }
 
+// ============================================================================
+// 5. 全站统一深海午夜代码窗（Tailwind v4 / Stripe Docs 标志性对比美学）
+// ============================================================================
+
 [vp-content]:not(.custom) div[class*="language-"] {
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 10px;
+  --code-c-bg: #0f172a;
+  --code-c-text: #e2e8f0;
+  --code-c-line-number: #64748b;
+  --code-c-highlight-bg: rgba(56, 189, 248, 0.14);
+  margin-block: 1.35rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 12px;
+  background-color: #0f172a !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 2px 6px rgba(15, 23, 42, 0.08),
+    0 12px 28px -8px rgba(15, 23, 42, 0.18);
+  overflow: hidden;
 }
 
-// 极净表格：只留横线分隔，去掉满屏竖线铁笼感
+[vp-content]:not(.custom) div[class*="language-"] pre,
+[vp-content]:not(.custom) div[class*="language-"] pre.shiki {
+  background-color: transparent !important;
+}
+
+[data-theme="dark"] [vp-content]:not(.custom) div[class*="language-"] {
+  --code-c-bg: #090e1a;
+  background-color: #090e1a !important;
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 14px 32px -10px rgba(0, 0, 0, 0.55);
+}
+
+// 亮色与暗色统一启用 Shiki one-dark-pro 高亮令牌，确保绝佳对比度
+[vp-content]:not(.custom) div[class*="language-"] .shiki span {
+  color: var(--shiki-dark, #e2e8f0) !important;
+}
+
+[vp-content]:not(.custom) div[class*="language-"] pre code {
+  color: #e2e8f0 !important;
+  font-size: 0.855rem;
+  line-height: 1.7;
+}
+
+[vp-content]:not(.custom) div[class*="language-"]::before {
+  color: #94a3b8;
+  font-family: var(--vp-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  top: 0.72rem;
+  right: 0.95rem;
+}
+
+[vp-content]:not(.custom) div[class*="language-"].line-numbers-mode::after {
+  border-right-color: rgba(148, 163, 184, 0.15);
+}
+
+[vp-content]:not(.custom) div[class*="language-"] .line-numbers {
+  color: #64748b;
+}
+
+[vp-content]:not(.custom) .vp-copy-code-button {
+  background-color: rgba(30, 41, 59, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 7px;
+}
+
+[vp-content]:not(.custom) .vp-copy-code-button:hover {
+  background-color: #1e293b;
+  border-color: rgba(96, 165, 250, 0.5);
+}
+
+[vp-content]:not(.custom) .code-block-title-bar {
+  background: #162033;
+  color: #94a3b8;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 12px 12px 0 0;
+  font-family: var(--vp-font-mono);
+  font-size: 0.78rem;
+}
+
+// ============================================================================
+// 6. Stripe API 级精致表格与上下篇卡片
+// ============================================================================
+
 [vp-content]:not(.custom) table {
   display: block;
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  border-collapse: collapse;
-  margin: 1.25rem 0;
-  border: 0;
-  font-size: 0.9rem;
-  line-height: 1.6;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1.4rem 0;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 12px;
+  background: var(--vp-c-bg);
+  box-shadow: var(--surface-shadow-xs);
+  font-size: 0.89rem;
+  line-height: 1.65;
 }
 
 [vp-content]:not(.custom) thead th {
   background: var(--vp-c-bg-soft);
   color: var(--vp-c-text);
-  font-weight: 600;
+  font-weight: 650;
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
   text-align: left;
   border-bottom: 1px solid var(--vp-c-border);
 }
 
-[vp-content]:not(.custom) thead th:first-child {
-  border-radius: 8px 0 0 8px;
-}
-
-[vp-content]:not(.custom) thead th:last-child {
-  border-radius: 0 8px 8px 0;
-}
-
 [vp-content]:not(.custom) th,
 [vp-content]:not(.custom) td {
-  padding: 0.65rem 0.9rem;
+  padding: 0.72rem 0.95rem;
   border: 0;
   border-bottom: 1px solid var(--vp-c-divider);
   vertical-align: top;
+}
+
+[vp-content]:not(.custom) tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 [vp-content]:not(.custom) tbody tr:hover td {
   background: var(--vp-c-bg-soft);
 }
 
-// 上下篇导航：无外框柔灰面块（Mintlify / VitePress 风格）
+// 上下篇导航卡片
 .vp-page-nav {
-  gap: 0.75rem;
-  padding-block: 1.5rem 0.5rem;
+  gap: 0.9rem;
+  padding-block: 1.75rem 0.75rem;
   border-top: 1px solid var(--vp-c-divider);
 }
 
 .vp-page-nav .auto-link {
   margin: 0;
-  padding: 0.85rem 1.05rem;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  background: var(--vp-c-bg-soft);
+  padding: 0.95rem 1.15rem;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 12px;
+  background: var(--vp-c-bg);
+  box-shadow: var(--surface-shadow-xs);
   transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease;
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.16s ease,
+    background-color 0.16s ease;
+}
+
+[data-theme="dark"] .vp-page-nav .auto-link {
+  background: var(--vp-c-bg-soft);
 }
 
 .vp-page-nav .auto-link:hover {
-  background: var(--vp-c-bg-alt);
-  border-color: var(--vp-c-divider);
+  border-color: var(--brand-ring);
+  box-shadow: var(--surface-shadow-sm);
+  transform: translateY(-1px);
 }
 
 .vp-page-nav .auto-link .hint {
   font-size: 0.75rem;
+  font-weight: 500;
   line-height: 1.5;
   color: var(--vp-c-text-subtle);
 }
 
 .vp-page-nav .auto-link .link {
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.91rem;
+  font-weight: 650;
   color: var(--vp-c-text);
 }
 
@@ -499,8 +839,9 @@ kbd {
   color: var(--vp-c-accent);
 }
 
+// 页脚
 .vp-footer-wrapper {
-  padding-block: 1.15rem;
+  padding-block: 1.35rem;
   border-top: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg);
   color: var(--vp-c-text-subtle);
@@ -508,13 +849,14 @@ kbd {
 
 .vp-footer,
 .vp-copyright {
-  font-size: 0.8rem;
-  margin: 0.2rem 0.75rem;
+  font-size: 0.8125rem;
+  margin: 0.25rem 0.75rem;
 }
 
 .vp-footer a {
   color: var(--vp-c-text-mute);
   font-weight: 500;
+  transition: color 0.14s ease;
 }
 
 .vp-footer a:hover {
@@ -522,320 +864,41 @@ kbd {
 }
 
 // ============================================================================
-// 4. 首页 · Mintlify 极净编辑文档风（非对称分栏 Hero + 无边框柔灰视觉卡）
+// 7. 首页与宽屏特化容器（隐藏主题默认空 Hero，交由 HomeLanding 完整掌控）
 // ============================================================================
 
 .vp-project-home {
-  --content-width: var(--home-page-width);
+  --content-width: 100%;
+  width: 100%;
+  max-width: none;
 }
 
-// 首页启用自定义分栏 Hero，隐藏主题默认空壳 Hero
 .vp-project-home .vp-hero-info-wrapper {
   display: none;
 }
 
-.vp-project-home [vp-content] {
-  max-width: var(--home-page-width);
-  padding: 3.25rem 2rem 4.5rem !important;
-}
-
-// 非对称分栏 Hero
-.mint-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: 3rem;
-  align-items: end;
-  padding-bottom: 3.25rem;
-  border-bottom: 1px solid var(--vp-c-divider);
-}
-
-.mint-hero-copy,
-.mint-hero-visual {
-  min-width: 0;
-}
-
-.mint-hero-copy h1 {
-  margin: 0 0 1rem;
-  font-size: clamp(2rem, 1.35rem + 2.1vw, 2.9rem);
-  font-weight: 700;
-  line-height: 1.16;
-  letter-spacing: -0.035em;
-  color: var(--vp-c-text);
-}
-
-.mint-hero-copy p {
-  margin: 0 0 1.6rem;
-  max-width: 31rem;
-  font-size: 0.98rem;
-  line-height: 1.72;
-  color: var(--vp-c-text-mute);
-}
-
-.mint-cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.mint-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-block-size: 38px;
-  padding: 0 1.1rem;
-  border-radius: 6px;
-  background: var(--mint-cta-bg);
-  color: var(--mint-cta-text) !important;
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none !important;
-  transition: background-color 0.15s ease;
-}
-
-.mint-btn-primary:hover {
-  background: var(--mint-cta-hover);
-}
-
-.mint-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-block-size: 38px;
-  padding: 0 1rem;
-  border: 1px solid var(--vp-c-border-hard);
-  border-radius: 6px;
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text) !important;
-  font-size: 0.875rem;
-  font-weight: 500;
-  text-decoration: none !important;
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease;
-}
-
-.mint-btn-secondary:hover {
-  background: var(--vp-c-bg-soft);
-}
-
-// 左侧栏目标签 + 右侧内容区（Mintlify 杂志节奏）
-.mint-section {
-  display: grid;
-  grid-template-columns: 11.5rem minmax(0, 1fr);
-  gap: 2.25rem;
-  padding: 3rem 0;
-  border-bottom: 1px solid var(--vp-c-divider);
-}
-
-.mint-section.is-last {
-  border-bottom: 0;
-  padding-bottom: 0.5rem;
-}
-
-.mint-section-label h2 {
-  margin: 0 !important;
+.vp-project-home [vp-content],
+.vp-project-home [vp-content]:not(.custom) {
+  width: 100% !important;
+  max-width: none !important;
   padding: 0 !important;
-  border: 0 !important;
-  font-size: 0.9rem !important;
-  font-weight: 650 !important;
-  color: var(--vp-c-text);
-  letter-spacing: -0.01em;
+  margin: 0 !important;
 }
 
-.mint-section-label p {
-  margin: 0.4rem 0 0;
-  font-size: 0.8rem;
-  line-height: 1.55;
-  color: var(--vp-c-text-subtle);
+// 无侧边栏功能页（如 /feeds/，位于 .vp-page 内，不影响首页 .vp-project-home）
+.theme-container.no-sidebar .vp-page {
+  padding-inline: 0 !important;
 }
 
-// 核心主线：3 列无边框浅灰面块 + 内嵌微缩架构卡
-.mint-visual-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-
-.mint-visual-card {
-  display: block;
-  text-decoration: none !important;
-}
-
-.mint-visual-thumb {
-  height: 9.75rem;
-  padding: 1.15rem;
-  margin-bottom: 0.85rem;
-  border-radius: 10px;
-  background: var(--vp-c-bg-soft);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.16s ease;
-}
-
-.mint-visual-card:hover .mint-visual-thumb {
-  background: var(--vp-c-bg-alt);
-}
-
-.mint-mini-diagram {
-  width: 100%;
-  padding: 0.72rem 0.85rem;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  background: var(--vp-c-bg);
-  box-shadow: 0 2px 8px var(--vp-c-shadow);
-  font-family: var(--vp-font-mono);
-  font-size: 0.7rem;
-  color: var(--vp-c-text-mute);
-}
-
-.mint-mini-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem;
-  padding: 0.24rem 0;
-}
-
-.mint-mini-pill {
-  flex-shrink: 0;
-  padding: 0.06rem 0.42rem;
-  border-radius: 4px;
-  background: var(--vp-c-accent-soft);
-  color: var(--vp-c-accent);
-  font-size: 0.66rem;
-  font-weight: 600;
-}
-
-.mint-mini-count {
-  flex-shrink: 0;
-  color: var(--vp-c-text-subtle);
-  font-variant-numeric: tabular-nums;
-}
-
-.mint-visual-card h3 {
-  margin: 0 0 0.32rem !important;
-  font-size: 0.96rem !important;
-  font-weight: 650;
-  color: var(--vp-c-text);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  transition: color 0.15s ease;
-}
-
-.mint-visual-card .mint-arrow {
-  transition: transform 0.16s ease;
-}
-
-.mint-visual-card:hover h3 {
-  color: var(--vp-c-accent);
-}
-
-.mint-visual-card:hover .mint-arrow {
-  transform: translateX(3px);
-}
-
-.mint-visual-card > p {
-  margin: 0;
-  font-size: 0.825rem;
-  line-height: 1.58;
-  color: var(--vp-c-text-mute);
-}
-
-// 更多专题：4 列无边框柔灰面块
-.mint-compact-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-.mint-compact-tile {
-  display: block;
-  padding: 1rem 1.1rem;
-  border-radius: 10px;
-  background: var(--vp-c-bg-soft);
-  text-decoration: none !important;
-  transition: background-color 0.15s ease;
-}
-
-.mint-compact-tile:hover {
-  background: var(--vp-c-bg-alt);
-}
-
-.mint-compact-tile strong {
-  display: block;
-  margin-bottom: 0.25rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--vp-c-text);
-}
-
-.mint-compact-tile:hover strong {
-  color: var(--vp-c-accent);
-}
-
-.mint-compact-tile span {
-  display: block;
-  font-size: 0.78rem;
-  line-height: 1.45;
-  color: var(--vp-c-text-subtle);
-}
-
-// 精选与博客：双栏纯排印列表（发丝线分隔，零边框盒）
-.mint-editorial-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.5rem;
-}
-
-.mint-ed-item {
-  display: block;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid var(--vp-c-divider);
-  text-decoration: none !important;
-}
-
-.mint-ed-item:first-child {
-  padding-top: 0;
-}
-
-.mint-ed-item:last-child {
-  border-bottom: 0;
-}
-
-.mint-ed-kicker {
-  display: block;
-  margin-bottom: 0.2rem;
-  font-size: 0.73rem;
-  font-weight: 600;
-  color: var(--vp-c-accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.mint-ed-item strong {
-  display: block;
-  font-size: 0.92rem;
-  font-weight: 600;
-  line-height: 1.45;
-  color: var(--vp-c-text);
-  transition: color 0.15s ease;
-}
-
-.mint-ed-item:hover strong {
-  color: var(--vp-c-accent);
-}
-
-.mint-ed-item p {
-  margin: 0.22rem 0 0;
-  font-size: 0.8125rem;
-  line-height: 1.55;
-  color: var(--vp-c-text-subtle);
+.theme-container.no-sidebar .vp-page .vp-breadcrumb,
+.theme-container.no-sidebar .vp-page .vp-page-title,
+.theme-container.no-sidebar .vp-page [vp-content]:not(.custom) {
+  max-width: 1080px;
+  margin-inline: auto;
 }
 
 // ============================================================================
-// 5. 专注阅读模式（html.layout-hidden）：隐藏导航并居中舒适阅读栏宽
+// 8. 专注阅读模式（html.layout-hidden）
 // ============================================================================
 
 .vp-sidebar,
@@ -889,44 +952,24 @@ html.layout-hidden {
 }
 
 // ============================================================================
-// 6. 中屏与平板适配（<= 1024px / <= 959px）
+// 9. 平板与中屏适配（<= 959px）
 // ============================================================================
 
-@media (max-width: 1024px) {
-  .mint-hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
-    padding-bottom: 2.5rem;
-  }
-
-  .mint-section {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
-    padding: 2.25rem 0;
-  }
-
-  .mint-compact-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 959px) {
-  .mint-visual-grid,
-  .mint-editorial-grid {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-
   .vp-page-nav {
     padding-inline: 1rem;
   }
 }
 
 // ============================================================================
-// 7. 移动端深度优化（<= 719px）
+// 10. 移动端深度精修（<= 719px，全面对标 Tailwind v4 Docs 清透顶栏与阅读体验）
 // ============================================================================
 
 @media (max-width: 719px) {
+  .vp-navbar {
+    padding-inline: 0.75rem;
+  }
+
   .vp-site-name {
     width: auto !important;
     max-width: 7.5rem;
@@ -934,12 +977,16 @@ html.layout-hidden {
   }
 
   .vp-nav-logo {
-    width: 1.6rem;
-    height: 1.6rem;
-    margin-inline-end: 0.4rem;
+    width: 1.55rem;
+    height: 1.55rem;
+    margin-inline-end: 0.42rem;
   }
 
-  // 在移动端顶栏保留一键深色切换，隐藏次要的 GitHub 图标
+  // 右侧仅保留 3 个完全同风格、同尺寸（36×36）的无框图标：深色切换 + 搜索 + 菜单
+  .vp-navbar-end {
+    gap: 0.15rem;
+  }
+
   .vp-navbar-end > .vp-nav-item.hide-in-mobile:has(.vp-color-mode-switch) {
     display: inline-flex !important;
   }
@@ -948,51 +995,62 @@ html.layout-hidden {
     display: none;
   }
 
-  // 仅在有侧边栏的页面显示带文字「目录」胶囊，彻底与右侧全站菜单区分
+  .vp-color-mode-switch,
+  .slimsearch-button,
+  .vp-toggle-navbar-button {
+    width: 36px;
+    height: 36px;
+    min-block-size: 36px;
+    margin: 0;
+    padding: 0;
+    border: 0 !important;
+    border-radius: 9px;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--vp-c-text-mute);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .vp-color-mode-switch:hover,
+  .slimsearch-button:hover,
+  .vp-toggle-navbar-button:hover {
+    background: var(--vp-c-control) !important;
+    color: var(--vp-c-text);
+  }
+
+  // 左侧目录按钮：极简无框线型图标（与右侧 3 个图标 100% 视觉统一，绝不再放突兀灰块）
   .theme-container:not(.no-sidebar) .vp-toggle-sidebar-button {
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
-    width: auto;
-    height: auto;
-    min-block-size: 30px;
-    margin-inline-end: 0.45rem !important;
-    padding: 0.22rem 0.55rem;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-inline-end: 0.25rem !important;
+    padding: 0;
     border: 0;
-    border-radius: 7px;
-    background: var(--vp-c-bg-soft);
-    color: var(--vp-c-text);
-    font-size: 0.78rem;
-    font-weight: 550;
-    line-height: 1;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--vp-c-text-mute);
   }
 
-  .theme-container:not(.no-sidebar) .vp-toggle-sidebar-button::before {
+  .theme-container:not(.no-sidebar) .vp-toggle-sidebar-button::before,
+  .theme-container:not(.no-sidebar) .vp-toggle-sidebar-button::after {
     display: none;
   }
 
   .theme-container:not(.no-sidebar) .vp-toggle-sidebar-button .icon {
-    width: 14px;
-    height: 14px;
+    width: 19px;
+    height: 19px;
     margin: 0;
     border-radius: 0;
     background: currentColor;
     transform: none;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h10M4 18h14'/%3E%3C/svg%3E")
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2.5'/%3E%3Cpath d='M9 4v16'/%3E%3C/svg%3E")
       center / contain no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h10M4 18h14'/%3E%3C/svg%3E")
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2.5'/%3E%3Cpath d='M9 4v16'/%3E%3C/svg%3E")
       center / contain no-repeat;
-  }
-
-  .theme-container:not(.no-sidebar) .vp-toggle-sidebar-button::after {
-    content: "目录";
-    display: inline;
-    width: auto;
-    height: auto;
-    margin: 0;
-    background: transparent;
-    color: inherit;
-    transform: none;
   }
 
   .theme-container:not(.no-sidebar).sidebar-open .vp-toggle-sidebar-button {
@@ -1000,32 +1058,22 @@ html.layout-hidden {
     color: var(--vp-c-accent);
   }
 
-  .theme-container:not(.no-sidebar).sidebar-open
-    .vp-toggle-sidebar-button::after {
-    content: "关闭";
-  }
-
-  .slimsearch-button {
-    width: 34px;
-    height: 34px;
-    padding: 0;
-    justify-content: center;
-    border-radius: 8px;
-    margin-inline: 0.15rem;
-  }
-
+  // 全站导航抽屉清爽简洁
   .vp-nav-screen {
     padding: 0 1.25rem;
+    background: var(--vp-c-bg);
   }
 
   .vp-nav-screen-container {
     max-width: 100%;
-    padding: 1rem 0 2.5rem;
+    padding: 0.9rem 0 2.5rem;
   }
 
   .nav-screen-links .navbar-links-item {
-    padding-block: 0.72rem;
-    font-size: 0.95rem;
+    padding-block: 0.78rem;
+    border-bottom-color: var(--vp-c-divider);
+    font-size: 0.96rem;
+    font-weight: 500;
   }
 
   .vp-nav-screen .vp-blogger-info,
@@ -1038,13 +1086,9 @@ html.layout-hidden {
     font-size: 0.875rem;
   }
 
-  .vp-sidebar .vp-sidebar-links {
-    padding-inline-start: 0.65rem;
-  }
-
-  // 文章页首屏减负与 1rem 左右精准对齐
+  // 面包屑右侧平滑淡出遮罩（彻底根治半个汉字被硬切的问题）
   .vp-breadcrumb {
-    padding-block: 0.45rem 0.2rem;
+    padding-block: 0.65rem 0.25rem;
     padding-inline: 1rem !important;
     font-size: 0.76rem;
   }
@@ -1054,6 +1098,19 @@ html.layout-hidden {
     overflow-x: auto;
     scrollbar-width: none;
     white-space: nowrap;
+    padding-inline-end: 1.5rem;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      black 0%,
+      black calc(100% - 2rem),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      black 0%,
+      black calc(100% - 2rem),
+      transparent 100%
+    );
   }
 
   .vp-breadcrumb ol::-webkit-scrollbar {
@@ -1066,14 +1123,15 @@ html.layout-hidden {
   }
 
   .vp-page-title h1 {
-    font-size: 1.48rem;
+    font-size: 1.52rem;
     line-height: 1.3;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.55rem;
   }
 
   .page-info {
-    font-size: 0.76rem;
-    gap: 0.15rem 0.45rem;
+    padding-bottom: 0.8rem;
+    gap: 0.3rem 0.45rem;
+    font-size: 0.75rem;
   }
 
   .vp-toc-placeholder {
@@ -1081,91 +1139,58 @@ html.layout-hidden {
   }
 
   .vp-toc-placeholder #toc {
-    margin-bottom: 0.5rem;
-    border: 0;
+    margin-bottom: 0.6rem;
+    border: 1px solid var(--vp-c-border);
+    border-radius: 10px;
     background: var(--vp-c-bg-soft);
   }
 
-  [vp-content]:not(.custom) {
-    padding: 0.5rem 1rem 1.5rem !important;
-    font-size: 0.9375rem;
-    line-height: 1.78;
+  .vp-toc-placeholder #toc .vp-toc-header {
+    margin-bottom: 0;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.8rem;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .vp-page [vp-content]:not(.custom) {
+    padding: 0.6rem 1rem 1.75rem !important;
+    font-size: 0.945rem;
+    line-height: 1.8;
+  }
+
+  .vp-project-home [vp-content]:not(.custom) {
+    padding: 0 !important;
   }
 
   [vp-content]:not(.custom) blockquote {
-    margin: 0.85rem 0;
-    padding: 0.65rem 0.9rem;
-    font-size: 0.875rem;
+    margin: 1rem 0;
+    padding: 0.75rem 0.95rem 0.75rem 1.05rem;
+    font-size: 0.885rem;
   }
 
   [vp-content]:not(.custom) table {
     font-size: 0.82rem;
+    border-radius: 10px;
   }
 
   [vp-content]:not(.custom) th,
   [vp-content]:not(.custom) td {
-    padding: 0.48rem 0.65rem;
+    padding: 0.52rem 0.7rem;
   }
 
   [vp-content]:not(.custom) div[class*="language-"] {
-    margin-inline: -0.25rem;
-    border-radius: 8px;
+    margin-inline: 0 !important;
+    border-radius: 10px !important;
   }
 
-  // 首页移动端精排
-  .vp-project-home [vp-content] {
-    padding: 1.5rem 1rem 2.5rem !important;
-  }
-
-  .mint-hero {
-    gap: 1.5rem;
-    padding-bottom: 1.85rem;
-  }
-
-  .mint-hero-copy,
-  .mint-hero-visual {
-    min-width: 0;
-  }
-
-  .mint-hero-copy h1 {
-    font-size: 1.78rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .mint-hero-copy p {
-    font-size: 0.91rem;
-    margin-bottom: 1.15rem;
-  }
-
-  .mint-btn-primary,
-  .mint-btn-secondary {
-    flex: 1 1 auto;
-    min-width: 8.5rem;
-    font-size: 0.85rem;
-  }
-
-  .mint-section {
-    padding: 1.75rem 0;
-    gap: 1rem;
-  }
-
-  .mint-visual-thumb {
-    height: auto;
-    padding: 0.9rem;
-    margin-bottom: 0.65rem;
-  }
-
-  .mint-compact-grid {
-    gap: 0.6rem;
-  }
-
-  .mint-compact-tile {
-    padding: 0.85rem 0.9rem;
+  [vp-content]:not(.custom) div[class*="language-"] pre code {
+    font-size: 0.8rem;
   }
 
   .vp-page-nav {
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.6rem;
     padding-inline: 1rem;
   }
 
@@ -1178,7 +1203,7 @@ html.layout-hidden {
   .vp-color-mode-switch,
   .vp-toggle-navbar-button,
   .slimsearch-button {
-    min-width: 40px;
-    min-height: 40px;
+    min-width: 38px;
+    min-height: 38px;
   }
 }

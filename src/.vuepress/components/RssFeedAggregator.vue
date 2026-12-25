@@ -1,21 +1,26 @@
 <template>
   <section class="rss-radar" aria-label="多源技术 RSS 聚合动态">
-    <div class="rss-summary-bar">
-      <div class="rss-metrics">
-        <span class="rss-metric">
-          <strong>{{ sources.length }}</strong>
-          <span>个技术源</span>
-        </span>
-        <span class="rss-metric-sep" aria-hidden="true">·</span>
-        <span class="rss-metric">
-          <strong>{{ allItems.length }}</strong>
-          <span>条精选动态</span>
-        </span>
-        <span class="rss-metric-sep is-sync-sep" aria-hidden="true">·</span>
-        <span class="rss-metric is-sync-metric">
-          <span>最近同步</span>
-          <time :datetime="feedData.updatedAt">{{ formattedUpdatedAt }}</time>
-        </span>
+    <div class="rss-hero-strip">
+      <div class="rss-hero-main">
+        <p class="rss-hero-lead">
+          面向后端与 AI 工程的一手信息雷达：自动汇总
+          Cloudflare、Spring、Inside.java、Lil'Log、Simon Willison
+          与美团技术团队等公开 RSS 源，增量归档保留时间线。
+        </p>
+        <div class="rss-metrics">
+          <span class="rss-live-pill">
+            <span class="rss-live-dot" aria-hidden="true" />
+            <span>{{ sources.length }} 个技术源</span>
+          </span>
+          <span class="rss-metric">
+            <strong>{{ allItems.length }}</strong> 条精选动态
+          </span>
+          <span class="rss-metric-sep is-sync-sep" aria-hidden="true">·</span>
+          <span class="rss-metric is-sync-metric">
+            最近同步
+            <time :datetime="feedData.updatedAt">{{ formattedUpdatedAt }}</time>
+          </span>
+        </div>
       </div>
 
       <button
@@ -24,13 +29,22 @@
         :aria-expanded="showSources"
         @click="showSources = !showSources"
       >
-        <span>{{ showSources ? "收起订阅源列表" : "查看订阅源与状态" }}</span>
-        <span
+        <span>{{ showSources ? "收起订阅源" : "查看订阅源与状态" }}</span>
+        <svg
           class="rss-chevron"
           :class="{ 'is-open': showSources }"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
           aria-hidden="true"
-          >▾</span
         >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
       </button>
     </div>
 
@@ -82,7 +96,8 @@
       </article>
     </div>
 
-    <div class="rss-controls">
+    <!-- 一体化高级筛选工具栏 -->
+    <div class="rss-toolbar">
       <div class="rss-category-tabs" role="tablist" aria-label="按分类筛选">
         <button
           v-for="cat in categories"
@@ -114,10 +129,39 @@
               {{ source.name }}（{{ source.itemCount }}）
             </option>
           </select>
+          <svg
+            class="rss-select-caret"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
         </label>
 
         <label class="rss-search-wrap">
           <span class="rss-sr-only">按关键词检索动态</span>
+          <svg
+            class="rss-search-icon"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
           <input
             v-model.trim="keyword"
             type="search"
@@ -142,13 +186,13 @@
           class="rss-reset-btn"
           @click="resetFilters"
         >
-          重置筛选
+          重置
         </button>
       </div>
     </div>
 
     <p class="rss-result-hint" aria-live="polite">
-      当前展示 <strong>{{ visibleItems.length }}</strong> /
+      展示 <strong>{{ visibleItems.length }}</strong> /
       {{ filteredItems.length }} 条动态
       <template v-if="selectedSourceName">
         · 来源：<strong>{{ selectedSourceName }}</strong>
@@ -280,11 +324,10 @@ const categories = computed(() => {
   for (const item of allItems.value) {
     counts.set(item.category, (counts.get(item.category) ?? 0) + 1);
   }
-  const ordered = [
+  return [
     { name: "全部", count: allItems.value.length },
     ...[...counts.entries()].map(([name, count]) => ({ name, count })),
   ];
-  return ordered;
 });
 
 const availableSources = computed(() => {
@@ -407,7 +450,7 @@ const formattedUpdatedAt = computed(() =>
 
 <style scoped lang="scss">
 .rss-radar {
-  margin-top: 1.25rem;
+  margin-top: 0.65rem;
 }
 
 .rss-sr-only {
@@ -422,17 +465,43 @@ const formattedUpdatedAt = computed(() =>
   border: 0;
 }
 
-.rss-summary-bar {
+// 顶部一体化导语与状态栏
+.rss-hero-strip {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 0.6rem 1rem;
-  padding: 0.75rem 1rem;
-  border: 0;
-  border-radius: 10px;
-  background: var(--vp-c-bg-soft);
-  font-size: 0.86rem;
+  gap: 1rem 1.5rem;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid rgba(29, 91, 255, 0.16);
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    rgba(29, 91, 255, 0.048) 0%,
+    rgba(6, 182, 212, 0.032) 100%
+  );
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 3.5px;
+    background: var(--brand-gradient);
+  }
+}
+
+.rss-hero-main {
+  flex: 1 1 28rem;
+  min-width: 0;
+}
+
+.rss-hero-lead {
+  margin: 0 0 0.7rem !important;
+  font-size: 0.9rem;
+  line-height: 1.66;
   color: var(--vp-c-text-mute);
 }
 
@@ -440,17 +509,42 @@ const formattedUpdatedAt = computed(() =>
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.45rem 0.65rem;
+  font-size: 0.8rem;
+  color: var(--vp-c-text-subtle);
 
   strong {
     color: var(--vp-c-text);
-    font-weight: 600;
+    font-weight: 650;
   }
 
   time {
     color: var(--vp-c-text);
+    font-family: var(--vp-font-mono);
+    font-size: 0.77rem;
     font-variant-numeric: tabular-nums;
   }
+}
+
+.rss-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.14rem 0.56rem;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  background: rgba(16, 185, 129, 0.09);
+  color: #047857;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.rss-live-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.22);
 }
 
 .rss-metric {
@@ -462,30 +556,31 @@ const formattedUpdatedAt = computed(() =>
 .rss-drawer-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  min-block-size: 32px;
-  padding: 0.32rem 0.75rem;
-  border: 1px solid var(--vp-c-border);
-  border-radius: 8px;
+  gap: 0.4rem;
+  min-block-size: 36px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--vp-c-border-hard);
+  border-radius: 10px;
   background: var(--vp-c-bg);
+  box-shadow: var(--surface-shadow-xs);
   color: var(--vp-c-text);
+  font-family: var(--vp-font);
   font-size: 0.82rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition:
-    border-color 0.16s ease,
-    color 0.16s ease,
-    background-color 0.16s ease;
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
 
-  &:hover,
-  &:focus-visible {
-    border-color: var(--vp-c-accent);
+  &:hover {
+    border-color: var(--brand-ring);
     color: var(--vp-c-accent);
+    box-shadow: var(--surface-shadow-sm);
   }
 }
 
 .rss-chevron {
-  display: inline-block;
   transition: transform 0.2s ease;
 
   &.is-open {
@@ -493,24 +588,26 @@ const formattedUpdatedAt = computed(() =>
   }
 }
 
+// 折叠订阅源网格
 .rss-sources-panel {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr));
   gap: 0.85rem;
-  margin-top: 0.9rem;
+  margin-top: 1rem;
 }
 
 .rss-source-card {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  padding: 0.85rem 0.95rem;
+  gap: 0.48rem;
+  padding: 0.95rem 1.05rem;
   border: 1px solid var(--vp-c-border);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--vp-c-bg);
+  box-shadow: var(--surface-shadow-xs);
   transition:
-    border-color 0.16s ease,
-    box-shadow 0.16s ease;
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 
   &.is-selected {
     border-color: var(--vp-c-accent);
@@ -533,8 +630,8 @@ const formattedUpdatedAt = computed(() =>
   border: 0;
   background: transparent;
   color: var(--vp-c-text);
-  font-weight: 600;
-  font-size: 0.92rem;
+  font-weight: 650;
+  font-size: 0.9rem;
   cursor: pointer;
   text-align: left;
 
@@ -550,15 +647,15 @@ const formattedUpdatedAt = computed(() =>
   flex-shrink: 0;
 
   &.is-ok {
-    background: #16a34a;
+    background: #10b981;
   }
 
   &.is-stale {
-    background: #d97706;
+    background: #f59e0b;
   }
 
   &.is-error {
-    background: #dc2626;
+    background: #ef4444;
   }
 }
 
@@ -569,24 +666,25 @@ const formattedUpdatedAt = computed(() =>
 }
 
 .rss-pill-mini {
-  padding: 0.12rem 0.45rem;
+  padding: 0.12rem 0.48rem;
   border-radius: 999px;
-  background: var(--home-accent-soft);
+  background: var(--vp-c-accent-soft);
   color: var(--vp-c-accent);
-  font-size: 0.72rem;
+  font-size: 0.71rem;
+  font-weight: 600;
   line-height: 1.4;
 
   &.is-radar {
-    background: rgba(22, 163, 74, 0.12);
-    color: #15803d;
+    background: rgba(16, 185, 129, 0.12);
+    color: #047857;
   }
 }
 
 .rss-source-desc {
-  margin: 0;
-  font-size: 0.82rem;
+  margin: 0 !important;
+  font-size: 0.81rem;
   line-height: 1.55;
-  color: var(--home-muted);
+  color: var(--vp-c-text-subtle);
 }
 
 .rss-source-foot {
@@ -594,8 +692,8 @@ const formattedUpdatedAt = computed(() =>
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.78rem;
-  color: var(--home-muted);
+  font-size: 0.76rem;
+  color: var(--vp-c-text-subtle);
 }
 
 .rss-source-links {
@@ -604,6 +702,7 @@ const formattedUpdatedAt = computed(() =>
 
   a {
     color: var(--vp-c-accent);
+    font-weight: 550;
     text-decoration: none;
 
     &:hover {
@@ -612,61 +711,71 @@ const formattedUpdatedAt = computed(() =>
   }
 }
 
-.rss-controls {
+// 一体化筛选面板
+.rss-toolbar {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.9rem;
   margin-top: 1.25rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 14px;
+  background: var(--vp-c-bg);
+  box-shadow: var(--surface-shadow-xs);
 }
 
 .rss-category-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .rss-tab {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  gap: 0.38rem;
+  gap: 0.4rem;
   min-block-size: 34px;
-  padding: 0.36rem 0.78rem;
-  border: 1px solid transparent;
-  border-radius: 7px;
+  padding: 0.32rem 0.8rem;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 999px;
   background: var(--vp-c-bg-soft);
   color: var(--vp-c-text-mute);
-  font-size: 0.84rem;
-  font-weight: 500;
+  font-family: var(--vp-font);
+  font-size: 0.825rem;
+  font-weight: 550;
   cursor: pointer;
   transition:
-    border-color 0.16s ease,
-    background-color 0.16s ease,
-    color 0.16s ease;
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
 
   &:hover {
-    background: var(--vp-c-bg-alt);
+    border-color: var(--brand-ring);
     color: var(--vp-c-text);
   }
 
   &.is-active {
-    background: var(--mint-cta-bg);
-    border-color: var(--mint-cta-bg);
-    color: var(--mint-cta-text);
+    background: linear-gradient(180deg, #2563ff 0%, #1155ff 100%);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: var(--brand-shadow);
 
     .rss-tab-count {
-      background: rgba(128, 128, 128, 0.24);
-      color: var(--mint-cta-text);
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
     }
   }
 }
 
 .rss-tab-count {
-  padding: 0.05rem 0.38rem;
-  border-radius: 6px;
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-mute);
-  font-size: 0.74rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-subtle);
+  font-family: var(--vp-font-mono);
+  font-size: 0.71rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -674,58 +783,98 @@ const formattedUpdatedAt = computed(() =>
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem;
-}
-
-.rss-select,
-.rss-search {
-  min-block-size: 2.35rem;
-  padding: 0 0.8rem;
-  border: 1px solid var(--vp-c-border);
-  border-radius: 8px;
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text);
-  font-size: 0.875rem;
-  transition: border-color 0.16s ease;
-
-  &:focus {
-    outline: none;
-    border-color: var(--vp-c-accent);
-  }
+  gap: 0.65rem;
 }
 
 .rss-select-wrap {
-  min-width: 190px;
+  position: relative;
+  min-width: 210px;
 }
 
 .rss-select {
+  appearance: none;
+  -webkit-appearance: none;
   width: 100%;
+  min-block-size: 2.45rem;
+  padding: 0 2.15rem 0 0.85rem;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text);
+  font-family: var(--vp-font);
+  font-size: 0.85rem;
+  font-weight: 500;
   cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+
+  &:hover,
+  &:focus {
+    outline: none;
+    border-color: var(--brand-ring);
+    background: var(--vp-c-bg);
+  }
+}
+
+.rss-select-caret {
+  position: absolute;
+  right: 0.72rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--vp-c-text-subtle);
 }
 
 .rss-search-wrap {
   position: relative;
-  flex: 1 1 240px;
+  flex: 1 1 260px;
   min-width: 200px;
+}
+
+.rss-search-icon {
+  position: absolute;
+  left: 0.82rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--vp-c-text-subtle);
 }
 
 .rss-search {
   width: 100%;
   box-sizing: border-box;
-  padding-inline-end: 2rem;
+  min-block-size: 2.45rem;
+  padding: 0 2.1rem 0 2.3rem;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text);
+  font-family: var(--vp-font);
+  font-size: 0.86rem;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+
+  &:hover,
+  &:focus {
+    outline: none;
+    border-color: var(--brand-ring);
+    background: var(--vp-c-bg);
+  }
 }
 
 .rss-clear-btn {
   position: absolute;
-  right: 0.4rem;
+  right: 0.45rem;
   top: 50%;
   transform: translateY(-50%);
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.55rem;
+  height: 1.55rem;
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--home-muted);
+  color: var(--vp-c-text-subtle);
   font-size: 1rem;
   cursor: pointer;
 
@@ -735,53 +884,57 @@ const formattedUpdatedAt = computed(() =>
 }
 
 .rss-reset-btn {
-  height: 2.35rem;
-  padding: 0 0.9rem;
-  border: 1px solid var(--home-border);
+  min-block-size: 2.45rem;
+  padding: 0 0.95rem;
+  border: 1px solid var(--brand-ring);
   border-radius: 10px;
-  background: transparent;
+  background: var(--vp-c-accent-soft);
   color: var(--vp-c-accent);
-  font-size: 0.85rem;
+  font-family: var(--vp-font);
+  font-size: 0.84rem;
+  font-weight: 600;
   cursor: pointer;
 
   &:hover {
-    background: var(--home-accent-soft);
+    border-color: var(--vp-c-accent);
   }
 }
 
 .rss-result-hint {
-  margin: 0.9rem 0 0.75rem;
-  font-size: 0.85rem;
-  color: var(--home-muted);
+  margin: 1rem 0 0.85rem !important;
+  font-size: 0.83rem;
+  color: var(--vp-c-text-subtle);
 
   strong {
     color: var(--vp-c-text);
   }
 }
 
+// 宽屏 2 列高质感情报卡片
 .rss-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 1.05rem;
 }
 
 .rss-card {
   container-type: inline-size;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
-  padding: 1rem 1.1rem;
+  gap: 0.6rem;
+  padding: 1.2rem 1.3rem;
   border: 1px solid var(--vp-c-border);
-  border-radius: 10px;
+  border-radius: 14px;
   background: var(--vp-c-bg);
+  box-shadow: var(--surface-shadow-xs);
   transition:
+    transform 0.16s ease,
     border-color 0.16s ease,
-    background-color 0.16s ease,
     box-shadow 0.16s ease;
 
   &.is-deferred {
     content-visibility: auto;
-    contain-intrinsic-size: auto none auto 176px;
+    contain-intrinsic-size: auto none auto 186px;
   }
 
   &:has(a.card-link) {
@@ -816,12 +969,16 @@ const formattedUpdatedAt = computed(() =>
   }
 
   &:has(a.card-link:hover) {
-    border-color: var(--vp-c-accent);
-    background: var(--vp-c-bg-soft);
-    box-shadow: 0 4px 14px var(--vp-c-shadow);
+    transform: translateY(-2px);
+    border-color: var(--brand-ring);
+    box-shadow: var(--surface-shadow-md);
 
     .rss-card-title a.card-link {
       color: var(--vp-c-accent);
+    }
+
+    .rss-card-read {
+      color: var(--vp-c-accent-hover);
     }
   }
 
@@ -836,16 +993,17 @@ const formattedUpdatedAt = computed(() =>
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.78rem;
+  font-size: 0.77rem;
 }
 
 .rss-card-source {
-  padding: 0.14rem 0.5rem;
-  border: 1px solid transparent;
-  border-radius: 6px;
+  padding: 0.14rem 0.56rem;
+  border: 1px solid rgba(29, 91, 255, 0.18);
+  border-radius: 999px;
   background: var(--vp-c-accent-soft);
   color: var(--vp-c-accent);
-  font-size: 0.75rem;
+  font-family: var(--vp-font);
+  font-size: 0.74rem;
   font-weight: 600;
   cursor: pointer;
 
@@ -855,27 +1013,29 @@ const formattedUpdatedAt = computed(() =>
 }
 
 .rss-card-cat {
-  color: var(--home-muted);
+  color: var(--vp-c-text-subtle);
 }
 
 .rss-card-date {
   margin-left: auto;
-  color: var(--home-muted);
+  font-family: var(--vp-font-mono);
+  font-size: 0.74rem;
+  color: var(--vp-c-text-subtle);
   font-variant-numeric: tabular-nums;
 }
 
 .rss-card-title {
-  margin: 0.1rem 0 0;
-  font-size: 1.02rem;
-  line-height: 1.48;
-  font-weight: 650;
+  margin: 0.08rem 0 0 !important;
+  font-size: 1.03rem !important;
+  line-height: 1.46;
+  font-weight: 700 !important;
 }
 
 .rss-card-summary {
-  margin: 0;
-  font-size: 0.87rem;
-  line-height: 1.65;
-  color: var(--home-muted);
+  margin: 0 !important;
+  font-size: 0.865rem;
+  line-height: 1.66;
+  color: var(--vp-c-text-mute);
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -884,102 +1044,116 @@ const formattedUpdatedAt = computed(() =>
 
 .rss-card-foot {
   margin-top: auto;
-  padding-top: 0.35rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--vp-c-divider);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.78rem;
-  color: var(--home-muted);
+  font-size: 0.77rem;
+  color: var(--vp-c-text-subtle);
 }
 
 .rss-card-lang {
-  padding: 0.08rem 0.42rem;
+  padding: 0.08rem 0.45rem;
   border-radius: 6px;
   border: 1px solid var(--vp-c-border);
-  font-size: 0.72rem;
+  background: var(--vp-c-bg-soft);
+  font-family: var(--vp-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
 }
 
 .rss-card-read {
   color: var(--vp-c-accent);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .rss-empty {
-  padding: 2.5rem 1rem;
+  padding: 2.8rem 1rem;
   text-align: center;
-  border: 1px dashed var(--vp-c-border);
+  border: 1px dashed var(--vp-c-border-hard);
   border-radius: 14px;
-  color: var(--home-muted);
+  color: var(--vp-c-text-subtle);
 }
 
 .rss-more-wrap {
-  margin-top: 1.4rem;
+  margin-top: 1.6rem;
   text-align: center;
 }
 
 .rss-more-btn {
-  min-block-size: 38px;
-  padding: 0.52rem 1.35rem;
-  border: 1px solid var(--vp-c-border);
-  border-radius: 8px;
+  min-block-size: 40px;
+  padding: 0 1.45rem;
+  border: 1px solid var(--vp-c-border-hard);
+  border-radius: 10px;
   background: var(--vp-c-bg);
+  box-shadow: var(--surface-shadow-xs);
   color: var(--vp-c-text);
+  font-family: var(--vp-font);
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition:
-    border-color 0.16s ease,
-    color 0.16s ease,
-    background-color 0.16s ease;
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
 
   &:hover {
-    border-color: var(--vp-c-accent);
+    border-color: var(--brand-ring);
     color: var(--vp-c-accent);
-    background: var(--vp-c-bg-soft);
+    box-shadow: var(--surface-shadow-sm);
   }
 }
 
 .rss-footnote {
-  margin-top: 1.8rem;
+  margin-top: 2rem !important;
   padding-top: 1rem;
   border-top: 1px solid var(--vp-c-divider);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   line-height: 1.65;
-  color: var(--vp-c-text-mute);
+  color: var(--vp-c-text-subtle);
 }
 
 [data-theme="dark"] {
-  .rss-summary-bar,
+  .rss-hero-strip {
+    border-color: rgba(56, 189, 248, 0.2);
+    background: linear-gradient(
+      135deg,
+      rgba(37, 99, 235, 0.12) 0%,
+      rgba(6, 182, 212, 0.06) 100%
+    );
+  }
+
+  .rss-live-pill {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(52, 211, 153, 0.25);
+    color: #6ee7b7;
+  }
+
+  .rss-toolbar,
   .rss-source-card,
   .rss-card,
-  .rss-tab,
-  .rss-select,
-  .rss-search,
   .rss-drawer-toggle,
   .rss-more-btn {
     background: var(--vp-c-bg-soft);
   }
 
-  .rss-card:has(a.card-link:hover) {
-    background: var(--vp-c-bg-alt);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+  .rss-tab:not(.is-active),
+  .rss-select,
+  .rss-search {
+    background: var(--vp-c-bg);
   }
 
   .rss-pill-mini.is-radar {
-    background: rgba(34, 197, 94, 0.16);
-    color: #86efac;
+    background: rgba(16, 185, 129, 0.16);
+    color: #6ee7b7;
   }
 }
 
 @media (max-width: 719px) {
-  .rss-radar {
-    margin-top: 0.85rem;
-  }
-
-  .rss-summary-bar {
-    padding: 0.6rem 0.75rem;
-    gap: 0.45rem 0.75rem;
-    font-size: 0.8rem;
+  .rss-hero-strip {
+    padding: 1rem 1.05rem;
+    gap: 0.75rem;
   }
 
   .rss-metric-sep.is-sync-sep {
@@ -991,13 +1165,13 @@ const formattedUpdatedAt = computed(() =>
   }
 
   .rss-drawer-toggle {
-    padding: 0.25rem 0.6rem;
-    font-size: 0.78rem;
+    width: 100%;
+    justify-content: center;
   }
 
-  .rss-controls {
-    gap: 0.6rem;
-    margin-top: 0.85rem;
+  .rss-toolbar {
+    padding: 0.85rem;
+    gap: 0.7rem;
   }
 
   .rss-category-tabs {
@@ -1005,7 +1179,6 @@ const formattedUpdatedAt = computed(() =>
     overflow-x: auto;
     scrollbar-width: none;
     padding-bottom: 2px;
-    -webkit-overflow-scrolling: touch;
 
     &::-webkit-scrollbar {
       display: none;
@@ -1015,22 +1188,17 @@ const formattedUpdatedAt = computed(() =>
   .rss-filter-row {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.5rem;
+    gap: 0.55rem;
   }
 
   .rss-select-wrap,
   .rss-search-wrap {
-    min-width: 0;
     width: 100%;
-  }
-
-  .rss-result-hint {
-    margin: 0.65rem 0 0.55rem;
-    font-size: 0.8rem;
+    min-width: 0;
   }
 
   .rss-card {
-    padding: 0.85rem 0.9rem;
+    padding: 1rem 1.05rem;
   }
 }
 </style>
