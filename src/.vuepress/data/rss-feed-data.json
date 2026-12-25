@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T09:09:49.161Z",
+  "updatedAt": "2026-12-25T07:31:48.289Z",
   "sources": [
     {
       "id": "poteto-fyi",
@@ -12,7 +12,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 40,
-      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
+      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
     },
     {
       "id": "simon-willison",
@@ -25,7 +25,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 15,
-      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
+      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
     },
     {
       "id": "lilian-weng",
@@ -38,7 +38,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 25,
-      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
+      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
     },
     {
       "id": "chip-huyen",
@@ -51,7 +51,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 10,
-      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
+      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
     },
     {
       "id": "eugene-yan",
@@ -64,7 +64,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 25,
-      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
+      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
     },
     {
       "id": "inside-java",
@@ -77,7 +77,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 10,
-      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
+      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
     },
     {
       "id": "spring-blog",
@@ -89,8 +89,8 @@
       "description": "Spring Boot、Spring AI 与 Spring Cloud 官方发布与技术动态",
       "notify": true,
       "status": "ok",
-      "itemCount": 4,
-      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
+      "itemCount": 5,
+      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
     },
     {
       "id": "rabbitmq-blog",
@@ -103,7 +103,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 20,
-      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
+      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
     },
     {
       "id": "redis-blog",
@@ -115,8 +115,8 @@
       "description": "Redis 官方架构动态、数据结构演进与向量检索实践",
       "notify": true,
       "status": "ok",
-      "itemCount": 50,
-      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
+      "itemCount": 51,
+      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
     },
     {
       "id": "meituan-tech",
@@ -129,7 +129,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 10,
-      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
+      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
     },
     {
       "id": "github-engineering",
@@ -142,7 +142,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 10,
-      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
+      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
     },
     {
       "id": "cloudflare-blog",
@@ -155,7 +155,7 @@
       "notify": false,
       "status": "ok",
       "itemCount": 20,
-      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
+      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
     },
     {
       "id": "martin-fowler",
@@ -168,10 +168,21 @@
       "notify": true,
       "status": "ok",
       "itemCount": 30,
-      "lastFetchedAt": "2026-12-24T09:09:49.161Z"
+      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
     }
   ],
   "items": [
+    {
+      "id": "spring-blog::https://spring.io/blog/2026/12/24/spring-kafka-4",
+      "sourceId": "spring-blog",
+      "sourceName": "Spring Blog",
+      "category": "Java 生态",
+      "language": "en",
+      "title": "Spring for Apache Kafka 4.2.1, 4.1.4, and 4.0.10 Available",
+      "link": "https://spring.io/blog/2026/12/24/spring-kafka-4",
+      "publishedAt": "2026-12-24T00:00:00.000Z",
+      "summary": "On behalf of the team and everyone who contributed, I'm happy to announce that Spring for Apache Kafka 4.2.1 , 4.1.4 and 4.0.10 are available in Maven Central.…"
+    },
     {
       "id": "cloudflare-blog::01MAJ6J2FRJKHAMR2R7EGAATC3",
       "sourceId": "cloudflare-blog",
@@ -303,6 +314,17 @@
       "link": "https://inside.java/2026/12/21/beyond-java-vector-api/",
       "publishedAt": "2026-12-21T00:00:00.000Z",
       "summary": "This talk traces the evolution of the Vector API, highlighting where it worked well and where it fell short."
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/how-to-test-and-benchmark-ai-memory-performance/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "How to test and benchmark AI memory performance",
+      "link": "https://redis.io/blog/how-to-test-and-benchmark-ai-memory-performance/",
+      "publishedAt": "2026-12-21T00:00:00.000Z",
+      "summary": "A memory layer is the service that keeps what an agent learns about a user across conversations and hands it back when it's needed. So how do you know if a mem…"
     },
     {
       "id": "cloudflare-blog::01MA505FZ1S49TWEDH20JJ4TQK",
