@@ -305,6 +305,24 @@ test("navbar exposes domain-first knowledge sections and a separate blog entry",
   }
 });
 
+test("desktop navbar expands the mobile More group via ResponsiveNavbarLinks", () => {
+  const navbar = read("src/.vuepress/navbar.ts");
+  const theme = read("src/.vuepress/theme.ts");
+  const client = read("src/.vuepress/client.ts");
+
+  assert.match(navbar, /text:\s*"更多"/);
+  assert.equal(
+    exists("src/.vuepress/components/ResponsiveNavbarLinks.vue"),
+    true,
+  );
+  assert.match(theme, /navbarLayout:\s*\{/);
+  assert.match(theme, /center:\s*\["ResponsiveNavbarLinks"\]/);
+  assert.match(
+    client,
+    /app\.component\("ResponsiveNavbarLinks",\s*ResponsiveNavbarLinks\)/,
+  );
+});
+
 test("new domain entry pages exist", () => {
   for (const relativePath of [
     "src/interview-preparation/README.md",

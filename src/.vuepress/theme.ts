@@ -39,6 +39,11 @@ export default hopeTheme({
   repo: "https://github.com/zhaoge0202/zhaoge_blog",
   docsDir: "src",
   navbar,
+  navbarLayout: {
+    start: ["Brand"],
+    center: ["ResponsiveNavbarLinks"],
+    end: ["Language", "Repo", "Outlook", "Search"],
+  },
   sidebar,
   hideSiteNameOnMobile: false,
   pure: true,
