@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T07:31:48.289Z",
+  "updatedAt": "2026-12-26T07:05:32.626Z",
   "sources": [
     {
       "id": "poteto-fyi",
@@ -12,7 +12,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 40,
-      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
+      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
     },
     {
       "id": "simon-willison",
@@ -25,7 +25,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 15,
-      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
+      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
     },
     {
       "id": "lilian-weng",
@@ -38,7 +38,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 25,
-      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
+      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
     },
     {
       "id": "chip-huyen",
@@ -51,7 +51,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 10,
-      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
+      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
     },
     {
       "id": "eugene-yan",
@@ -63,8 +63,8 @@
       "description": "LLM 应用架构、RAG、推荐系统与评测方法论一线工程复盘",
       "notify": true,
       "status": "ok",
-      "itemCount": 25,
-      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
+      "itemCount": 26,
+      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
     },
     {
       "id": "inside-java",
@@ -77,7 +77,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 10,
-      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
+      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
     },
     {
       "id": "spring-blog",
@@ -89,8 +89,8 @@
       "description": "Spring Boot、Spring AI 与 Spring Cloud 官方发布与技术动态",
       "notify": true,
       "status": "ok",
-      "itemCount": 5,
-      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
+      "itemCount": 6,
+      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
     },
     {
       "id": "rabbitmq-blog",
@@ -103,7 +103,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 20,
-      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
+      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
     },
     {
       "id": "redis-blog",
@@ -116,7 +116,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 51,
-      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
+      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
     },
     {
       "id": "meituan-tech",
@@ -129,7 +129,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 10,
-      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
+      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
     },
     {
       "id": "github-engineering",
@@ -142,7 +142,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 10,
-      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
+      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
     },
     {
       "id": "cloudflare-blog",
@@ -155,7 +155,7 @@
       "notify": false,
       "status": "ok",
       "itemCount": 20,
-      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
+      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
     },
     {
       "id": "martin-fowler",
@@ -168,10 +168,32 @@
       "notify": true,
       "status": "ok",
       "itemCount": 30,
-      "lastFetchedAt": "2026-12-25T07:31:48.289Z"
+      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
     }
   ],
   "items": [
+    {
+      "id": "eugene-yan::https://eugeneyan.com//writing/2026-review/",
+      "sourceId": "eugene-yan",
+      "sourceName": "Eugene Yan",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "2026 Year in Review",
+      "link": "https://eugeneyan.com/writing/2026-review",
+      "publishedAt": "2026-12-26T00:00:00.000Z",
+      "summary": "Our first child, a new job at Anthropic, no more braces, and a bigger apartment."
+    },
+    {
+      "id": "spring-blog::https://spring.io/blog/2026/12/25/a-bootiful-podcast-randy-shoup",
+      "sourceId": "spring-blog",
+      "sourceName": "Spring Blog",
+      "category": "Java 生态",
+      "language": "en",
+      "title": "A Bootiful Podcast: Circle CI SVP Randy Shoup",
+      "link": "https://spring.io/blog/2026/12/25/a-bootiful-podcast-randy-shoup",
+      "publishedAt": "2026-12-25T00:00:00.000Z",
+      "summary": "Hi, Spring fans! Happy holidays! If you want to see why the basics of software delivery matter more than ever, this conversation with Randy Schoup connects dec…"
+    },
     {
       "id": "spring-blog::https://spring.io/blog/2026/12/24/spring-kafka-4",
       "sourceId": "spring-blog",
