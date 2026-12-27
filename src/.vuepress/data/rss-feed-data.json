@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T07:05:32.626Z",
+  "updatedAt": "2026-12-27T06:57:16.235Z",
   "sources": [
     {
       "id": "poteto-fyi",
@@ -12,7 +12,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 40,
-      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
+      "lastFetchedAt": "2026-12-27T06:57:16.235Z"
     },
     {
       "id": "simon-willison",
@@ -25,7 +25,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 15,
-      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
+      "lastFetchedAt": "2026-12-27T06:57:16.235Z"
     },
     {
       "id": "lilian-weng",
@@ -38,7 +38,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 25,
-      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
+      "lastFetchedAt": "2026-12-27T06:57:16.235Z"
     },
     {
       "id": "chip-huyen",
@@ -51,7 +51,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 10,
-      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
+      "lastFetchedAt": "2026-12-27T06:57:16.235Z"
     },
     {
       "id": "eugene-yan",
@@ -64,7 +64,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 26,
-      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
+      "lastFetchedAt": "2026-12-27T06:57:16.235Z"
     },
     {
       "id": "inside-java",
@@ -76,8 +76,8 @@
       "description": "Oracle Java 团队官方博客，覆盖 JVM、虚拟线程、GC 与新版本演进",
       "notify": true,
       "status": "ok",
-      "itemCount": 10,
-      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
+      "itemCount": 11,
+      "lastFetchedAt": "2026-12-27T06:57:16.235Z"
     },
     {
       "id": "spring-blog",
@@ -90,7 +90,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 6,
-      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
+      "lastFetchedAt": "2026-12-27T06:57:16.235Z"
     },
     {
       "id": "rabbitmq-blog",
@@ -103,7 +103,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 20,
-      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
+      "lastFetchedAt": "2026-12-27T06:57:16.235Z"
     },
     {
       "id": "redis-blog",
@@ -116,7 +116,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 51,
-      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
+      "lastFetchedAt": "2026-12-27T06:57:16.235Z"
     },
     {
       "id": "meituan-tech",
@@ -129,7 +129,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 10,
-      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
+      "lastFetchedAt": "2026-12-27T06:57:16.235Z"
     },
     {
       "id": "github-engineering",
@@ -142,7 +142,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 10,
-      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
+      "lastFetchedAt": "2026-12-27T06:57:16.235Z"
     },
     {
       "id": "cloudflare-blog",
@@ -155,7 +155,7 @@
       "notify": false,
       "status": "ok",
       "itemCount": 20,
-      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
+      "lastFetchedAt": "2026-12-27T06:57:16.235Z"
     },
     {
       "id": "martin-fowler",
@@ -168,7 +168,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 30,
-      "lastFetchedAt": "2026-12-26T07:05:32.626Z"
+      "lastFetchedAt": "2026-12-27T06:57:16.235Z"
     }
   ],
   "items": [
@@ -182,6 +182,17 @@
       "link": "https://eugeneyan.com/writing/2026-review",
       "publishedAt": "2026-12-26T00:00:00.000Z",
       "summary": "Our first child, a new job at Anthropic, no more braces, and a bigger apartment."
+    },
+    {
+      "id": "inside-java::https://inside.java/2026/12/26/project-amber-whats-happening/",
+      "sourceId": "inside-java",
+      "sourceName": "Inside.java",
+      "category": "Java 生态",
+      "language": "en",
+      "title": "What’s happening with Project Amber?",
+      "link": "https://inside.java/2026/12/26/project-amber-whats-happening/",
+      "publishedAt": "2026-12-26T00:00:00.000Z",
+      "summary": "An exploration of five experimental Java language features for deconstruction, reconstruction, patterns, and conversion."
     },
     {
       "id": "spring-blog::https://spring.io/blog/2026/12/25/a-bootiful-podcast-randy-shoup",
