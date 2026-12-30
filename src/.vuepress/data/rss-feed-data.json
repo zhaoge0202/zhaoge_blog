@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T07:58:46.527Z",
+  "updatedAt": "2026-12-30T07:45:50.834Z",
   "sources": [
     {
       "id": "poteto-fyi",
@@ -12,7 +12,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 40,
-      "lastFetchedAt": "2026-12-29T07:58:46.527Z"
+      "lastFetchedAt": "2026-12-30T07:45:50.834Z"
     },
     {
       "id": "simon-willison",
@@ -24,8 +24,8 @@
       "description": "LLM、Coding Agent 与开源工具链深度长文（已过滤琐碎短摘）",
       "notify": true,
       "status": "ok",
-      "itemCount": 15,
-      "lastFetchedAt": "2026-12-29T07:58:46.527Z"
+      "itemCount": 16,
+      "lastFetchedAt": "2026-12-30T07:45:50.834Z"
     },
     {
       "id": "lilian-weng",
@@ -38,7 +38,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 25,
-      "lastFetchedAt": "2026-12-29T07:58:46.527Z"
+      "lastFetchedAt": "2026-12-30T07:45:50.834Z"
     },
     {
       "id": "chip-huyen",
@@ -51,7 +51,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 10,
-      "lastFetchedAt": "2026-12-29T07:58:46.527Z"
+      "lastFetchedAt": "2026-12-30T07:45:50.834Z"
     },
     {
       "id": "eugene-yan",
@@ -64,7 +64,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 26,
-      "lastFetchedAt": "2026-12-29T07:58:46.527Z"
+      "lastFetchedAt": "2026-12-30T07:45:50.834Z"
     },
     {
       "id": "inside-java",
@@ -76,8 +76,8 @@
       "description": "Oracle Java 团队官方博客，覆盖 JVM、虚拟线程、GC 与新版本演进",
       "notify": true,
       "status": "ok",
-      "itemCount": 11,
-      "lastFetchedAt": "2026-12-29T07:58:46.527Z"
+      "itemCount": 12,
+      "lastFetchedAt": "2026-12-30T07:45:50.834Z"
     },
     {
       "id": "spring-blog",
@@ -90,7 +90,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 6,
-      "lastFetchedAt": "2026-12-29T07:58:46.527Z"
+      "lastFetchedAt": "2026-12-30T07:45:50.834Z"
     },
     {
       "id": "rabbitmq-blog",
@@ -103,7 +103,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 20,
-      "lastFetchedAt": "2026-12-29T07:58:46.527Z"
+      "lastFetchedAt": "2026-12-30T07:45:50.834Z"
     },
     {
       "id": "redis-blog",
@@ -115,8 +115,8 @@
       "description": "Redis 官方架构动态、数据结构演进与向量检索实践",
       "notify": true,
       "status": "ok",
-      "itemCount": 51,
-      "lastFetchedAt": "2026-12-29T07:58:46.527Z"
+      "itemCount": 52,
+      "lastFetchedAt": "2026-12-30T07:45:50.834Z"
     },
     {
       "id": "meituan-tech",
@@ -129,7 +129,7 @@
       "notify": true,
       "status": "ok",
       "itemCount": 11,
-      "lastFetchedAt": "2026-12-29T07:58:46.527Z"
+      "lastFetchedAt": "2026-12-30T07:45:50.834Z"
     },
     {
       "id": "github-engineering",
@@ -141,8 +141,8 @@
       "description": "GitHub 官方工程博客，覆盖超大规模基础设施、平台安全与 Copilot 架构",
       "notify": true,
       "status": "ok",
-      "itemCount": 11,
-      "lastFetchedAt": "2026-12-29T07:58:46.527Z"
+      "itemCount": 12,
+      "lastFetchedAt": "2026-12-30T07:45:50.834Z"
     },
     {
       "id": "cloudflare-blog",
@@ -155,7 +155,7 @@
       "notify": false,
       "status": "ok",
       "itemCount": 20,
-      "lastFetchedAt": "2026-12-29T07:58:46.527Z"
+      "lastFetchedAt": "2026-12-30T07:45:50.834Z"
     },
     {
       "id": "martin-fowler",
@@ -168,10 +168,43 @@
       "notify": true,
       "status": "ok",
       "itemCount": 30,
-      "lastFetchedAt": "2026-12-29T07:58:46.527Z"
+      "lastFetchedAt": "2026-12-30T07:45:50.834Z"
     }
   ],
   "items": [
+    {
+      "id": "simon-willison::https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+      "sourceId": "simon-willison",
+      "sourceName": "Simon Willison",
+      "category": "AI 工程",
+      "language": "en",
+      "title": "Datasette video advent calendar retrospective",
+      "link": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+      "publishedAt": "2026-12-29T20:24:35.000Z",
+      "summary": "From December 1st to 25th I published a short daily video illustrating one of the features that we added to the Datasette ecosystem of tools over the course of…"
+    },
+    {
+      "id": "github-engineering::https://github.blog/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong",
+      "sourceId": "github-engineering",
+      "sourceName": "GitHub Engineering",
+      "category": "架构与工程",
+      "language": "en",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "link": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "publishedAt": "2026-12-29T16:00:00.000Z",
+      "summary": "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity…"
+    },
+    {
+      "id": "inside-java::https://inside.java/podcast/79/",
+      "sourceId": "inside-java",
+      "sourceName": "Inside.java",
+      "category": "Java 生态",
+      "language": "en",
+      "title": "Episode 79 “String Templates Are Hard” [AtA]",
+      "link": "https://inside.java/podcast/79/",
+      "publishedAt": "2026-12-29T00:00:00.000Z",
+      "summary": "An exploration of the surprisingly complex challenges of introducing a usable, safe, powerful, and performant string templating mechanism"
+    },
     {
       "id": "github-engineering::https://github.blog/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack",
       "sourceId": "github-engineering",
@@ -182,6 +215,17 @@
       "link": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
       "publishedAt": "2026-12-28T16:00:00.000Z",
       "summary": "When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward. A problem in the resolver, authoritative DNS server, or…"
+    },
+    {
+      "id": "redis-blog::https://redis.io/blog/redis-agent-memory-for-n8n/",
+      "sourceId": "redis-blog",
+      "sourceName": "Redis Blog",
+      "category": "数据库与中间件",
+      "language": "en",
+      "title": "Redis Agent Memory for n8n",
+      "link": "https://redis.io/blog/redis-agent-memory-for-n8n/",
+      "publishedAt": "2026-12-28T00:00:00.000Z",
+      "summary": "Redis Agent Memory, part of Redis Iris, now has its own verified community node for your n8n workflows. And it does much more than allow you to store your conv…"
     },
     {
       "id": "eugene-yan::https://eugeneyan.com//writing/2026-review/",
